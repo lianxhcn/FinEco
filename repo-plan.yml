@@ -173,3 +173,19 @@ capm_publication_20261111:
   release_manifest: "logs/capm/release-20261111/release-manifest.json"
   execution_evidence: "logs/capm/review-20261111-20comments/REVISION_REPORT.md"
   publication_gate: "隔离全书静态构建、精确暂存范围、CAPM编号/实验不占章号、来源和下载核验通过后普通快进推送"
+
+page_layout_publication_20261118:
+  retrieved_date: "2026-11-18"
+  repository_mode: single
+  authorization: "教师在本聊天明确要求：推送，发布吧"
+  repository: lianxhcn/FinEco
+  branch: main
+  visibility: public
+  license: pending
+  pages_source: "main:/docs"
+  work_scope: "侧栏 floating 设置、28 个已跟踪 HTML 的布局、两个原生编译 CSS、首页当日日期和交接说明"
+  excluded: "其他章稿/实验/数据修改、既有 CAPM 资源路径差异、五个未跟踪历史 MC 页面、logs 和私有来源"
+  preserve_unrelated_changes: true
+  release_plan: "logs/page-layout/20261118-release/release-plan.json"
+  build_evidence: "logs/page-layout/20261118-release/build/verification.json"
+  publication_gate: "固定已发布版本隔离构建、布局/日期精确差异、提交清单核对通过后普通快进推送并核验 Pages"

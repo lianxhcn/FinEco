@@ -105,7 +105,7 @@ book:
   sidebar:
     logo: https://fig-lianxh.oss-cn-shenzhen.aliyuncs.com/fineco-fig02-icon-40-20260909-150949.png
     title: "金融计量经济学"
-    style: docked
+    style: floating
     search: true
   page-footer:
     left: "LN429 · 中山大学岭南学院"
