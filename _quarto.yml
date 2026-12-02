@@ -119,6 +119,8 @@ book:
       chapters:
         - exercises/hw-01.qmd
         - exercises/hw-02.qmd
+        - exercises/hw-03.qmd
+        - exercises/hw-04.qmd
     - part: "🛠️ 环境配置"
       chapters:
         - settings.qmd

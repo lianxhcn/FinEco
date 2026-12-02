@@ -8,21 +8,23 @@
 |---|---|---|
 | [hw-01](exercises/hw-01.qmd) | 一页研究计划，Markdown 或 PDF | 以原课堂通知为准 |
 | [HW02-1、HW02-2](exercises/hw-02.qmd) | 股票收益与组合风险；房地产公司财务特征。两个已运行的 Notebook 简要分析报告 | **2026-09-28 23:59 (北京时间)** |
+| [HW03 线性回归分析](exercises/hw-03.qmd) | 资产负债率与企业盈利能力。一道综合题，共六问，提交一个已运行的 Notebook | **2026-12-08 23:00 (北京时间)** |
+| [HW04 Bootstrap 推断](exercises/hw-04.qmd) | 回归斜率的重抽样推断与 Monte Carlo 对照。一道综合题，共六问，提交一个已运行的 Notebook | **2026-12-15 23:00 (北京时间)** |
 
 ## 【必做】提交与复现
 
-通过[坚果云作业收集入口](https://send2me.cn/dXoHZt1Q/TZOX0ZWijy7xAg)提交。第二次作业上传 `学号-姓名-HW02-1.ipynb` 和 `学号-姓名-HW02-2.ipynb`，顶部填写姓名、学号、个人仓库及两题目录链接。
+通过[坚果云作业收集入口](https://send2me.cn/dXoHZt1Q/TZOX0ZWijy7xAg)提交。每次作业的文件名、文件数量和具体要求见作业页。Notebook 提交前从头运行，确保保留代码、表格、图形和文字解读。
 
-个人仓库为 `FinEco-hw`，本次目录为 `hw02-1/` 和 `hw02-2/`，与教师课件副本分开。提供完整代码、数据或明确获取入口、环境与运行步骤。按说明从新目录复现，不只上传图表和代码片段。受限数据按授权范围共享。
+个人仓库 `FinEco-hw` 与教师课件副本分开。按对应作业页的要求记录数据获取方式、软件环境和运行步骤。受限数据按授权范围共享。
 
-每个主要环节采用 Markdown 分析说明、代码与输出、Markdown 结果解读的结构。各题末尾总结发现和局限。离群值检查必做，是否缩尾由学生判断并说明。
+每个主要环节采用 Markdown 分析说明、代码与输出、Markdown 结果解读的结构。各次的样本处理及具体产物按题目要求执行。
 
 ## 【按需】数据与访问
 
-数据放在 Git LFS、Releases 或网盘时，须提供文件清单、获取方式和相对路径。私有仓库或受控数据应安排教师访问权限。详细规则见[本次作业](exercises/hw-02.qmd)。
+数据放在 Git LFS、Releases 或网盘时，按对应作业要求提供文件清单、获取方式和相对路径。私有仓库或受控数据应安排教师访问权限。
 
 ## 【可选】网站与补充链接
 
-GitHub Pages 网站为可选，不建站不扣分，也不替代 Notebook 提交。建站指南见[同步与发布](publishing.qmd#sec-publish-personal)。选择建站后在 Notebook 顶部附网站链接。AI 对话链接可选，是否使用 AI 的声明必填。
+可用 GitHub Pages 展示作品，正式提交以各作业页要求为准。建站指南见[同步与发布](publishing.qmd#sec-publish-personal)。AI 使用说明随对应作业提交。
 
-旧的[网站提交说明模板](resources/submission-template.md)仅供补充链接时参考，不是第二次作业的必交文件。后续作业要求另行通知。
+旧的[网站提交说明模板](resources/submission-template.md)供补充链接时参考。

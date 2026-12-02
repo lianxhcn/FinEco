@@ -1,0 +1,681 @@
+{
+  "rows": 36494,
+  "columns": 29,
+  "primary_key": [
+    "stkcd",
+    "year"
+  ],
+  "fields": [
+    {
+      "name": "stkcd",
+      "label": "证券代码",
+      "dtype": "string",
+      "unit": "代码",
+      "source": "财务四表/公司上市经历",
+      "definition": "六位证券代码；主键组成，不等同于公司ID",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": null,
+      "source_definition": "六位证券代码；主键组成，不等同于公司ID",
+      "role": "identifier",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "year",
+      "label": "年份",
+      "dtype": "int16",
+      "unit": "年",
+      "source": "财务表.Accper",
+      "definition": "报告期年；主键组成",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": null,
+      "source_definition": "报告期年；主键组成",
+      "role": "time",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "industry",
+      "label": "行业代码",
+      "dtype": "string",
+      "unit": "类别",
+      "source": "annualinfo.IndustryCode",
+      "definition": "保留所属年度分类代码，必须结合indver使用",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": null,
+      "source_definition": "保留所属年度分类代码，必须结合indver使用",
+      "role": "categorical",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "indver",
+      "label": "行业分类版本",
+      "dtype": "string",
+      "unit": "类别",
+      "source": "年度信息字典",
+      "definition": "2010–2011为csrc2001；2012–2022为csrc2012；2023–2025为capco",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": {
+        "csrc2001": "证监会2001版(2010–2011)",
+        "csrc2012": "证监会2012版(2012–2022)",
+        "capco": "上市公司协会分类(2023–2025)"
+      },
+      "source_definition": "2010–2011为csrc2001；2012–2022为csrc2012；2023–2025为capco",
+      "role": "categorical",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "province",
+      "label": "注册省份",
+      "dtype": "string",
+      "unit": "文本",
+      "source": "annualinfo.PROVINCE",
+      "definition": "采用来源记录的注册地区中文文字；不另编码，不单独维护省份字典",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": null,
+      "source_definition": "采用来源记录的注册地区中文文字；不另编码，不单独维护省份字典",
+      "role": "categorical",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "listdate",
+      "label": "本次上市日期",
+      "dtype": "string",
+      "unit": "YYYY-MM-DD",
+      "source": "companyepisodes.ListedDate；annualinfo.LISTINGDATE补充",
+      "definition": "与证券上市经历对应，不将复用代码的更早上市日期移给新经历",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": null,
+      "source_definition": "与证券上市经历对应，不将复用代码的更早上市日期移给新经历",
+      "role": "date",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "lev",
+      "label": "资产负债率",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "liabilities / assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.06395182941759638,
+        "upper": 0.9053354021101195,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "cash_ta",
+      "label": "货币资金占比",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "cash / assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.014337961559970917,
+        "upper": 0.6121668537641708,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "size",
+      "label": "企业规模",
+      "dtype": "float64",
+      "unit": "自然对数",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；本版明确豁免缩尾，数值按上述原始定义保留",
+      "formula": "ln(assets)",
+      "missing": "零分母/缺失输入为缺失；size要求资产>0；保留负值及极端值，不自动缩尾",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "unchanged raw log",
+        "winsorized": false,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "lnsales",
+      "label": "营业收入自然对数",
+      "dtype": "float64",
+      "unit": "自然对数",
+      "source": "source financial table sales",
+      "definition": "ln(营业收入)，原金额单位元；筛选要求sales>0；本版明确豁免缩尾，数值按上述原始定义保留",
+      "formula": "ln(sales)",
+      "missing": "不插补；本版sales>0条件使本列无缺失",
+      "values": null,
+      "source_definition": "ln(营业收入)，原金额单位元；筛选要求sales>0",
+      "role": "continuous",
+      "processing": {
+        "method": "unchanged raw log",
+        "winsorized": false,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "roa",
+      "label": "总资产收益率",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "netprofit / ((assets + lag_assets) / 2)",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": -0.19507512419198092,
+        "upper": 0.2102286857273621,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "roe",
+      "label": "净资产收益率",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "netprofit / ((equity + lag_equity) / 2)",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": -0.6820302981610187,
+        "upper": 0.3584718929894892,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "npr",
+      "label": "年末资产净利率",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "netprofit / assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": -0.2168592500694908,
+        "upper": 0.18822981240962164,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "growth",
+      "label": "总资产增长率",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "(assets - lag_assets) / lag_assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": -0.28710676723234274,
+        "upper": 1.7918082500017323,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "tang",
+      "label": "有形资产比重",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "fixedassets / assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.0015989369613099284,
+        "upper": 0.6946477973759845,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "cfo_ta",
+      "label": "经营现金流资产比",
+      "dtype": "float64",
+      "unit": "比率",
+      "source": "source financial table cfo, assets",
+      "definition": "经营活动现金流量净额/年末总资产；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "cfo / assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "经营活动现金流量净额/年末总资产",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": -0.16293434229806578,
+        "upper": 0.23953288882260262,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "liq",
+      "label": "流动比率",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "currentassets / currentliab",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.30570582146038827,
+        "upper": 12.516661623390815,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "top1",
+      "label": "第一大股东比例",
+      "dtype": "float64",
+      "unit": "比率",
+      "source": "ownership.LargestHolderRate",
+      "definition": "源百分数除以100，不截断异常值；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": null,
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "源百分数除以100，不截断异常值",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.08380000000000001,
+        "upper": 0.7505,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "soe",
+      "label": "国有与民营标记",
+      "dtype": "Int8",
+      "unit": "0/1",
+      "source": "ownership.EquityNatureID",
+      "definition": "年度国有=1、民营=0；外资、其他及复合性质为缺失",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": {
+        "1": "国有",
+        "0": "民营"
+      },
+      "source_definition": "年度国有=1、民营=0；外资、其他及复合性质为缺失",
+      "role": "binary",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "dual",
+      "label": "两职兼任",
+      "dtype": "Int8",
+      "unit": "0/1",
+      "source": "governance.Y1001b",
+      "definition": "原1同一人映射为1；原2不同人映射为0；其余缺失",
+      "formula": null,
+      "missing": "保留来源缺失；不插补、不缩尾",
+      "values": null,
+      "source_definition": "原1同一人映射为1；原2不同人映射为0；其余缺失",
+      "role": "binary",
+      "processing": {
+        "method": "unchanged",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "boardsize",
+      "label": "董事人数",
+      "dtype": "float64",
+      "unit": "人",
+      "source": "board.DirectorNumber",
+      "definition": "StatisticalCaliber=1，年末在职口径；原非正人数在课堂版设为缺失，记录保留；人数不缩尾",
+      "formula": null,
+      "missing": "原0人数3条视为无法用于治理人数解释，置缺失；不删行",
+      "values": null,
+      "source_definition": "StatisticalCaliber=1，年末在职口径",
+      "role": "count",
+      "processing": {
+        "method": "nonpositive count to missing",
+        "winsorized": false
+      }
+    },
+    {
+      "name": "indep",
+      "label": "独立董事比例",
+      "dtype": "float64",
+      "unit": "比率",
+      "source": "board.IndependentDirectorNumber / board.DirectorNumber",
+      "definition": "年末在职口径；董事人数0则缺失；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": null,
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "年末在职口径；董事人数0则缺失",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.3333333333333333,
+        "upper": 0.5714285714285714,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "mb",
+      "label": "市账比",
+      "dtype": "float64",
+      "unit": "倍",
+      "source": "marketcap / equity",
+      "definition": "用户确认的教学口径，账面权益用所有者权益合计；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "marketcap / equity",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "用户确认的教学口径，账面权益用所有者权益合计",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.5274752164382829,
+        "upper": 21.18120496442981,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "tobinq",
+      "label": "Tobin Q教学近似值",
+      "dtype": "float64",
+      "unit": "倍",
+      "source": "(marketcap + liabilities) / assets",
+      "definition": "教学近似构造，不等同于数据库另行提供的所有Tobin Q口径；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "(marketcap + liabilities) / assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "教学近似构造，不等同于数据库另行提供的所有Tobin Q口径",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.8128018034711632,
+        "upper": 9.718023190787637,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "ndts",
+      "label": "非债务税盾代理",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "四张财务表；NDTS来自cashflowindirect",
+      "definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "(D000103000 + D000104000 + D000105000) / assets",
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "滞后限连续日历年；支持期数据先计算后截取2010–2025；NDTS三项均有记录才相加",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.0007737289432698299,
+        "upper": 0.07382699241585644,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "ret",
+      "label": "年度股票收益率",
+      "dtype": "float64",
+      "unit": "比率",
+      "source": "marketannual.Yretwd",
+      "definition": "考虑现金红利再投资的年回报率；不是百分数；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": null,
+      "missing": "保留原值缺失，不插补",
+      "values": null,
+      "source_definition": "考虑现金红利再投资的年回报率；不是百分数",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": -0.55290295,
+        "upper": 1.9781880000000012,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "interest_ta",
+      "label": "利息费用资产比",
+      "dtype": "float64",
+      "unit": "比率",
+      "source": "interest / assets",
+      "definition": "2018年起使用；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "interest / assets",
+      "missing": "原有缺失保留，不填零；利息/研发2018年前结构性缺失仍保留",
+      "values": null,
+      "source_definition": "2018年起使用",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 9.671433935698505e-06,
+        "upper": 0.03506253972340058,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "rd_sales",
+      "label": "研发费用收入比",
+      "dtype": "float64",
+      "unit": "比率",
+      "source": "rd / sales",
+      "definition": "2018年起使用；课堂版按处理前原值全期非缺失P1/P99独立缩尾，不保证处理后各列保持原始恒等关系",
+      "formula": "rd / sales",
+      "missing": "原有缺失保留，不填零；利息/研发2018年前结构性缺失仍保留",
+      "values": null,
+      "source_definition": "2018年起使用",
+      "role": "continuous",
+      "processing": {
+        "method": "pooled P1/P99 winsorization",
+        "lower": 0.00013489915160160108,
+        "upper": 0.22149764703463373,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    },
+    {
+      "name": "m2growth",
+      "label": "年末M2官方同比增长率",
+      "dtype": "float64",
+      "unit": "比率(非百分数)",
+      "source": "货币供应量表.m2yoy / 100；原来源为AKShare/新浪官方同比快照",
+      "definition": "取12月官方同比，原百分数除100；0.085表示8.5%；不按未经口径调整的余额重算，不缩尾；本版明确豁免缩尾，数值按上述原始定义保留",
+      "formula": "m2yoy / 100",
+      "missing": "来源完整；不插补",
+      "values": null,
+      "source_definition": "取12月官方同比，原百分数除100；0.085表示8.5%；不按未经口径调整的余额重算，不缩尾",
+      "role": "continuous",
+      "processing": {
+        "method": "official percent / 100",
+        "winsorized": false,
+        "preserve_missing": true,
+        "rounding": false
+      }
+    }
+  ],
+  "processing": {
+    "quantiles": [
+      0.01,
+      0.99
+    ],
+    "quantile_method": "linear",
+    "population": "all nonmissing observations in raw teaching observations, pooled across 2010-2025 security-years",
+    "variables": [
+      "lev",
+      "cash_ta",
+      "roa",
+      "roe",
+      "npr",
+      "growth",
+      "tang",
+      "cfo_ta",
+      "liq",
+      "top1",
+      "indep",
+      "mb",
+      "tobinq",
+      "ndts",
+      "ret",
+      "interest_ta",
+      "rd_sales"
+    ],
+    "dependent_variables_also_winsorized": true,
+    "operation": "x<q01 becomes q01; x>q99 becomes q99; otherwise unchanged",
+    "not_by_year": true,
+    "not_by_industry": true,
+    "not_recomputed_per_model": true,
+    "excluded_from_winsorization": [
+      "stkcd",
+      "year",
+      "industry",
+      "indver",
+      "province",
+      "listdate",
+      "soe",
+      "dual",
+      "boardsize",
+      "size",
+      "lnsales",
+      "m2growth"
+    ],
+    "invalid_count_rule": "boardsize<=0 becomes missing; no row deletion",
+    "missing_imputation": false,
+    "rounding": false,
+    "row_deletion": false,
+    "balanced_panel_forced": false,
+    "province_text_retained": true,
+    "industry_original_and_indver_retained": true,
+    "accounting_identity_after_processing": "nonlog ratios are winsorized independently; size and lnsales retain raw source values",
+    "growth_sale": "lnsales remains raw; compute exp(lnsales_t-lnsales_t_minus_1)-1 only for consecutive calendar years, then apply separately stated processing",
+    "macro": "replace m2 level with m2growth = upstream December official M2同比百分数 / 100; never winsorize or recompute from unadjusted balances",
+    "training_use": "these full-sample teaching thresholds are not a train/test preprocessing recipe"
+  },
+  "csv": {
+    "encoding": "utf-8-sig",
+    "missing": "empty cell",
+    "rounding": false
+  },
+  "statistical_samples": {
+    "classroom": {
+      "label": "处理版全样本",
+      "rows": 36494,
+      "securities": 3088,
+      "years": [
+        2010,
+        2025
+      ],
+      "years_per_security_min_median_max": [
+        1,
+        13.0,
+        16
+      ],
+      "listdate_min": "1990-12-10",
+      "listdate_max": "2025-12-30"
+    },
+    "regression": {
+      "label": "八个模型共同非缺失样本",
+      "rows": 32035,
+      "securities": 2890,
+      "years": [
+        2010,
+        2025
+      ],
+      "years_per_security_min_median_max": [
+        1,
+        12.0,
+        16
+      ],
+      "listdate_min": "1990-12-10",
+      "listdate_max": "2025-03-21"
+    },
+    "twfe": {
+      "label": "固定效应可用样本",
+      "rows": 31993,
+      "securities": 2848,
+      "years": [
+        2010,
+        2025
+      ],
+      "years_per_security_min_median_max": [
+        2,
+        12.0,
+        16
+      ],
+      "listdate_min": "1990-12-10",
+      "listdate_max": "2024-03-28"
+    }
+  },
+  "dataset": "csmarmini",
+  "data_file": "csmarmini.csv"
+}
