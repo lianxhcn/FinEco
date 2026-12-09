@@ -43,7 +43,7 @@ html-math-method: mathml
 表 9.1 两家门店的缺货率记录
 </figcaption>
 <div aria-describedby="tbl-causal-store-history-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 13%"/>
 <col style="width: 17%"/>
@@ -80,7 +80,7 @@ html-math-method: mathml
 <td style="text-align: right;">+2.5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -118,7 +118,7 @@ html-math-method: mathml
 表 9.2 评估时点能够观察到的潜在结果
 </figcaption>
 <div aria-describedby="tbl-causal-observed-outcomes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>门店</th>
@@ -141,7 +141,7 @@ html-math-method: mathml
 <td style="text-align: right;">？</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -178,7 +178,7 @@ Y_{i}=D_{i}Y_{i}(1)+(1-D_{i})Y_{i}(0).</annotation></semantics></math></span><sp
 表 9.3 五家门店的潜在结果与处理效应
 </figcaption>
 <div aria-describedby="tbl-causal-potential-outcomes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>门店</th>
@@ -225,7 +225,7 @@ Y_{i}=D_{i}Y_{i}(1)+(1-D_{i})Y_{i}(0).</annotation></semantics></math></span><sp
 <td style="text-align: right;">−1.9</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -371,7 +371,7 @@ E[Y_{i}\mid D_{i}=1]-E[Y_{i}\mid D_{i}=0]=E[Y_{i}(1)]-E[Y_{i}(0)]=\mathrm{ATE}.<
 表 9.4 实验数据的部分记录 (abtest.csv)
 </figcaption>
 <div aria-describedby="tbl-ab-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">门店</th>
@@ -406,7 +406,7 @@ E[Y_{i}\mid D_{i}=1]-E[Y_{i}\mid D_{i}=0]=E[Y_{i}(1)]-E[Y_{i}(0)]=\mathrm{ATE}.<
 <td style="text-align: right;">7.95</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：节选自 <code>abtest.csv</code> 的模拟数据。分配状态 1 为处理组，0 为对照组；缺货率以百分数记录。两个时点的指标为直接模拟值，不由商品盘点记录汇总。</p>
 </div>
@@ -424,7 +424,7 @@ E[Y_{i}\mid D_{i}=1]-E[Y_{i}\mid D_{i}=0]=E[Y_{i}(1)]-E[Y_{i}(0)]=\mathrm{ATE}.<
 表 9.5 两组门店的缺货率
 </figcaption>
 <div aria-describedby="tbl-ab-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">组别</th>
@@ -447,7 +447,7 @@ E[Y_{i}\mid D_{i}=1]-E[Y_{i}\mid D_{i}=0]=E[Y_{i}(1)]-E[Y_{i}(0)]=\mathrm{ATE}.<
 <td style="text-align: right;">1.02</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：每家门店对应一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>+</mi><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">t_{+1}</annotation></semantics></math> 的缺货率指标，再计算组内统计量；标准差的单位为百分点。为便于核对，组均值保留三位小数，标准差保留两位。复核效应和区间时，使用 <code>abtest.csv</code> 中的完整精度，不预先舍入组均值。</p>
 </div>
@@ -596,7 +596,7 @@ D_{i}=\mathbf{1}\{A_{i}\leq 80\}.</annotation></semantics></math></span><span cl
 表 9.6 门槛附近的四条商铺记录 (shop_energy_public.csv)
 </figcaption>
 <div aria-describedby="tbl-rdd-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">商铺编号</th>
@@ -636,7 +636,7 @@ D_{i}=\mathbf{1}\{A_{i}\leq 80\}.</annotation></semantics></math></span><span cl
 <td style="text-align: right;">5.0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：面积单位为平方米，用电量单位为千瓦时，经营年限单位为年。连续变量显示至小数点后一位，计算使用原始精度。编号只用于区分商铺。</p>
 </div>
@@ -682,7 +682,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta x_{c,i}+\varepsilon_{i},\qquad |x_{c,i}|\leq 5
 表 9.7 中心化前后的回归结果与断点处预测值
 </figcaption>
 <div aria-describedby="tbl-rdd-centering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">比较项目</th>
@@ -717,7 +717,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta x_{c,i}+\varepsilon_{i},\qquad |x_{c,i}|\leq 5
 <td style="text-align: right;">768.6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：两列均使用带宽 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">h=5</annotation></semantics></math> 内的 128 家商铺。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>τ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat{\tau}</annotation></semantics></math> 的 HC3 标准误均为 29.2 千瓦时。表中数值保留一位小数，计算使用未舍入系数。</p>
 </div>
@@ -752,7 +752,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta_{1}x_{c,i}+\beta_{2}D_{i}x_{c,i}+\beta_{3}x_{c
 表 9.8 相同带宽下三种模型的比较
 </figcaption>
 <div aria-describedby="tbl-rdd-flexibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">模型</th>
@@ -777,7 +777,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta_{1}x_{c,i}+\beta_{2}D_{i}x_{c,i}+\beta_{3}x_{c
 <td style="text-align: right;">31.3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：三种模型均使用带宽 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">h=10</annotation></semantics></math> 内的 255 家商铺，效应与标准误的单位为千瓦时。HC3 标准误反映给定回归模型下的估计精度，没有自动校正局部函数近似造成的偏差。</p>
 </div>
@@ -819,7 +819,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta_{1}x_{c,i}+\beta_{2}D_{i}x_{c,i}+\beta_{3}x_{c
 表 9.9 不同带宽下的分侧线性估计
 </figcaption>
 <div aria-describedby="tbl-rdd-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">带宽 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></th>
@@ -852,7 +852,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta_{1}x_{c,i}+\beta_{2}D_{i}x_{c,i}+\beta_{3}x_{c
 <td style="text-align: right;">16.3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：带宽单位为平方米，效应及标准误单位为千瓦时。处理效应按左侧减右侧计算。三行均允许两侧斜率不同；HC3 标准误的含义与 <a class="quarto-xref" href="#tbl-rdd-flexibility">表 9.8</a> 相同。</p>
 </div>
@@ -895,7 +895,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta_{1}x_{c,i}+\beta_{2}D_{i}x_{c,i}+\beta_{3}x_{c
 表 9.10 不同规模门店的缺货率比较
 </figcaption>
 <div aria-describedby="tbl-controls-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">门店规模</th>
@@ -928,7 +928,7 @@ Y_{i}=\alpha_{c}+\tau D_{i}+\beta_{1}x_{c,i}+\beta_{2}D_{i}x_{c,i}+\beta_{3}x_{c
 <td style="text-align: right;">6.8</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：数值用于说明组间构成差异。均值为 2025 年 7 月的门店缺货率，各门店权重相同；“全部门店”按各组实际门店构成计算。</p>
 </div>
@@ -1014,7 +1014,7 @@ Y_{i}=\alpha+\tau D_{i}+X_{i}'\beta+\varepsilon_{i},\qquad E[\varepsilon_{i}\mid
 表 9.11 门店月度记录的节选 (replenish.csv)
 </figcaption>
 <div aria-describedby="tbl-controls-monthly-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;"><code>store</code></th>
@@ -1027,34 +1027,34 @@ Y_{i}=\alpha+\tau D_{i}+X_{i}'\beta+\varepsilon_{i},\qquad E[\varepsilon_{i}\mid
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">2024-12</td>
+<td style="text-align: left;"><span class="table-date">2024-12</span></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">11.82</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">2025-07</td>
+<td style="text-align: left;"><span class="table-date">2025-07</span></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">9.72</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">41</td>
-<td style="text-align: left;">2024-12</td>
+<td style="text-align: left;"><span class="table-date">2024-12</span></td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">13.40</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">41</td>
-<td style="text-align: left;">2025-07</td>
+<td style="text-align: left;"><span class="table-date">2025-07</span></td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">13.89</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：节选自固定模拟面板 <code>replenish.csv</code>，只展示本次配对所需的部分字段；缺货率显示至小数点后两位，原文件及分析计算保留完整精度。</p>
 </div>
@@ -1068,7 +1068,7 @@ Y_{i}=\alpha+\tau D_{i}+X_{i}'\beta+\varepsilon_{i},\qquad E[\varepsilon_{i}\mid
 表 9.12 同店两期配对后的分析记录
 </figcaption>
 <div aria-describedby="tbl-controls-analysis-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top" style="width:100%;">
+<div class="table-scroll"><table class="table-block book-table caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 14%"/>
 <col style="width: 14%"/>
@@ -1109,7 +1109,7 @@ Y_{i}=\alpha+\tau D_{i}+X_{i}'\beta+\varepsilon_{i},\qquad E[\varepsilon_{i}\mid
 <td style="text-align: right;">0.589</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：两行均对应 2025 年 7 月，<code>base</code> 取同店 2024 年 12 月记录；<code>type</code> 为基期门店类型，<code>community</code> 表示社区店；<code>depend</code> 为基期配送依赖程度的 0—1 指数。<code>area100</code> 按全体 100 家门店的平均面积 99.582 平方米中心化，再除以 100。表中只为读数作显示舍入，不改变原记录或分析样本。</p>
 </div>
@@ -1155,7 +1155,7 @@ Y_{i}=\alpha+\tau D_{i}+X_{i}'\beta+\varepsilon_{i},\qquad E[\varepsilon_{i}\mid
 表 9.13 原始差距与回归调整结果
 </figcaption>
 <div aria-describedby="tbl-controls-estimates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">比较方式</th>
@@ -1184,7 +1184,7 @@ Y_{i}=\alpha+\tau D_{i}+X_{i}'\beta+\varepsilon_{i},\qquad E[\varepsilon_{i}\mid
 <td style="text-align: right;">[−2.24, −1.81]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：估计使用相同的 100 家门店，评价月份为 2025 年 7 月。后两行对首批 40 家试点门店的两次预测差取平均；第三行在主模型中加入处理状态与面积的交互项。计算区间时，将这批门店的特征构成视为固定，使用 HC3 协方差和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 临界值近似计算，并假定门店间回归误差可视为相互独立。表中数值保留两位小数。</p>
 </div>
@@ -1258,7 +1258,7 @@ r^{*}=\dfrac{c}{v},\qquad v&gt;0.</annotation></semantics></math></span><span cl
 表 9.14 不同经营收益假设下的情景计算
 </figcaption>
 <div aria-describedby="tbl-decision-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <colgroup>
 <col style="width: 25%"/>
 <col style="width: 25%"/>
@@ -1293,7 +1293,7 @@ r^{*}=\dfrac{c}{v},\qquad v&gt;0.</annotation></semantics></math></span><span cl
 <td style="text-align: left;">[175.32, 696.34]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 的单位为元/店/月/百分点，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>r</mi><mo>*</mo></msup><annotation encoding="application/x-tex">r^{*}</annotation></semantics></math> 为百分点，后两列为元/店/月；三行情景均取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">c=2000</annotation></semantics></math>。效果沿用首批 40 家门店在 2025 年 7 月的主模型估计，计算使用完整精度。最后一列仅将效果的 95% 置信区间按给定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">v,c</annotation></semantics></math> 换算，不包含业务参数估值误差或识别偏差。</p>
 </div>
@@ -1384,7 +1384,7 @@ r^{*}=\dfrac{c}{v},\qquad v&gt;0.</annotation></semantics></math></span><span cl
 表 9.15 三种设计的比较
 </figcaption>
 <div aria-describedby="tbl-causal-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-block book-table caption-top">
+<div class="table-scroll"><table class="table-block book-table caption-top">
 <colgroup>
 <col style="width: 25%"/>
 <col style="width: 25%"/>
@@ -1431,7 +1431,7 @@ r^{*}=\dfrac{c}{v},\qquad v&gt;0.</annotation></semantics></math></span><span cl
 <td style="text-align: left;">可观测特征足以建立可比性时的平均效果；遗漏混淆因素时有偏</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="table-note">
 <p>注：三个例子使用相互独立的模拟数据，估计值的对象和单位不同，不宜互相比较。</p>
 </div>

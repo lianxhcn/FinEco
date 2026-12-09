@@ -43,7 +43,7 @@ html-math-method: mathml
 表 13.1 房屋分组与平均单价
 </figcaption>
 <div aria-describedby="tbl-housing-groups-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: center;">区域</th>
@@ -72,7 +72,7 @@ html-math-method: mathml
 <td style="text-align: right;">4.0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -138,7 +138,7 @@ html-math-method: mathml
 表 13.2 区域与虚拟变量的对应关系
 </figcaption>
 <div aria-describedby="tbl-housing-dummies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: center;">所属区域</th>
@@ -163,7 +163,7 @@ html-math-method: mathml
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -232,7 +232,7 @@ html-math-method: mathml
 表 13.3 2022 年的部分财务记录
 </figcaption>
 <div aria-describedby="tbl-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 15%"/>
 <col style="width: 21%"/>
@@ -293,7 +293,7 @@ html-math-method: mathml
 <td style="text-align: right;">1.000</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -403,7 +403,7 @@ R_{R}(c)=\{i:x_{i}&gt;c\}.
 表 13.4 三种分组方式
 </figcaption>
 <div aria-describedby="tbl-d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 14%"/>
 <col style="width: 19%"/>
@@ -448,7 +448,7 @@ R_{R}(c)=\{i:x_{i}&gt;c\}.
 <td style="text-align: right;">15.203</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -519,7 +519,7 @@ R_{R}(c)=\{i:x_{i}&gt;c\}.
 表 13.5 叶节点数与训练 RSS
 </figcaption>
 <div aria-describedby="tbl-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: center;">叶节点数</th>
@@ -552,7 +552,7 @@ R_{R}(c)=\{i:x_{i}&gt;c\}.
 <td style="text-align: right;">12.594016</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -659,7 +659,7 @@ C_{\alpha}(T)=\frac{1}{n_{\mathrm{tr}}}
 表 13.6 回归树剪枝结果
 </figcaption>
 <div aria-describedby="tbl-g-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>状态</th>
@@ -682,7 +682,7 @@ C_{\alpha}(T)=\frac{1}{n_{\mathrm{tr}}}
 <td style="text-align: right;">5.395606</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -819,7 +819,7 @@ Q_{G}\approx\frac{1019}{2399}\times0.456373
 表 13.7 三个特征的一维分类分割
 </figcaption>
 <div aria-describedby="tbl-i-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 11%"/>
 <col style="width: 14%"/>
@@ -869,7 +869,7 @@ Q_{G}\approx\frac{1019}{2399}\times0.456373
 <td style="text-align: right;">0.321509</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -952,7 +952,7 @@ G(\widehat p_{m})+\alpha|\mathcal{L}(T)|.</annotation></semantics></math></span>
 表 13.8 分类树剪枝结果
 </figcaption>
 <div aria-describedby="tbl-j-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>树的状态</th>
@@ -981,7 +981,7 @@ G(\widehat p_{m})+\alpha|\mathcal{L}(T)|.</annotation></semantics></math></span>
 <td style="text-align: right;">2.138280</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1138,7 +1138,7 @@ h_{1}(x)=
 表 13.9 两轮 Boosting 的预测变化
 </figcaption>
 <div aria-describedby="tbl-boosting-demo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></th>
@@ -1178,7 +1178,7 @@ h_{1}(x)=
 <td style="text-align: right;">5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1256,7 +1256,7 @@ Q_{jm}(\gamma_{jm})=\frac{1}{2}\sum_{i\in I_{jm}}(r_{im}-\gamma_{jm})^{2}+\frac{
 表 13.10 同一分组下的叶节点修正值
 </figcaption>
 <div aria-describedby="tbl-xgboost-leaf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">叶区域</th>
@@ -1282,7 +1282,7 @@ Q_{jm}(\gamma_{jm})=\frac{1}{2}\sum_{i\in I_{jm}}(r_{im}-\gamma_{jm})^{2}+\frac{
 <td style="text-align: right;">1.50</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1379,7 +1379,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 表 13.11 时间划分与样本量
 </figcaption>
 <div aria-describedby="tbl-k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>阶段</th>
@@ -1408,7 +1408,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 <td>使用已确定方案评价后续历史年份</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1443,7 +1443,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 表 13.12 下一年 ROA 的历史评价
 </figcaption>
 <div aria-describedby="tbl-m-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>模型</th>
@@ -1483,7 +1483,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 <td style="text-align: right;">3.5441</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1503,7 +1503,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 表 13.13 下一年亏损概率的历史评价
 </figcaption>
 <div aria-describedby="tbl-n-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>模型</th>
@@ -1557,7 +1557,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 <td style="text-align: right;">0.1539</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1579,7 +1579,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 表 13.14 预处理方案与历史回归误差
 </figcaption>
 <div aria-describedby="tbl-o-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>模型</th>
@@ -1626,7 +1626,7 @@ r_{im}=-\left.\frac{\partial\ell(z_{i},F)}{\partial F}\right|_{F=F_{m-1}(x_{i})}
 <td style="text-align: right;">5.6445</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>

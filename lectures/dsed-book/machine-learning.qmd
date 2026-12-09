@@ -67,7 +67,7 @@ html-math-method: mathml
 表 11.1 三条记录的预测比较
 </figcaption>
 <div aria-describedby="tbl-ml-loss-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">记录</th>
@@ -96,7 +96,7 @@ html-math-method: mathml
 <td style="text-align: right;">6.0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -180,7 +180,7 @@ y_{i}=1+2x_{i}-3x_{i}^{3}+\varepsilon_{i},\qquad
 表 11.2 固定模拟数据中的训练拟合
 </figcaption>
 <div aria-describedby="tbl-ml-poly-train-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">多项式次数</th>
@@ -205,7 +205,7 @@ y_{i}=1+2x_{i}-3x_{i}^{3}+\varepsilon_{i},\qquad
 <td style="text-align: right;">0.2248</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -317,7 +317,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 表 11.3 一维系数的收缩结果
 </figcaption>
 <div aria-describedby="tbl-ml-shrinkage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">惩罚参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></th>
@@ -352,7 +352,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 <td style="text-align: right;">0.000</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -483,7 +483,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 表 11.4 不同惩罚参数的五折验证误差
 </figcaption>
 <div aria-describedby="tbl-ml-cv-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top" style="width:100%;">
+<div class="table-scroll"><table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 14%"/>
 <col style="width: 14%"/>
@@ -542,7 +542,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 <td style="text-align: right;">0.33</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -556,7 +556,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 表 11.5 多项式模型的五折验证结果
 </figcaption>
 <div aria-describedby="tbl-ml-poly-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">次数</th>
@@ -591,7 +591,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 <td style="text-align: right;">0.4956</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -677,7 +677,7 @@ z_{ij}^{(-k)}=\frac{x_{ij}-\bar x_{j}^{(-k)}}{s_{j}^{(-k)}}
 表 11.6 Lasso 与 Post-Lasso 的系数比较
 </figcaption>
 <div aria-describedby="tbl-ml-postlasso-coefficients-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>特征</th>
@@ -731,7 +731,7 @@ z_{ij}^{(-k)}=\frac{x_{ij}-\bar x_{j}^{(-k)}}{s_{j}^{(-k)}}
 <td style="text-align: right;">−0.220</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -864,7 +864,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 表 11.7 200 次重复模拟的估计结果
 </figcaption>
 <div aria-describedby="tbl-ml01-ddml-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>方法</th>
@@ -904,7 +904,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 <td style="text-align: right;">0.060</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -994,7 +994,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 表 11.8 七项基础特征
 </figcaption>
 <div aria-describedby="tbl-ml-roa-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">变量</th>
@@ -1039,7 +1039,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 <td style="text-align: left;">营业收入的自然对数</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1051,7 +1051,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 表 11.9 共同样本中的部分记录
 </figcaption>
 <div aria-describedby="tbl-ml-roa-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top" style="width:100%;">
+<div class="table-scroll"><table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 16%"/>
 <col style="width: 16%"/>
@@ -1104,7 +1104,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 <td style="text-align: right;">19.06</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1147,7 +1147,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 表 11.10 数据划分与年度对应
 </figcaption>
 <div aria-describedby="tbl-ml-roa-time-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">部分</th>
@@ -1180,7 +1180,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 <td style="text-align: left;">评价确定方案</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1242,7 +1242,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 表 11.11 五模型的验证选择与历史评价
 </figcaption>
 <div aria-describedby="tbl-ml-roa-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top" style="width:100%;">
+<div class="table-scroll"><table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 14%"/>
 <col style="width: 14%"/>
@@ -1310,7 +1310,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 <td style="text-align: right;">7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1381,7 +1381,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 <li>改为预测挂牌后 90 天内是否成交。另假定有完整挂牌登记和每条记录至少 90 天的随访，可核查期间是否成交。定义正类和负类，并说明为何不能直接使用只有成交记录的 <code>gzhouse.csv</code> 完成这个分类任务。</li>
 </ol></li>
 <li><p><span id="ex-ml-error-metrics"></span> 四套住房的实际单价和两组预测值如下，单位为万元/平方米。</p>
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">住房</th>
@@ -1416,7 +1416,7 @@ D&amp;=-s(X)+V, &amp;Y&amp;=D+s(X)+r(X)+U.
 <td style="text-align: right;">4.5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ol type="a">
 <li>分别计算两组预测的 MSE、RMSE 和 MAE，写出各指标的单位与模型排序。</li>
 <li>若决策者特别希望避免少数重大预测失误，应优先考虑哪一类误差指标？结合本题至少一条记录说明理由。</li>

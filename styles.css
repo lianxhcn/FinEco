@@ -25,6 +25,15 @@ main figure.quarto-float-prm > :is(figcaption, div, p) {
 main table {
   margin-inline: auto;
 }
+main table thead th,
+main table thead th code {
+  white-space: nowrap;
+}
+/* Calendar columns in the CAPM and financial-data samples. */
+main #tbl-capm-data tbody td:first-child,
+main [id="按结构化程度区分"] > table:has(thead th:nth-child(4)) tbody td:nth-child(2) {
+  white-space: nowrap;
+}
 main .quarto-figure > figure:not(.quarto-float-prm, .quarto-float-tbl),
 main figure:not(.quarto-float-prm) > figcaption,
 main table > caption {
@@ -34,6 +43,9 @@ main .cell-output-display > img,
 main .cell-output-display p > img:only-child {
   display: block;
   margin-inline: auto;
+}
+main :is(.table-note, .figure-note, .book-table-note) {
+  text-align: left;
 }
 
 /* Part headings remain distinct from ordinary chapter links. */
@@ -97,7 +109,7 @@ main .cell-output-display p > img:only-child {
 }
 
 /* Preserve mathematical table content with local scrolling on small screens. */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 991px) {
   main table.table {
     display: block;
     max-width: 100%;
@@ -124,13 +136,85 @@ main .cell-output-display p > img:only-child {
 #quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a:is([href*="notebooks/dsed-book/"]:not([href$="/cases.html"]), [href$="lectures/dsed-book/machine-learning-notes.html"])) { display: none; }
 .dsed-pdf-review { margin-block: 0.75rem 1rem; padding: 0.65rem 0.9rem; border-left: 3px solid #517796; background: #f1f5f8; }
 .dsed-pdf-review p:last-child { margin-bottom: 0; }
-main:has(#dsed-manuscript-start) .book-callout { background: #f5f7f9; border-left: 3px solid #788d9f; padding: 0.7rem 0.9rem; margin-block: 1rem; }
-main:has(#dsed-manuscript-start) .dsed-callout-title { font-weight: 600; }
+.book-callout.co-prompt {
+  --co-accent: #24584B;
+  --co-head: #EAF2EE;
+  --co-body: #F7FAF8;
+  --co-icon: url("data:image/svg+xml,%3Csvg%20class%3D%22co-icon%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http://www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpath%20d%3D%22M5%204.5h14a1.5%201.5%200%200%201%201.5%201.5v10a1.5%201.5%200%200%201-1.5%201.5H9l-4.5%203V6A1.5%201.5%200%200%201%206%204.5%22/%3E%3Cpath%20d%3D%22M8%209h9M8%2013h6%22/%3E%3C/svg%3E");
+}
+.book-callout.co-attention {
+  --co-accent: #A34747;
+  --co-head: #F9EBE9;
+  --co-body: #FEF9F8;
+  --co-icon: url("data:image/svg+xml,%3Csvg%20class%3D%22co-icon%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http://www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpath%20d%3D%22M10.7%204.8%203.5%2017.5A1.6%201.6%200%200%200%204.9%2020h14.2a1.6%201.6%200%200%200%201.4-2.5L13.3%204.8a1.5%201.5%200%200%200-2.6%200Z%22/%3E%3Cpath%20d%3D%22M12%209v5M12%2017h.01%22/%3E%3C/svg%3E");
+}
+.book-callout.co-note {
+  --co-accent: #46637A;
+  --co-head: #EDF2F6;
+  --co-body: #F8FAFC;
+  --co-icon: url("data:image/svg+xml,%3Csvg%20class%3D%22co-icon%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http://www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22/%3E%3Cpath%20d%3D%22M12%2010.5v6M12%207.5h.01%22/%3E%3C/svg%3E");
+}
+.book-callout.co-extension {
+  --co-accent: #705B83;
+  --co-head: #F0ECF5;
+  --co-body: #FAF8FC;
+  --co-icon: url("data:image/svg+xml,%3Csvg%20class%3D%22co-icon%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http://www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpath%20d%3D%22M12%206c-2.8-2.2-6.1-2.6-9-1v14c2.9-1.6%206.2-1.2%209%201%202.8-2.2%206.1-2.6%209-1V5c-2.9-1.6-6.2-1.2-9%201Z%22/%3E%3Cpath%20d%3D%22M12%206v14%22/%3E%3C/svg%3E");
+}
+main .book-callout {
+  background: var(--co-body);
+  border: 1px solid #d2dbdf;
+  border-inline-start: 3px solid var(--co-accent);
+  padding: 0 .9rem .7rem;
+  margin-block: 1rem;
+  border-radius: .2rem;
+}
+main .book-callout > figure {
+  margin: 0;
+}
+main .book-callout > .dsed-callout-title,
+main .book-callout figure.quarto-float-prm > figcaption {
+  display: flex;
+  align-items: flex-start;
+  gap: .55em;
+  margin: 0 -.9rem .55rem;
+  padding: .35rem .9rem;
+  color: var(--co-accent);
+  background: var(--co-head);
+  font-weight: 600;
+  text-align: left;
+}
+main .book-callout > .dsed-callout-title::before,
+main .book-callout figure.quarto-float-prm > figcaption::before {
+  content: "";
+  flex: 0 0 1em;
+  block-size: 1em;
+  margin-block-start: .3em;
+  background: currentColor;
+  mask: var(--co-icon) center / contain no-repeat;
+}
 main:has(#dsed-manuscript-start) ol[type="a"] > li::marker { content: "(" counter(list-item, lower-alpha) ") "; }
 main:has(#dsed-manuscript-start) .table-note, main:has(#dsed-manuscript-start) .figure-note, main:has(#dsed-manuscript-start) .book-table-note { font-size: 0.9em; }
 main:has(#dsed-manuscript-start) img { max-width: 100%; height: auto; }
-main:has(#dsed-manuscript-start) table { width: max-content; max-width: 100%; }
-main:has(#dsed-manuscript-start) .quarto-float-tbl, main:has(#dsed-manuscript-start) .book-table { overflow-x: auto; }
+main:has(#dsed-manuscript-start) .table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+main:has(#dsed-manuscript-start) .quarto-layout-cell:has(.table-scroll) {
+  min-inline-size: 0;
+}
+main:has(#dsed-manuscript-start) .table-scroll > table {
+  display: table;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  table-layout: auto;
+}
+main :is(#tbl-causal-store-history, #tbl-scm-wide) .table-scroll > table {
+  inline-size: 100%;
+}
+main:has(#dsed-manuscript-start) .table-scroll td[style*="text-align: right"],
+main .table-date {
+  white-space: nowrap;
+}
 @media (max-width: 700px) {
   :is(main:has(#dsed-manuscript-start), main:has(a[download][href*="dsed-companion/"])) {
     min-inline-size: 0;

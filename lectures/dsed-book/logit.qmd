@@ -43,7 +43,7 @@ html-math-method: mathml
 表 12.1 会员续订数据的部分记录
 </figcaption>
 <div aria-describedby="tbl-renewal-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">用户编号 <code>id</code></th>
@@ -93,7 +93,7 @@ html-math-method: mathml
 <td style="text-align: right;">1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -475,7 +475,7 @@ g(\mu_{i})=\eta_{i},\qquad \mu_{i}=g^{-1}(\eta_{i}).</annotation></semantics></m
 表 12.2 几种广义线性模型的共同结构
 </figcaption>
 <div aria-describedby="tbl-glm-components-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 25%"/>
 <col style="width: 25%"/>
@@ -516,7 +516,7 @@ g(\mu_{i})=\eta_{i},\qquad \mu_{i}=g^{-1}(\eta_{i}).</annotation></semantics></m
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><msub><mi>η</mi><mi>i</mi></msub></msup><annotation encoding="application/x-tex">e^{\eta_{i}}</annotation></semantics></math></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -552,7 +552,7 @@ p_{i}(\boldsymbol{\beta})=\Lambda(\beta_{0}+\beta_{1}H_{i}+\beta_{2}C_{i}).</ann
 表 12.3 两组候选参数下的续订概率
 </figcaption>
 <div aria-describedby="tbl-mle-probabilities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top" style="width:100%;">
+<div class="table-scroll"><table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 16%"/>
 <col style="width: 16%"/>
@@ -589,7 +589,7 @@ p_{i}(\boldsymbol{\beta})=\Lambda(\beta_{0}+\beta_{1}H_{i}+\beta_{2}C_{i}).</ann
 <td style="text-align: right;">0.8375</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -742,7 +742,7 @@ L(\boldsymbol{\beta})=\prod_{i=1}^{n}p_{i}(\boldsymbol{\beta})^{y_{i}}[1-p_{i}(\
 表 12.4 逐人计算与平均边际效应
 </figcaption>
 <div aria-describedby="tbl-average-marginal-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 20%"/>
 <col style="width: 20%"/>
@@ -796,7 +796,7 @@ L(\boldsymbol{\beta})=\prod_{i=1}^{n}p_{i}(\boldsymbol{\beta})^{y_{i}}[1-p_{i}(\
 <td style="text-align: right;">7.958</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -867,7 +867,7 @@ L(\boldsymbol{\beta})=\prod_{i=1}^{n}p_{i}(\boldsymbol{\beta})^{y_{i}}[1-p_{i}(\
 表 12.5 验证集中 10 名会员的概率与分类结果
 </figcaption>
 <div aria-describedby="tbl-classification-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top" style="width:100%;">
+<div class="table-scroll"><table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 14%"/>
 <col style="width: 14%"/>
@@ -980,7 +980,7 @@ L(\boldsymbol{\beta})=\prod_{i=1}^{n}p_{i}(\boldsymbol{\beta})^{y_{i}}[1-p_{i}(\
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -996,7 +996,7 @@ L(\boldsymbol{\beta})=\prod_{i=1}^{n}p_{i}(\boldsymbol{\beta})^{y_{i}}[1-p_{i}(\
 表 12.6 10 名会员在阈值 0.5 下的混淆矩阵
 </figcaption>
 <div aria-describedby="tbl-confusion-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">实际结果</th>
@@ -1016,7 +1016,7 @@ L(\boldsymbol{\beta})=\prod_{i=1}^{n}p_{i}(\boldsymbol{\beta})^{y_{i}}[1-p_{i}(\
 <td style="text-align: right;">4 (TP)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1095,7 +1095,7 @@ F_{1}=\frac{2\operatorname{Precision}\operatorname{Recall}}{\operatorname{Precis
 表 12.7 完整验证集上部分候选阈值的比较
 </figcaption>
 <div aria-describedby="tbl-validation-thresholds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">阈值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></th>
@@ -1135,7 +1135,7 @@ F_{1}=\frac{2\operatorname{Precision}\operatorname{Recall}}{\operatorname{Precis
 <td style="text-align: right;">73.0%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1194,7 +1194,7 @@ F_{1}=\frac{2\operatorname{Precision}\operatorname{Recall}}{\operatorname{Precis
 表 12.8 固定方案在测试集上的预测表现
 </figcaption>
 <div aria-describedby="tbl-test-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">方案</th>
@@ -1223,7 +1223,7 @@ F_{1}=\frac{2\operatorname{Precision}\operatorname{Recall}}{\operatorname{Precis
 <td style="text-align: right;">0.698</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1301,7 +1301,7 @@ p_{i2}&amp;=\frac{\exp(\eta_{i2})}{1+\exp(\eta_{i1})+\exp(\eta_{i2})}.
 表 12.9 同一会员的三种选择概率
 </figcaption>
 <div aria-describedby="tbl-multinomial-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">选择</th>
@@ -1330,7 +1330,7 @@ p_{i2}&amp;=\frac{\exp(\eta_{i2})}{1+\exp(\eta_{i1})+\exp(\eta_{i2})}.
 <td style="text-align: right;">48.42%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1392,7 +1392,7 @@ Y_{i,t+1}=I(\mathrm{roa}_{i,t+1}&lt;0).</annotation></semantics></math></span><s
 表 12.10 预测下一年度亏损的五项特征
 </figcaption>
 <div aria-describedby="tbl-csmar-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">特征</th>
@@ -1427,7 +1427,7 @@ Y_{i,t+1}=I(\mathrm{roa}_{i,t+1}&lt;0).</annotation></semantics></math></span><s
 <td style="text-align: left;">纯国有为 1，纯民营为 0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1449,7 +1449,7 @@ Y_{i,t+1}=I(\mathrm{roa}_{i,t+1}&lt;0).</annotation></semantics></math></span><s
 表 12.11 按目标年度划分预测样本
 </figcaption>
 <div aria-describedby="tbl-csmar-splits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">用途</th>
@@ -1482,7 +1482,7 @@ Y_{i,t+1}=I(\mathrm{roa}_{i,t+1}&lt;0).</annotation></semantics></math></span><s
 <td style="text-align: right;">24.24%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1509,7 +1509,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 表 12.12 三种财务特征组合的亏损概率
 </figcaption>
 <div aria-describedby="tbl-csmar-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">情形</th>
@@ -1538,7 +1538,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <td style="text-align: right;">7.66%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1562,7 +1562,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 表 12.13 2022 年不同跟踪范围的亏损覆盖结果
 </figcaption>
 <div aria-describedby="tbl-csmar-tracking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 20%"/>
 <col style="width: 20%"/>
@@ -1602,7 +1602,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <td style="text-align: right;">387</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1661,7 +1661,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 表 12.14 后续年份的排序与概率表现
 </figcaption>
 <div aria-describedby="tbl-csmar-history-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">模型</th>
@@ -1694,7 +1694,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <td style="text-align: right;">0.446</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1744,7 +1744,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <figure class="quarto-float quarto-float-tbl">
 
 <div aria-describedby="tbl-exercise-likelihood-probabilities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table aria-label="会员记录与候选预测概率" class="caption-top">
+<div class="table-scroll"><table aria-label="会员记录与候选预测概率" class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">会员</th>
@@ -1779,7 +1779,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <td style="text-align: right;">0.35</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1805,7 +1805,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <figure class="quarto-float quarto-float-tbl">
 
 <div aria-describedby="tbl-exercise-threshold-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table aria-label="会员预测概率与实际续订记录" class="caption-top">
+<div class="table-scroll"><table aria-label="会员预测概率与实际续订记录" class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">会员</th>
@@ -1845,7 +1845,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <td style="text-align: right;">0.15</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1883,7 +1883,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <figure class="quarto-float quarto-float-tbl">
 
 <div aria-describedby="tbl-group-exercise-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table aria-label="年度与行业信息的模型比较" class="caption-top">
+<div class="table-scroll"><table aria-label="年度与行业信息的模型比较" class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">模型</th>
@@ -1912,7 +1912,7 @@ p_{i,t+1}=\Lambda\left(\beta_{0}+\beta_{1}\widetilde{\mathrm{roa}}_{it}+\beta_{2
 <td style="text-align: left;">年度、行业及交互项 (提高题)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>

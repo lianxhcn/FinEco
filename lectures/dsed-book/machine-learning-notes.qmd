@@ -106,7 +106,7 @@ html-math-method: mathml
 表 11.1 三条记录的预测比较
 </figcaption>
 <div aria-describedby="tbl-ml-loss-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">记录</th>
@@ -135,7 +135,7 @@ html-math-method: mathml
 <td style="text-align: right;">6.0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -268,7 +268,7 @@ y_{i}=1+2x_{i}-3x_{i}^{3}+\varepsilon_{i},\qquad
 表 11.2 固定模拟数据中的训练拟合
 </figcaption>
 <div aria-describedby="tbl-ml-poly-train-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">多项式次数</th>
@@ -293,7 +293,7 @@ y_{i}=1+2x_{i}-3x_{i}^{3}+\varepsilon_{i},\qquad
 <td style="text-align: right;">0.2248</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -518,7 +518,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 表 11.3 一维系数的收缩结果
 </figcaption>
 <div aria-describedby="tbl-ml-shrinkage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">惩罚参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></th>
@@ -553,7 +553,7 @@ b+\lambda,&amp;b&lt;-\lambda.
 <td style="text-align: right;">0.000</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -732,7 +732,7 @@ Q_{\mathrm{EN}}(\beta)
 表 11.4 相同预测对应的不同惩罚
 </figcaption>
 <div aria-describedby="tbl-ml-identical-penalty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 25%"/>
 <col style="width: 25%"/>
@@ -767,7 +767,7 @@ Q_{\mathrm{EN}}(\beta)
 <td style="text-align: right;">0.16</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -870,7 +870,7 @@ Q_{\mathrm{EN}}(\beta)
 表 11.5 不同惩罚参数的五折验证误差
 </figcaption>
 <div aria-describedby="tbl-ml-cv-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top" style="width:100%;">
+<div class="table-scroll"><table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 14%"/>
 <col style="width: 14%"/>
@@ -929,7 +929,7 @@ Q_{\mathrm{EN}}(\beta)
 <td style="text-align: right;">0.33</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -952,7 +952,7 @@ Q_{\mathrm{EN}}(\beta)
 表 11.6 多项式模型的五折验证结果
 </figcaption>
 <div aria-describedby="tbl-ml-poly-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: right;">次数</th>
@@ -987,7 +987,7 @@ Q_{\mathrm{EN}}(\beta)
 <td style="text-align: right;">0.4956</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1195,7 +1195,7 @@ z_{ij}^{(-k)}
 表 11.7 Lasso 与 Post-Lasso 的系数比较
 </figcaption>
 <div aria-describedby="tbl-ml-postlasso-coefficients-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>特征</th>
@@ -1249,7 +1249,7 @@ z_{ij}^{(-k)}
 <td style="text-align: right;">−0.220</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1490,7 +1490,7 @@ Y=D+s(X)+r(X)+U=r(X)+V+U.
 表 11.8 200 次重复模拟的估计结果
 </figcaption>
 <div aria-describedby="tbl-ml01-ddml-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th>方法</th>
@@ -1530,7 +1530,7 @@ Y=D+s(X)+r(X)+U=r(X)+V+U.
 <td style="text-align: right;">0.060</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1677,7 +1677,7 @@ writing_rules_version: v1.14.0
 表 11.9 七项基础特征
 </figcaption>
 <div aria-describedby="tbl-ml-roa-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <colgroup>
 <col style="width: 33%"/>
 <col style="width: 33%"/>
@@ -1727,7 +1727,7 @@ writing_rules_version: v1.14.0
 <td style="text-align: left;">营业收入的自然对数</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1769,7 +1769,7 @@ writing_rules_version: v1.14.0
 表 11.10 共同样本中的部分记录
 </figcaption>
 <div aria-describedby="tbl-ml-roa-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top" style="width:100%;">
+<div class="table-scroll"><table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 16%"/>
 <col style="width: 16%"/>
@@ -1822,7 +1822,7 @@ writing_rules_version: v1.14.0
 <td style="text-align: right;">19.06</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -1885,7 +1885,7 @@ writing_rules_version: v1.14.0
 表 11.11 数据划分与年度对应
 </figcaption>
 <div aria-describedby="tbl-ml-roa-time-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">数据划分</th>
@@ -1918,7 +1918,7 @@ writing_rules_version: v1.14.0
 <td style="text-align: left;">评价已确定方案</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -2055,7 +2055,7 @@ writing_rules_version: v1.14.0
 表 11.12 参数选择与验证误差
 </figcaption>
 <div aria-describedby="tbl-ml-roa-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">模型</th>
@@ -2096,7 +2096,7 @@ writing_rules_version: v1.14.0
 <td style="text-align: right;">7.8950</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -2150,7 +2150,7 @@ writing_rules_version: v1.14.0
 表 11.13 下一年度 ROA 的历史评价结果
 </figcaption>
 <div aria-describedby="tbl-ml-roa-history-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">模型</th>
@@ -2191,7 +2191,7 @@ writing_rules_version: v1.14.0
 <td style="text-align: right;">7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -2205,7 +2205,7 @@ writing_rules_version: v1.14.0
 表 11.14 Lasso 的分年度历史评价
 </figcaption>
 <div aria-describedby="tbl-ml-roa-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">目标年度</th>
@@ -2238,7 +2238,7 @@ writing_rules_version: v1.14.0
 <td style="text-align: right;">−1.7689</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
@@ -2271,7 +2271,7 @@ writing_rules_version: v1.14.0
 表 11.15 Lasso 的标准化系数
 </figcaption>
 <div aria-describedby="tbl-ml-roa-coefficients-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
+<div class="table-scroll"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">特征</th>
@@ -2308,7 +2308,7 @@ writing_rules_version: v1.14.0
 <td style="text-align: right;">2.1903</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </figure>
 </div>
