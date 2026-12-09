@@ -48,6 +48,7 @@ project:
     - "dsed-companion/tree-model/results/models_v5/selected_parameters.json"
     - "dsed-companion/tree-model/results/models_v5/two_feature_regions.csv"
     - "lectures/dsed-book/causal-basics-lecture.pdf"
+    - "lectures/dsed-book/causal-basics-slides.pdf"
     - "lectures/dsed-book/figures/causal-basics/fig-ab-outcomes-times-v3.png"
     - "lectures/dsed-book/figures/causal-basics/fig-causal-comparisons-times-v3.png"
     - "lectures/dsed-book/figures/causal-basics/fig-controls-adjustment-scatter-times-v3.png"

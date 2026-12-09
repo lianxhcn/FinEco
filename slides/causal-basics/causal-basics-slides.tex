@@ -1,0 +1,959 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice here with figures/ next to this file.
+% FinEco Chapter 9, published snapshot 9e18031, 2026-12-09.
+% Class timing: 9.1 ends at minute 23, 9.2 at 45, 9.3 at 64, 9.4 at 84.
+% The PDF bookmarks follow the numbered sections and subsections of the book.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\usepackage{booktabs,tabularx}
+
+\newcommand{\deckCJKfont}[2][]{%
+  \setCJKsansfont[#1]{#2}%
+  \setCJKmonofont[#1]{#2}%
+}
+\IfFontExistsTF{Microsoft YaHei}{
+  \deckCJKfont{Microsoft YaHei}
+}{
+  \IfFontExistsTF{Noto Sans CJK SC}{
+    \deckCJKfont{Noto Sans CJK SC}
+  }{
+    \deckCJKfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  }
+}
+
+\definecolor{FinNavy}{HTML}{172C49}
+\definecolor{FinInk}{HTML}{172536}
+\definecolor{FinMuted}{HTML}{465A6E}
+\definecolor{FinTeal}{HTML}{056960}
+\definecolor{FinMint}{HTML}{E6F3EF}
+\definecolor{FinCoverAccent}{HTML}{8BDBC9}
+
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamercolor{normal text}{fg=FinInk,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=FinNavy}
+\setbeamercolor{footline}{fg=FinMuted,bg=white}
+\setbeamercolor{structure}{fg=FinTeal}
+\setbeamercolor{block title}{fg=FinTeal,bg=FinMint}
+\setbeamercolor{block body}{fg=FinInk,bg=FinMint}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\small}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{navigation symbols}{}
+\graphicspath{{figures/}{../../lectures/dsed-book/figures/causal-basics/}}
+\linespread{1.12}
+
+\newcommand{\bookurl}{https://lianxhcn.github.io/FinEco/lectures/dsed-book/causal-basics.html}
+\newcommand{\bookfooter}{}
+\newcommand{\setbookfooter}[2]{%
+  \renewcommand{\bookfooter}{\href{\bookurl\##1}{\textcolor{FinTeal}{\bfseries 在线讲义\enspace #2}}}%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=8mm,rightskip=8mm,ht=8.2mm,dp=4.5mm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \vskip1.7mm%
+}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.7mm,dp=2.4mm]{footline}
+    \hbox to \paperwidth{\hskip8mm\usebeamerfont{footline}%
+      \bookfooter\hfil\insertframenumber\;/\;\inserttotalframenumber\hskip8mm}%
+  \end{beamercolorbox}%
+}
+
+\newcommand{\slidetitle}{}
+\newcommand{\booksubsection}[2]{%
+  \subsection{#1 #2}%
+  \renewcommand{\slidetitle}{#1\enspace #2}%
+}
+\newcommand{\topic}[1]{{\large\bfseries\color{FinNavy}#1\par}\vspace{1.8mm}}
+\newcommand{\contextline}[1]{\noindent\textcolor{FinMuted}{#1}\par\medskip}
+\newcommand{\valuetext}[1]{\textcolor{FinTeal}{\bfseries #1}}
+\newcommand{\tableformat}{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{6pt}}
+\newcommand{\tablecomment}[1]{\par\medskip{\small #1\par}}
+\newcommand{\readfigure}[2]{%
+  {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par}%
+}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\title{第 9 章 因果推断基础}
+\author{连玉君}
+\hypersetup{
+  pdfsubject={金融计量经济学，FinEco 第 9 章课堂幻灯片},
+  pdfborder={0 0 0},
+  bookmarksopen=true
+}
+
+\begin{document}
+
+{
+\setbeamercolor{background canvas}{bg=FinNavy}
+\begin{frame}[plain,t]
+  \vspace*{10mm}
+  {\large\color{FinCoverAccent} 金融计量经济学 \quad LN429\par}
+  \vspace{6mm}
+  {\Large\color{white} 第 9 章\par}
+  \vspace{1mm}
+  {\fontsize{30}{36}\selectfont\bfseries\color{white} 因果推断基础\par}
+  \vspace{3mm}
+  {\color{FinCoverAccent}\rule{24mm}{1pt}\par}
+  \vspace{3mm}
+  {\normalsize\color{white} 随机实验、断点回归与回归调整\par}
+  \vfill
+  {\small\color{white} 连玉君 \quad 中山大学岭南学院\par}
+  \vspace{6mm}
+\end{frame}
+}
+
+\section{9.1 因果问题与反事实}
+\booksubsection{9.1.1}{比较结果与因果问题}
+
+{
+\setbookfooter{tbl-causal-store-history}{表 9.1}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.1\quad 两家门店的缺货率记录}
+  \contextline{A 店在 2025 年 1 月启用自动补货系统，C 店一直使用传统方式。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrrrrr@{}}
+    \toprule
+    门店 & $t_{-1}$ (2024-07) & $t_{0}$ (2025-01) & $t_{+1}$ (2025-07) & 前半年变化 & 后半年变化 \\
+    \midrule
+    A (试点) & $7.0$ & $8.4$ & $9.5$ & $+1.4$ & $+1.1$ \\
+    C (对照) & $3.9$ & $4.9$ & $7.4$ & $+1.0$ & $+2.5$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{缺货率用百分数表示，变化量用百分点表示。}
+  \begin{block}{需要一个比较基准}
+    A 店上线半年后缺货率为 9.5\%。如果它在同一时期仍用传统方式，缺货率会是多少？
+  \end{block}
+\end{frame}
+}
+
+{
+\setbookfooter{fig-causal-comparisons}{图 9.1}
+\begin{frame}[t]{\slidetitle}
+  \topic{图 9.1\quad 三种简单比较}
+  \readfigure{43mm}{fig-causal-comparisons-times-v3.png}
+  \smallskip
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.31\textwidth}
+      \textbf{前后比较}\quad $8.4\%$\par
+      假定原缺货率保持不变
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \textbf{线性外推}\quad $9.8\%$\par
+      假定原上升趋势继续
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \textbf{同期比较}\quad $7.4\%$\par
+      假定 C 店代表 A 店的反事实
+    \end{column}
+  \end{columns}
+\end{frame}
+}
+
+\booksubsection{9.1.2}{潜在结果与反事实}
+
+{
+\setbookfooter{tbl-causal-observed-outcomes}{表 9.2}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.2\quad 评估时点能够观察到的潜在结果}
+  \contextline{$D_{i}=1$ 表示使用新系统。对同一门店 $i$ 和同一评估时点，$Y_{i}(0)$、$Y_{i}(1)$ 分别是两种补货方式下的缺货率。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LCCC@{}}
+    \toprule
+    门店 & $D_{i}$ & $Y_{i}(0)$ & $Y_{i}(1)$ \\
+    \midrule
+    A & $1$ & ？ & $9.5$ \\
+    C & $0$ & $7.4$ & ？ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{缺货率用百分数表示。问号表示该店在同一评估时点未实现的结果。}
+  \[
+    Y_{i}=D_{i}Y_{i}(1)+(1-D_{i})Y_{i}(0).
+  \]
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{个体处理效应}
+  \contextline{对同一家店，在同一评估时点比较两种补货方式。}
+  \[
+    \tau_{i}=Y_{i}(1)-Y_{i}(0).
+  \]
+  假设 A 店在 7 月继续用传统方式时，缺货率会达到 11.1\%。由此得到
+  \[
+    \tau_{A}=9.5-11.1=-1.6 .
+  \]
+  在这个设定下，A 店的实际缺货率比上线前上升 1.1 个百分点，比同月的反事实低 1.6 个百分点。
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{稳定单位处理值假设 (SUTVA)}
+  \begin{block}{无干扰}
+    一家门店的补货安排只改变自己的潜在结果。若试点店优先获得配送，可能挤占对照店的货源。
+  \end{block}
+  \medskip
+  \begin{block}{处理内容明确}
+    同一个处理状态应对应清楚的方案。系统版本、培训或配送安排的差异，可能改变这个状态下的结果。
+  \end{block}
+\end{frame}
+
+\booksubsection{9.1.3}{平均处理效应}
+
+{
+\setbookfooter{tbl-causal-potential-outcomes}{表 9.3}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.3\quad 五家门店的潜在结果与处理效应}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LCRRR@{}}
+    \toprule
+    门店 & $D_{i}$ & $Y_{i}(0)$ & $Y_{i}(1)$ & $\tau_{i}$ \\
+    \midrule
+    A & $1$ & $11.1^{\dagger}$ & $9.5$ & $-1.6$ \\
+    B & $1$ & $13.5^{\dagger}$ & $10.5$ & $-3.0$ \\
+    C & $0$ & $7.4$ & $6.6^{\dagger}$ & $-0.8$ \\
+    D & $0$ & $7.6$ & $6.4^{\dagger}$ & $-1.2$ \\
+    E & $0$ & $9.0$ & $7.1^{\dagger}$ & $-1.9$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{$\dagger$ 为教学设定的反事实结果。潜在结果以百分数计，处理效应以百分点计。}
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{ATT 与 ATC 各对哪些门店求平均？}
+  \(E[\cdot]\) 表示期望，式中的竖线表示按分组条件取平均。
+  \[
+    \begin{aligned}
+      \mathrm{ATT}
+         &=E[\tau_{i}\mid D_{i}=1]
+           =\frac{-1.6-3.0}{2}=-2.3,\\[3pt]
+      \mathrm{ATC}
+         &=E[\tau_{i}\mid D_{i}=0]
+           =\frac{-0.8-1.2-1.9}{3}=-1.3.
+    \end{aligned}
+  \]
+  ATT 对 A、B 两家试点店求平均。ATC 对 C、D、E 三家对照店求平均，也记为 ATU。
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{ATE 用两组各自的人数占比加权}
+  令 $p$ 为全部研究对象中处理组的占比。
+  \[
+    \begin{aligned}
+      \mathrm{ATE}
+        &= E[Y_{i}(1)-Y_{i}(0)]\\
+        &= p\,\mathrm{ATT}+(1-p)\,\mathrm{ATC}\\
+        &= \tfrac{2}{5}\times(-2.3)+\tfrac{3}{5}\times(-1.3)
+          = -1.7 .
+    \end{aligned}
+  \]
+  若重新把传统方式定义为处理，比较方向变为传统方式减新系统，原处理组和原对照组的标签同时对调。
+\end{frame}
+
+\booksubsection{9.1.4}{组间差异与选择偏差}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{试点店的平均缺货率为什么仍然更高？}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.31\textwidth}
+      \textbf{试点组实际}\par\medskip
+      {\LARGE\color{FinTeal}$10.0\%$}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \textbf{对照组实际}\par\medskip
+      {\LARGE\color{FinTeal}$8.0\%$}
+    \end{column}
+    \begin{column}{.34\textwidth}
+      \textbf{试点组继续用传统方式}\par\medskip
+      {\LARGE\color{FinTeal}$12.3\%$}
+    \end{column}
+  \end{columns}
+  \[
+    \underbrace{10.0-8.0}_{+2.0}
+      = \underbrace{(10.0-12.3)}_{-2.3}
+      + \underbrace{(12.3-8.0)}_{+4.3}.
+  \]
+  $12.3\%$ 是五店设例给定的反事实均值。实际差距为 ATT 与选择偏差之和，三个差值都用百分点表示。
+\end{frame}
+
+{
+\setbookfooter{sec-causal-selection}{9.1.4}
+\begin{frame}[t]{\slidetitle}
+  \topic{实际差距的分解}
+  \contextline{令 $\Delta_{\mathrm{obs}}=E[Y_{i}\mid D_{i}=1]-E[Y_{i}\mid D_{i}=0]$。}
+  \[
+    \begin{aligned}
+      \Delta_{\mathrm{obs}}
+      &= \underbrace{E[Y_{i}(1)-Y_{i}(0)\mid D_{i}=1]}_{\mathrm{ATT}}\\
+      &\quad+
+         \underbrace{E[Y_{i}(0)\mid D_{i}=1]-E[Y_{i}(0)\mid D_{i}=0]}_{\mathrm{Selection\ bias}} .
+    \end{aligned}
+  \]
+  选择偏差来自两组在都沿用传统方式时的原有差异。
+  \begin{block}{如果改用抽签}
+    原本更容易缺货的门店还会系统性地集中在试点组吗？
+  \end{block}
+\end{frame}
+}
+
+\section{9.2 随机实验与 A/B 测试}
+\booksubsection{9.2.1}{随机分配与因果识别}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{固定 60 家合格门店，抽签分成 20 家和 40 家}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.31\textwidth}
+      \textbf{确定名单}\par\smallskip
+      $t_{0}$，2025 年 1 月\par
+      选定 60 家合格门店
+    \end{column}
+    \begin{column}{.32\textwidth}
+      \textbf{完全随机分配}\par\smallskip
+      20 家试用新系统\par
+      40 家沿用传统方式
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \textbf{记录缺货率}\par\smallskip
+      $t_{+1}$，2025 年 7 月\par
+      按同一口径计算
+    \end{column}
+  \end{columns}
+  \vspace{5mm}
+  给定两组人数，每种符合人数要求的分组有相同的抽中机会。对每家门店，分组状态和两种潜在结果相互独立。
+  \[
+    \{Y_{i}(0),Y_{i}(1)\}\perp D_{i}.
+  \]
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{均值差为什么能估计实验门店的 ATE？}
+  \contextline{固定门店和各店的潜在结果，只设想重复抽签。}
+  \begin{itemize}
+    \item 处理组均值来自被抽中门店的 $Y_{i}(1)$。
+    \item 对照组均值来自其余门店的 $Y_{i}(0)$。
+    \item 按分配机制取平均，两组分别代表全体实验门店在两种安排下的平均缺货率。
+  \end{itemize}
+  \[
+    E_{\mathbf D}[\overline Y_{1}-\overline Y_{0}]
+       =\frac{1}{60}\sum_{i=1}^{60}\bigl[Y_{i}(1)-Y_{i}(0)\bigr].
+  \]
+  \(E_{\mathbf D}\) 表示对分组取期望。一次抽签仍可能产生两组基期特征差异。
+\end{frame}
+
+\booksubsection{9.2.2}{A/B 测试的设计与实施}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{抽签前定名单、干预内容和评价指标}
+  \begin{itemize}
+    \item \textbf{入选名单}\quad 在抽签前确定合格门店并保存名单。
+    \item \textbf{干预内容}\quad 事先说明两组的订货、培训和配送安排。
+    \item \textbf{评价指标}\quad 在同一时间段和固定时点检查相同范围的商品，先算每家店的缺货率，再算组均值。
+  \end{itemize}
+  \begin{block}{一家店的缺货率}
+    100 种商品监测 30 天。3,000 次检查中 240 次缺货，该店缺货率为
+    \(240/3000\times100\%=8\%\)。
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{保留原分组，分别记录执行和结果缺失}
+  若 20 家试点中有 5 家未按计划使用系统，仍按原来的 20 家和 40 家比较，估计安排上线的\textbf{意向处理效应 (ITT)}。
+  \par\medskip
+  用原分组比较时仍要追查漏报。逐组核对缺失门店、漏报次数和原因，保留缺失标记，并说明可用记录覆盖哪些门店。
+  \par\medskip
+  \small 实际采用新系统的 15 家店可能有更强的执行能力，按执行情况分组会改变比较对象。
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{核查跨店干扰并固定正式评估时点}
+  \begin{itemize}
+    \item 配送或调货可能使处理组的安排影响对照组。对照原定货源与实际配送。
+    \item 本例在 $t_{+1}$ 正式评价。反复查看结果并在首次显著时结束，会改变原有检验的错误概率。
+    \item 已有正式分组表时核对名单、组别与人数。为新实验分组时，从固定名单等概率、不放回抽取，并保存分组。
+  \end{itemize}
+\end{frame}
+
+\booksubsection{9.2.3}{实验结果分析}
+
+{
+\setbookfooter{tbl-ab-records}{表 9.4}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.4\quad 实验数据的部分记录 (\texttt{abtest.csv})}
+  \contextline{模拟实验包含 60 家门店，每行是一家店。预定分组与实际实施一致，评价结果完整。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LCRR@{}}
+    \toprule
+    门店 & 分配状态 & $t_{0}$ 缺货率 & $t_{+1}$ 缺货率 \\
+    \midrule
+    R01 & $1$ & $9.42$ & $8.11$ \\
+    R02 & $0$ & $8.73$ & $9.71$ \\
+    R04 & $0$ & $9.76$ & $9.21$ \\
+    R06 & $1$ & $8.22$ & $7.95$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{缺货率以百分数计。分配状态为 1 表示新系统，为 0 表示传统方式。}
+\end{frame}
+}
+
+{
+\setbookfooter{tbl-ab-summary}{表 9.5}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.5\quad 两组门店的缺货率}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LRRR@{}}
+    \toprule
+    组别 & 门店数 & $t_{+1}$ 均值 & $t_{+1}$ 标准差 \\
+    \midrule
+    对照组 & $40$ & $9.126$ & $1.03$ \\
+    处理组 & $20$ & $7.803$ & $1.02$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{均值表示百分数，标准差及两组均值差以百分点计。}
+  \[
+    \widehat{\tau} = \overline Y_{1}-\overline Y_{0}
+       \approx 7.803-9.126\approx-1.32 .
+  \]
+  估计对象为这 60 家实验门店在 2025 年 7 月的 ATE。
+\end{frame}
+}
+
+{
+\setbookfooter{fig-ab-outcomes}{图 9.2}
+\begin{frame}[t]{\slidetitle}
+  \topic{图 9.2\quad 两组门店在评估时点的缺货率}
+  \readfigure{49mm}{fig-ab-outcomes-times-v3.png}
+  \tablecomment{每个点是一家模拟门店，黑色菱形表示组均值。}
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{均值差的标准误与 Welch 区间}
+  \(s_{d}^{2}\) 为组 $d$ 的样本方差，$n_{d}$ 为该组门店数。
+  \[
+    \widehat{\mathrm{SE}}(\widehat{\tau})=
+      \sqrt{\frac{s_{1}^{2}}{n_{1}}+\frac{s_{0}^{2}}{n_{0}}}
+      \approx 0.28 .
+  \]
+  \[
+    t\approx-4.72,\qquad p<0.001,\qquad
+    \mathrm{CI}_{95\%}=[-1.89,-0.76].
+  \]
+  效应、标准误和区间端点均以百分点计。日常检查用来计算每家店的缺货率，标准误按 20 家与 40 家门店计算。
+\end{frame}
+
+{
+\setbookfooter{sec-causal-ab-results}{9.2.3}
+\begin{frame}[t]{\slidetitle}
+  \topic{用只含分组指示变量的 OLS 复核}
+  \[
+    Y_{i}=\alpha+\tau D_{i}+\varepsilon_{i},\qquad
+    \widehat\alpha=\overline Y_{0},\quad
+    \widehat\tau=\overline Y_{1}-\overline Y_{0}.
+  \]
+  \begin{itemize}
+    \item 组别系数约为 $-1.32$ 个百分点。
+    \item 该回归的 HC2 标准误与均值差的标准误相同，约为 $0.28$ 个百分点。
+    \item 双侧 $p$ 值和 95\% 置信区间按 Welch 方法报告。
+  \end{itemize}
+\end{frame}
+}
+
+\booksubsection{9.2.4}{随机实验的适用边界}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{这次分组支持什么范围的结论？}
+  \begin{itemize}
+    \item \textbf{门店范围}\quad 实验提供这 60 家入选门店的比较。门店如何入选决定可适用的更大范围。
+    \item \textbf{评价时点}\quad 估计的是上线半年后的缺货率差异。
+    \item \textbf{精度}\quad 门店间的缺货率波动会影响标准误。可按门店类型分层后在层内抽签，并按相应设计分析。
+    \item \textbf{分配依据}\quad 试点若已由制度安排，可检查资格门槛两侧是否能提供可比的结果。
+  \end{itemize}
+\end{frame}
+
+\section{9.3 断点回归设计 (RDD)}
+\booksubsection{9.3.1}{资格门槛与局部比较}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{80 平方米资格门槛的精确断点设计}
+  \contextline{教学模拟。登记面积 $A_{i}$ 按政策公布前核定的数据确定，效果用实施半年后连续三个月的月均用电量衡量。}
+  \[
+    D_{i}=\mathbf{1}\{A_{i}\leq80\}.
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.46\textwidth}
+      \textbf{左侧，符合资格}\par\smallskip
+      {\LARGE\color{FinTeal}$79.9\ \mathrm{m}^{2}$}\par
+      获得改造，$D_{i}=1$
+    \end{column}
+    \begin{column}{.46\textwidth}
+      \textbf{右侧，超过门槛}\par\smallskip
+      {\LARGE\color{FinTeal}$80.1\ \mathrm{m}^{2}$}\par
+      继续原状，$D_{i}=0$
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\booksubsection{9.3.2}{门槛处的反事实}
+
+{
+\setbookfooter{fig-rdd-mechanism}{图 9.3}
+\begin{frame}[t]{\slidetitle}
+  \topic{图 9.3\quad 资格门槛与潜在结果的连续性}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.56\textwidth}
+      \readfigure{50mm}{fig-rdd-continuity-v5.png}
+    \end{column}
+    \begin{column}{.40\textwidth}
+      令 $m_{d}(a)=E[Y_{i}(d)\mid A_{i}=a]$，表示给定面积的潜在平均用电量。\par\medskip
+      两条曲线在门槛处各自连续。实线表示各侧观察到的关系，虚线表示反事实关系。\par\medskip
+      \valuetext{\(\tau_{80}=m_{1}(80)-m_{0}(80)\)}
+    \end{column}
+  \end{columns}
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{比较的是同一面积位置上的两个极限}
+  面积从门槛两侧靠近 80 平方米时，同一种改造状态下的条件均值趋向同一高度。观察数据中的左、右两侧分别提供改造与未改造状态的结果。
+  \[
+    \begin{aligned}
+      \tau_{80}
+        &= E[Y_{i}(1)-Y_{i}(0)\mid A_{i}=80]\\
+        &= \lim_{a\uparrow80} E[Y_{i}\mid A_{i}=a]
+          - \lim_{a\downarrow80} E[Y_{i}\mid A_{i}=a].
+    \end{aligned}
+  \]
+  若同一面积门槛同时触发电价补贴，观察到的用电量跳跃可能包含两项政策的作用。
+\end{frame}
+
+\booksubsection{9.3.3}{局部回归与效果估计}
+
+{
+\setbookfooter{tbl-rdd-records}{表 9.6}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.6\quad 门槛附近的四条商铺记录}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LRCRR@{}}
+    \toprule
+    商铺编号 & 登记面积 & 改造状态 & 月均用电量 & 经营年限 \\
+    \midrule
+    A638 & $79.9$ & $1$ & $723.7$ & $1.4$ \\
+    A238 & $79.9$ & $1$ & $918.2$ & $12.7$ \\
+    A138 & $80.1$ & $0$ & $875.9$ & $4.6$ \\
+    A251 & $80.2$ & $0$ & $782.4$ & $5.0$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{模拟数据 \texttt{shop\_energy\_public.csv}。面积用平方米，用电量用千瓦时，经营年限用年。}
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{以带宽 5 平方米内的同斜率模型起步}
+  全样本改造组和未改造组均值分别为 621.4 和 1,030.6 千瓦时，两组面积范围不同。
+  \par\medskip
+  取 $|A_{i}-80|\leq5$ 后共有 128 家商铺，左侧 68 家，右侧 60 家。
+  \[
+    Y_{i}=\alpha+\tau D_{i}+\beta A_{i}+\varepsilon_{i}.
+  \]
+  \begin{itemize}
+    \item 两条拟合线的斜率均为 $\widehat\beta$，左侧的截距比右侧多 $\widehat\tau$。
+    \item 预测值在不同面积上相减，差距还取决于斜率。将两条线延至 80 平方米再相减，得到 $\widehat\tau$。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{把面积的原点移到门槛}
+  定义中心化面积 $x_{c,i}=A_{i}-80$。代入原模型得到
+  \[
+    Y_{i}=\alpha_{c}+\tau D_{i}+\beta x_{c,i}+\varepsilon_{i},
+    \qquad \alpha_{c}=\alpha+80\beta .
+  \]
+  \begin{block}{直接从截距读取断点处的预测值}
+    在 $x_{c,i}=0$ 时，未改造状态的预测值为 $\widehat\alpha_{c}$，改造状态为 $\widehat\alpha_{c}+\widehat\tau$。
+  \end{block}
+  中心化保留两侧拟合值与断点效应，只改变截距所对应的位置。
+\end{frame}
+
+{
+\setbookfooter{tbl-rdd-centering}{表 9.7}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.7\quad 中心化前后的回归结果与断点处预测值}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrr@{}}
+    \toprule
+    比较项目 & 使用原面积 $A_{i}$ & 使用中心化面积 $x_{c,i}$ \\
+    \midrule
+    截距 & $282.2$ & $840.0$ \\
+    面积变量的系数 & $7.0$ & $7.0$ \\
+    改造状态的系数 $\widehat{\tau}$ & $-71.4$ & $-71.4$ \\
+    断点处未改造状态的预测值 & $840.0$ & $840.0$ \\
+    断点处改造状态的预测值 & $768.6$ & $768.6$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{同一带宽 $h=5$、同一批 128 家商铺。两种写法的 HC3 标准误均为 29.2 千瓦时。表中读数保留一位小数。}
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{扩大窗口，并让门槛两侧可以有不同斜率}
+  将带宽从 $h=5$ 扩大到 $h=10$，窗口内样本增至 255 家。加入交互项 $D_{i}x_{c,i}$，可在两侧分别拟合斜率。
+  \[
+    Y_{i}=\alpha_{c}+\tau D_{i}
+            +\beta_{1}x_{c,i}+\beta_{2}D_{i}x_{c,i}+\varepsilon_{i}.
+  \]
+  \begin{itemize}
+    \item 左侧改造，斜率为 $\beta_{1}+\beta_{2}$。右侧未改造，斜率为 $\beta_{1}$。
+    \item 门槛处的面积项与交互项均为零，两侧高度分别为 $\alpha_{c}+\tau$ 与 $\alpha_{c}$。
+    \item 拟合得到左侧 762.6 千瓦时、右侧 830.4 千瓦时，断点估计约为 $-67.8$ 千瓦时。
+  \end{itemize}
+\end{frame}
+
+{
+\setbookfooter{fig-rdd-flexibility}{图 9.4}
+\begin{frame}[t]{\slidetitle}
+  \topic{图 9.4\quad 相同带宽下的分侧线性与分侧二次拟合}
+  \readfigure{49mm}{fig-rdd-flexibility-times-v4.png}
+  \tablecomment{两图共用 70 至 90 平方米的 255 家商铺。圆点是门槛处预测值，跳跃按左侧减右侧计算。}
+\end{frame}
+}
+
+{
+\setbookfooter{tbl-rdd-flexibility}{表 9.8}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.8\quad 相同带宽下三种模型的比较}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrr@{}}
+    \toprule
+    模型 & 处理效应估计 & HC3 标准误 \\
+    \midrule
+    两侧斜率相同的线性模型 & $-70.5$ & $20.3$ \\
+    两侧斜率不同的线性模型 & $-67.8$ & $20.4$ \\
+    两侧分别拟合的二次模型 & $-42.8$ & $31.3$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{三行都使用 $h=10$ 内的 255 家商铺。估计与标准误的单位均为千瓦时。}
+  二次项允许曲率变化，在门槛处取零。规格变化仍会改变拟合的高度。本例改用分侧二次模型后，估计的节电量变小，标准误增大。
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{选择带宽时在看哪种误差？}
+  \begin{itemize}
+    \item 窄窗口更容易用直线近似，但可用观察值较少。
+    \item 宽窗口提供更多数据，需检查窗口内的曲线形状。
+    \item HC3 标准误描述给定局部模型下的波动。局部函数近似偏差需要另行处理。
+  \end{itemize}
+  \medskip
+  使用相邻带宽和低阶函数形式检查门槛处跳跃的稳定性。带宽变化时，估计对象仍是断点处的局部效应。
+\end{frame}
+
+\booksubsection{9.3.4}{结果审查与适用范围}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{先核查制度执行，再解释门槛处跳跃}
+  \begin{itemize}
+    \item \textbf{执行顺序}\quad 核对政策文件、登记面积与实际改造状态是否吻合。资格与实际接受处理不完全一致时，需要重新界定所估计的效应。
+    \item \textbf{面积申报和政策叠加}\quad 核查登记面积是否可改、门槛附近有无异常聚集，以及同一门槛是否触发其他政策。
+    \item \textbf{事前特征}\quad 以经营年限为结果，带宽 10 内的分侧线性差距约为 0.9 年，HC3 标准误约为 1.0 年。
+  \end{itemize}
+  \small 经营年限的估计精度有限，其他特征是否连续仍需另行核查。
+\end{frame}
+
+{
+\setbookfooter{tbl-rdd-sensitivity}{表 9.9}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.9\quad 不同带宽下的分侧线性估计}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrrrr@{}}
+    \toprule
+    带宽 $h$ & 左侧商铺数 & 右侧商铺数 & 处理效应估计 & HC3 标准误 \\
+    \midrule
+    $5$ & $68$ & $60$ & $-68.7$ & $29.3$ \\
+    $10$ & $132$ & $123$ & $-67.8$ & $20.4$ \\
+    $15$ & $211$ & $181$ & $-74.8$ & $16.3$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{带宽以平方米计，处理效应估计及标准误以千瓦时计。}
+  三个点估计方向一致、幅度相近。判断结果所支持的精度时，同时看带宽、规格及制度执行的证据。
+\end{frame}
+}
+
+\section{9.4 回归调整法}
+\booksubsection{9.4.1}{条件比较与选择偏差}
+
+{
+\setbookfooter{tbl-controls-size}{表 9.10}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.10\quad 不同规模门店的缺货率比较}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrrrr@{}}
+    \toprule
+    门店规模 & 处理组家数 & 对照组家数 & 处理组均值 (\%) & 对照组均值 (\%) \\
+    \midrule
+    大店 & $16$ & $4$ & $8.0$ & $10.0$ \\
+    小店 & $4$ & $16$ & $4.0$ & $6.0$ \\
+    \midrule
+    全部门店 & $20$ & $20$ & $7.2$ & $6.8$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{手算例。汇总差距为 $+0.4$ 个百分点。大店和小店各自的组间差距均为 $-2$ 个百分点。}
+  请用表中的家数算出两组的大店占比，看看汇总时用的是哪两种门店构成。
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{在相同事前特征下建立可比性}
+  令 $X_{i}$ 为用于比较的事前特征。讲义的条件独立假设为
+  \[
+    \{Y_{i}(0),Y_{i}(1)\}\perp D_{i}\mid X_{i}.
+  \]
+  \begin{itemize}
+    \item 给定事前特征后，潜在结果与是否进入试点独立。估计 ATT 尤其依赖未处理潜在结果的条件均值可比。
+    \item 试点店的特征范围内要有同类对照店。若所有大店都上线，就缺少大店在未上线状态下的参照。
+  \end{itemize}
+  \small 表 9.10 的两档差值可见。两组门店为何可比，仍需根据试点规则判断。
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{按试点组的门店构成标准化}
+  按同规模对照店的均值构造反事实，再按 20 家试点店的规模构成取加权平均。
+  \[
+    \frac{16}{20}\times10\%+\frac{4}{20}\times6\%=9.2\%.
+  \]
+  \begin{block}{把参照改成同一批门店的未上线结果}
+    试点店的实际缺货率为 7.2\%。在可比性条件下，以 9.2\% 为参照，ATT 的手算估计为 $-2.0$ 个百分点。
+  \end{block}
+  直接比较用的是以小店为主的对照组均值 6.8\%。标准化后，参照值按试点组的规模构成计算。
+\end{frame}
+
+\booksubsection{9.4.2}{回归调整与反事实预测}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{四格表怎样写成回归预测式？}
+  令 $l=1$ 表示大店，$l=0$ 表示小店。表 9.10 的四个组均值可写成
+  \[
+    \widehat m(d,l)=6-2d+4l.
+  \]
+  以大店为例，使用新系统和传统方式的预测值分别是 8\% 和 10\%。小店的预测值分别是 4\% 和 6\%。
+  \par\medskip
+  当事前特征较多时，可用回归估计给定处理状态与门店特征时的条件均值。
+  \[
+    Y_{i}=\alpha+\tau D_{i}+X_{i}'\beta+\varepsilon_{i},
+    \qquad E[\varepsilon_{i}\mid D_{i},X_{i}]=0.
+  \]
+\end{frame}
+
+{
+\setbookfooter{sec-causal-controls-regression}{9.4.2}
+\begin{frame}[t]{\slidetitle}
+  \topic{用同一家试点店的特征做两次预测}
+  对每家试点店保留 $X_{i}$，分别把 $D_{i}$ 置为 1 和 0，计算两种安排的预测差。
+  \[
+    \widehat{\tau}_{\mathrm{ATT}}=
+    \frac{1}{n_{1}}\sum_{i:D_{i}=1}
+      \left[\widehat m(1,X_{i})-\widehat m(0,X_{i})\right].
+  \]
+  \(n_{1}\) 是试点店数。加性模型下，每家店的预测差都等于处理变量系数。采用交互项后，仍按目标试点组平均各家店的预测差。
+  \par\medskip
+  计算依赖模型对条件均值的描述，因果解释依赖事前特征能否建立可比性。
+\end{frame}
+}
+
+\booksubsection{9.4.3}{控制变量的选择}
+
+{
+\setbookfooter{fig-controls-variable-roles}{图 9.5}
+\begin{frame}[t]{\slidetitle}
+  \topic{图 9.5\quad 控制变量的三种因果关系}
+  \readfigure{38mm}{fig-controls-variable-roles-times-v3.png}
+  \smallskip
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.31\textwidth}
+      门店规模同时影响上线和缺货率，可用于建立同类比较。
+    \end{column}
+    \begin{column}{.31\textwidth}
+      控制启用后的库存，会截断新系统通过库存影响缺货率的路径。
+    \end{column}
+    \begin{column}{.31\textwidth}
+      历史考核得分源于两个因素。固定得分可能引入新的关联。
+    \end{column}
+  \end{columns}
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{用业务过程判断变量的角色}
+  \begin{itemize}
+    \item 企业是否优先选大店或基期缺货严重的门店？这些事前特征会怎样影响评估期结果？
+    \item 库存是在上线前还是上线后记录？若估计总效应，需要保留由上线后库存传导的路径。
+    \item 管理能力、数字化基础等因素如何进入考核记录？同样的考核得分能否对应很不同的门店？
+  \end{itemize}
+  \medskip
+  查阅上线规则、变量口径和记录时点。若管理能力等因素未记录，说明它们可能留在比较中的影响。
+\end{frame}
+
+\booksubsection{9.4.4}{分析实施与结果解释}
+
+{
+\setbookfooter{tbl-controls-monthly-records}{表 9.11}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.11\quad 门店月度记录的节选 (\texttt{replenish.csv})}
+  \contextline{独立的教学模拟。100 家门店中，首批 40 家于 2025 年 1 月上线，评价月份为 2025 年 7 月。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LCCRR@{}}
+    \toprule
+    store & month & pilot & active & stockout (\%) \\
+    \midrule
+    $1$ & 2024-12 & $1$ & $0$ & $11.82$ \\
+    $1$ & 2025-07 & $1$ & $1$ & $9.72$ \\
+    $41$ & 2024-12 & $0$ & $0$ & $13.40$ \\
+    $41$ & 2025-07 & $0$ & $0$ & $13.89$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{\texttt{pilot} 标记首批试点，\texttt{active} 标记当月实际启用。沿门店编号匹配基期与评价期。}
+\end{frame}
+}
+
+{
+\setbookfooter{tbl-controls-analysis-records}{表 9.12}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.12\quad 同店两期配对后的分析记录}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}ccRRRLR@{}}
+    \toprule
+    store & pilot & base (\%) & stockout (\%) & area100 & type & depend \\
+    \midrule
+    $1$ & $1$ & $11.82$ & $9.72$ & $0.12118$ & community & $0.680$ \\
+    $41$ & $0$ & $13.40$ & $13.89$ & $0.05318$ & community & $0.589$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{\texttt{base} 取 2024 年 12 月缺货率，\texttt{stockout} 取 2025 年 7 月缺货率。两行是整理后的节选，模型使用 100 家门店。}
+  \medskip
+  \texttt{area100} 以 100 家门店平均面积 99.582 平方米中心化，再除以 100。\texttt{depend} 为基期配送依赖程度的 0–1 指数。
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{核对基期特征和共同支持}
+  \begin{itemize}
+    \item 基期为上线前最近一个完整月份。2025 年 1 月的整月缺货率已经包含上线后的记录。
+    \item 主模型使用基期缺货率、面积、类型和基期配送依赖程度。
+    \item 共同支持需要核对特征的组合。例如，单独存在面积大的对照店和基期高缺货的对照店，仍要检查是否存在同时满足两项条件的对照店。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{对同一批 40 家试点店作两次预测}
+  \contextline{以 7 月缺货率对试点指标和事前特征回归。}
+  {\small\texttt{stockout \textasciitilde{} pilot + base + area100 + C(type) + depend}\par}
+  \medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.45\textwidth}
+      \textbf{令 \texttt{pilot}=1}\par\medskip
+      新系统下预测均值 \valuetext{$10.36\%$}
+    \end{column}
+    \begin{column}{.51\textwidth}
+      \textbf{令 \texttt{pilot}=0}\par\medskip
+      传统方式下预测均值 \valuetext{$12.39\%$}
+    \end{column}
+  \end{columns}
+  \par\medskip
+  12.39\% 以 7 月对照店的信息构造，使用的是试点店的事前特征。11.70\% 是试点店上一年 12 月实际记录的缺货率均值。
+\end{frame}
+
+{
+\setbookfooter{fig-controls-adjustment-scatter}{图 9.6}
+\begin{frame}[t]{\slidetitle}
+  \topic{图 9.6\quad 回归调整前后的缺货率比较}
+  \readfigure{49mm}{fig-controls-adjustment-scatter-times-v3.png}
+  \tablecomment{左图为 100 家门店的实测值。右图为同一批 40 家试点店的两种预测值。}
+\end{frame}
+}
+
+{
+\setbookfooter{tbl-controls-estimates}{表 9.13}
+\begin{frame}[t]{\slidetitle}
+  \topic{表 9.13\quad 原始差距与回归调整结果}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrrr@{}}
+    \toprule
+    比较方式 & 差距或效应 (百分点) & 稳健标准误 & 95\% 置信区间 \\
+    \midrule
+    未经调整的均值差 & $-0.79$ & $0.30$ & $[-1.38,-0.20]$ \\
+    回归调整 & $\mathbf{-2.03}$ & $0.11$ & $[-2.25,-1.81]$ \\
+    允许效果随面积变化 & $-2.02$ & $0.11$ & $[-2.24,-1.81]$ \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{同样本为 100 家，评价期为 2025 年 7 月。后两行均按首批 40 家试点店的构成标准化。标准误与区间端点以百分点计。}
+  两项调整结果接近。将 $-2.03$ 个百分点解释为 ATT，需要同类门店可比、具备共同支持，并且模型适当。
+\end{frame}
+}
+
+\begin{frame}[t]{\slidetitle}
+  \topic{交互项和推断仍对应同一批试点店}
+  允许处理效应随中心化面积 $Z_{i}$ 变化时，两种状态下的预测差为
+  \[
+    \widehat m(1,X_{i})-\widehat m(0,X_{i})
+      = \widehat\tau+\widehat\delta Z_{i}.
+  \]
+  \begin{itemize}
+    \item 按首批 40 家试点店平均预测差，得到表 9.13 第三行的 $-2.02$ 个百分点。
+    \item 计算区间时固定这批门店的特征构成，计入两种预测的协方差，用 HC3 协方差与 $t$ 临界值近似。
+    \item 若共享配送使门店间的误差相关，推断应反映相应的相关结构。
+  \end{itemize}
+\end{frame}
+
+\section{本章小结}
+
+{
+\setbookfooter{tbl-causal-summary}{表 9.15}
+\begin{frame}[t]{第 9 章\enspace 本章小结}
+  \topic{表 9.15\quad 三种设计的比较 (1/2)}
+  \small
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{17mm}LLL@{}}
+    \toprule
+    比较项目 & 随机实验 & 断点回归设计 & 回归调整法 \\
+    \midrule
+    比较谁 & 抽签分入处理组与对照组的门店 & 资格门槛两侧面积相近的商铺 & 处理前特征相同的试点门店与对照门店 \\
+    \addlinespace
+    依靠什么条件 & 随机分配，且实施中保持名单、方案和指标不变 & 潜在结果在门槛处连续，门槛不被操纵，没有政策叠加 & 条件独立、共同支持，且模型能适当描述条件均值 \\
+    \addlinespace
+    估计对象 & 60 家实验门店的平均处理效应 (ATE) & 门槛处的局部处理效应 $\tau_{80}$ & 首批 40 家试点门店的 ATT \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+}
+
+{
+\setbookfooter{tbl-causal-summary}{表 9.15}
+\begin{frame}[t]{第 9 章\enspace 本章小结}
+  \topic{表 9.15\quad 三种设计的比较 (2/2)}
+  \small
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{17mm}LLL@{}}
+    \toprule
+    比较项目 & 随机实验 & 断点回归设计 & 回归调整法 \\
+    \midrule
+    本章例子的估计 & $-1.32$ 个百分点，95\% 置信区间 $[-1.89,-0.76]$
+        & $-67.8$ 千瓦时 (带宽 10，分侧线性，标准误 20.4)
+        & $-2.03$ 个百分点，95\% 置信区间 $[-2.25,-1.81]$ \\
+    \addlinespace
+    结果能够说明什么 & 这批门店在评估时点的平均效果。推广到其他门店需另行判断
+        & 只适用于 80 平方米附近的商铺。推广到其他面积需要额外的证据
+        & 可观测特征足以建立可比性时的平均效果。遗漏混淆因素时有偏 \\
+    \bottomrule
+  \end{tabularx}
+  \tablecomment{三种设计都需要说明谁提供了反事实，所估计的结果适用于哪个对象和评价时点。}
+\end{frame}
+}
+
+\end{document}
