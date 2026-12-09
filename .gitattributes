@@ -5,3 +5,10 @@
 *.ps1 text eol=crlf
 *.pdf binary
 *.dta binary
+
+# Preserve the archived manuscript and companion assets byte for byte.
+/lectures/dsed-book/_source/** -text
+/lectures/dsed-book/figures/** -text
+/dsed-companion/** -text
+/docs/lectures/dsed-book/figures/** -text
+/docs/dsed-companion/** -text

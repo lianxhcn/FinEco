@@ -1,0 +1,14 @@
+---
+title: "# 树模型与集成学习：案例与代码 {.unnumbered}"
+number-sections: false
+toc: false
+---
+
+[返回本章正文](../../../lectures/dsed-book/tree-model.html)
+
+::: {.dsed-case-index}
+- [树模型综合实验](tree_chapter_v5.html)
+- [树模型数据导读](dsed-tree-data-guide.html)
+- [损失尺度与切点](dsed-tree-loss-scale-split.html)
+- [XGBoost 四点示例](dsed-tree-xgboost-demo.html)
+:::

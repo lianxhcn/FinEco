@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>损失尺度与切点 – 金融计量经济学</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.html" rel="next">
+<link href="../../../notebooks/dsed-book/tree-model/dsed-tree-data-guide.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-3e842a449a7375cea0a826a050188065.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<link rel="icon" type="image/png" sizes="40x40" href="https://fig-lianxh.oss-cn-shenzhen.aliyuncs.com/fineco-fig02-icon-40-20260909-150949.png">
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.html">损失尺度与切点</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../../index.html" class="sidebar-logo-link">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">金融计量经济学</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lianxhcn/FinEco" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📚 课程资料</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📌 课件使用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📅 课程安排</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../homework.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">作业</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">hw-01</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第二次作业：金融数据分析</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第三次作业：线性回归分析 (OLS)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第四次作业：Bootstrap 推断</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">🛠️ 环境配置</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../settings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">软件配置</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">同步与发布</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">研究基础</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">研究流程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/portfolio-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">组合实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/policy-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">政策实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">数据流程与获取</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">数据管理</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">数据清洗与审计</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/financial-data/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">CSMAR：Agent 实战</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">条件期望与 OLS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/ols/ols-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">OLS：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">线性回归：解释与设定</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/linear-regression/linear-regression-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">线性回归：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Python 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Stata 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monte Carlo 模拟</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/monte-carlo/monte-carlo-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo：案例与代码</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">因果推断与机器学习</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/causal-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 9 章 因果推断基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A/B 随机实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归选读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-controls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">回归调整</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ATT 的收益换算</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/panel-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 10 章 双重差分与合成控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/did-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重差分实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成与回归控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish-portable-v1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成控制适配版</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 11 章 机器学习基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">正则化与交叉验证</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-ddml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重机器学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-roa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ROA 预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">机器学习配套详解</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/logit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 12 章 Logit 回归</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">上市公司亏损预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/saved-dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Logit 保存的运行结果</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/tree-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 13 章 树模型与集成学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/tree_chapter_v5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型综合实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-data-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型数据导读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">损失尺度与切点</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XGBoost 四点示例</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">收益与风险</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/capm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">资本资产定价模型</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/capm/capm-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CAPM：Stata 完整实验</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">公共书目</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#损失尺度与候选切点核对" id="toc-损失尺度与候选切点核对" class="nav-link active" data-scroll-target="#损失尺度与候选切点核对">损失尺度与候选切点核对</a>
+  <ul class="collapse">
+  <li><a href="#平均平方损失与剪枝参数" id="toc-平均平方损失与剪枝参数" class="nav-link" data-scroll-target="#平均平方损失与剪枝参数">1. 平均平方损失与剪枝参数</a>
+  <ul class="collapse">
+  <li><a href="#目标变量乘以常数" id="toc-目标变量乘以常数" class="nav-link" data-scroll-target="#目标变量乘以常数">1.1 目标变量乘以常数</a></li>
+  <li><a href="#平均损失改为-rss" id="toc-平均损失改为-rss" class="nav-link" data-scroll-target="#平均损失改为-rss">1.2 平均损失改为 RSS</a></li>
+  </ul></li>
+  <li><a href="#两轮-boosting-的候选切点" id="toc-两轮-boosting-的候选切点" class="nav-link" data-scroll-target="#两轮-boosting-的候选切点">2. 两轮 Boosting 的候选切点</a>
+  <ul class="collapse">
+  <li><a href="#第一轮" id="toc-第一轮" class="nav-link" data-scroll-target="#第一轮">2.1 第一轮</a></li>
+  <li><a href="#第二轮" id="toc-第二轮" class="nav-link" data-scroll-target="#第二轮">2.2 第二轮</a></li>
+  </ul></li>
+  <li><a href="#残差树-rss-与总模型-rss-的差别" id="toc-残差树-rss-与总模型-rss-的差别" class="nav-link" data-scroll-target="#残差树-rss-与总模型-rss-的差别">3. 残差树 RSS 与总模型 RSS 的差别</a></li>
+  <li><a href="#练习与可运行核验" id="toc-练习与可运行核验" class="nav-link" data-scroll-target="#练习与可运行核验">4. 练习与可运行核验</a></li>
+  <li><a href="#冻结样本的候选切点及加权-gini" id="toc-冻结样本的候选切点及加权-gini" class="nav-link" data-scroll-target="#冻结样本的候选切点及加权-gini">5. 冻结样本的候选切点及加权 Gini</a>
+  <ul class="collapse">
+  <li><a href="#gini平方误差与记录数权重" id="toc-gini平方误差与记录数权重" class="nav-link" data-scroll-target="#gini平方误差与记录数权重">Gini、平方误差与记录数权重</a></li>
+  </ul></li>
+  <li><a href="#两轮提升的代码与提示词" id="toc-两轮提升的代码与提示词" class="nav-link" data-scroll-target="#两轮提升的代码与提示词">6. 两轮提升的代码与提示词</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.html">损失尺度与切点</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">损失尺度与切点</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../dsed-companion/tree-model/notebooks/dsed-tree-loss-scale-split.ipynb" download="">下载 Notebook 原件</a></p>
+<section id="损失尺度与候选切点核对" class="level1">
+<h1>损失尺度与候选切点核对</h1>
+<p>第 1–4 节对应 13.2.6 的剪枝损失尺度和 13.5.3 的两轮提升。第 5 节用固定财务样本复算候选切点和分类不纯度，第 6 节用浅树复算两轮提升与新点预测。正文的零切点可用纸面表值作近似比较，再用第 5 节核对未舍入值。新版第 2 题把方法用于配送数据。</p>
+<p>全本按 <code>companion/requirements.txt</code> 的 Python 3.12 环境运行。第 1–4 节只需标准库与内嵌数据。第 5 节还需 NumPy、pandas、固定财务输入、记录键及切点结果。第 6 节使用 NumPy 和 scikit-learn，仅拟合四点浅树。可从本章根目录或 <code>notebooks/</code> 打开，按相应单元的输入说明执行。</p>
+<p>v10 已在隔离副本执行 10 个代码单元。这次只更新说明，沿用已有代码及输出。</p>
+<p>配套文件及依赖见章根 <code>companion/README.md</code>。</p>
+<section id="平均平方损失与剪枝参数" class="level2">
+<h2 class="anchored" data-anchor-id="平均平方损失与剪枝参数">1. 平均平方损失与剪枝参数</h2>
+<p>设训练集有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><annotation encoding="application/x-tex">n_{\mathrm{tr}}</annotation></semantics></math> 条记录，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 表示一棵候选子树，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|T|</annotation></semantics></math> 为叶节点数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_{T}(x_{i})</annotation></semantics></math> 为该树对记录 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 的预测。平均平方损失口径的目标是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>;</mo><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></munderover><mo stretchy="false" form="prefix">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>f</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>+</mo><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Q_{\mathrm{mean}}(T;\alpha_{\mathrm{mean}})
+=\frac{1}{n_{\mathrm{tr}}}\sum_{i=1}^{n_{\mathrm{tr}}}[y_{i}-f_{T}(x_{i})]^{2}
++\alpha_{\mathrm{mean}}|T|.</annotation></semantics></math></p>
+<p>第一项的单位是目标变量单位的平方；参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha_{\mathrm{mean}}\geq0</annotation></semantics></math> 必须与其配套，不能只根据数值大小判断惩罚强弱。</p>
+<section id="目标变量乘以常数" class="level3">
+<h3 class="anchored" data-anchor-id="目标变量乘以常数">1.1 目标变量乘以常数</h3>
+<p>用正常数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> 换算目标单位，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo>=</mo><mi>c</mi><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_{i}^{*}=cy_{i}</annotation></semantics></math>，同一分区下的预测相应写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>f</mi><mi>T</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><msub><mi>f</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_{T}^{*}(x_{i})=cf_{T}(x_{i})</annotation></semantics></math>。叶数不变。如果同时令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mo>*</mo></msubsup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\alpha_{\mathrm{mean}}^{*}=c^{2}\alpha_{\mathrm{mean}}</annotation></semantics></math>，就有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msubsup><mi>Q</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>;</mo><msup><mi>c</mi><mn>2</mn></msup><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>1</mn><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">[</mo><mi>c</mi><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msub><mi>f</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><msub><mi>Q</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>;</mo><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+Q_{\mathrm{mean}}^{*}(T;c^{2}\alpha_{\mathrm{mean}})
+&amp;=\frac{1}{n_{\mathrm{tr}}}\sum_{i}[cy_{i}-cf_{T}(x_{i})]^{2}
++c^{2}\alpha_{\mathrm{mean}}|T|\\
+&amp;=c^{2} Q_{\mathrm{mean}}(T;\alpha_{\mathrm{mean}}).
+\end{aligned}</annotation></semantics></math></p>
+<p>同一组候选子树的目标都乘上相同正数，排序保持。这里讨论的是目标函数的尺度关系；没有重新训练或计算软件剪枝路径，也不把数值舍入造成的近似说成逐字节相同的软件结果。</p>
+</section>
+<section id="平均损失改为-rss" class="level3">
+<h3 class="anchored" data-anchor-id="平均损失改为-rss">1.2 平均损失改为 RSS</h3>
+<p>若改写为总残差平方和口径，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>;</mo><msub><mi>α</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>f</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>+</mo><msub><mi>α</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Q_{\mathrm{RSS}}(T;\alpha_{\mathrm{RSS}})
+=\sum_{i}[y_{i}-f_{T}(x_{i})]^{2}+\alpha_{\mathrm{RSS}}|T|.</annotation></semantics></math></p>
+<p>要使它与平均损失目标保持相同排序，应取</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow></msub><mo>=</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow></msub><mo>=</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><msub><mi>Q</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_{\mathrm{RSS}}=n_{\mathrm{tr}}\alpha_{\mathrm{mean}},
+\qquad Q_{\mathrm{RSS}}=n_{\mathrm{tr}}Q_{\mathrm{mean}}.</annotation></semantics></math></p>
+<p>单位换算与总和/平均换算是两步：两步同时做时，参数应成为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><msup><mi>c</mi><mn>2</mn></msup><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{\mathrm{tr}}c^{2}\alpha_{\mathrm{mean}}</annotation></semantics></math>。这里的训练记录数应使用实际 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><annotation encoding="application/x-tex">n_{\mathrm{tr}}</annotation></semantics></math>；不能把下面四点教学例的4套用到企业训练集。</p>
+<div id="3c290d68" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-20T04:02:47.086281Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-20T04:02:47.086281Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-20T04:02:47.098452Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-20T04:02:47.097928Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> F</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">tuple</span>(F(v) <span class="cf">for</span> v <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="bu">tuple</span>(F(v) <span class="cf">for</span> v <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">6</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>n_demo <span class="op">=</span> <span class="bu">len</span>(y)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>alpha_mean <span class="op">=</span> F(<span class="st">"0.00000240575"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>scale <span class="op">=</span> F(<span class="dv">100</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Python"</span>, platform.python_version())</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"仅单位演示：alpha_mean ="</span>, <span class="bu">float</span>(alpha_mean))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"目标乘100后的alpha_mean ="</span>, <span class="bu">float</span>(scale <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> alpha_mean))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> scale <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> alpha_mean <span class="op">==</span> F(<span class="st">"0.0240575"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 两个给定的预测方案，只核目标函数比例，不搜索剪枝树。</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>given_predictions <span class="op">=</span> {</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"一叶常数方案"</span>: (<span class="bu">tuple</span>(F(<span class="dv">3</span>) <span class="cf">for</span> _ <span class="kw">in</span> y), <span class="dv">1</span>),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"两叶给定方案"</span>: ((F(<span class="dv">2</span>), F(<span class="dv">2</span>), F(<span class="dv">2</span>), F(<span class="dv">6</span>)), <span class="dv">2</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rss(actual, predicted):</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>((yi <span class="op">-</span> pi) <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> yi, pi <span class="kw">in</span> <span class="bu">zip</span>(actual, predicted))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (prediction, leaves) <span class="kw">in</span> given_predictions.items():</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    mean_objective <span class="op">=</span> rss(y, prediction) <span class="op">/</span> n_demo <span class="op">+</span> alpha_mean <span class="op">*</span> leaves</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    scaled_objective <span class="op">=</span> (</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        rss(<span class="bu">tuple</span>(scale <span class="op">*</span> yi <span class="cf">for</span> yi <span class="kw">in</span> y),</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>            <span class="bu">tuple</span>(scale <span class="op">*</span> pi <span class="cf">for</span> pi <span class="kw">in</span> prediction)) <span class="op">/</span> n_demo</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> scale <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> alpha_mean <span class="op">*</span> leaves</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    rss_objective <span class="op">=</span> rss(y, prediction) <span class="op">+</span> n_demo <span class="op">*</span> alpha_mean <span class="op">*</span> leaves</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> scaled_objective <span class="op">==</span> scale <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> mean_objective</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> rss_objective <span class="op">==</span> n_demo <span class="op">*</span> mean_objective</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, <span class="st">"单位换算后的目标倍率:"</span>, scaled_objective <span class="op">/</span> mean_objective,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>          <span class="st">"RSS口径目标倍率:"</span>, rss_objective <span class="op">/</span> mean_objective)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Python 3.12.16
+仅单位演示：alpha_mean = 2.40575e-06
+目标乘100后的alpha_mean = 0.0240575
+一叶常数方案 单位换算后的目标倍率: 10000 RSS口径目标倍率: 4
+两叶给定方案 单位换算后的目标倍率: 10000 RSS口径目标倍率: 4</code></pre>
+</div>
+</div>
+<p>正文显示的剪枝参数约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.40575</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.40575\times10^{-6}</annotation></semantics></math>。把拟合目标从小数比率换成百分点，即乘以100，与之配套的平均损失参数约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0240575</mn><annotation encoding="application/x-tex">0.0240575</annotation></semantics></math>。上面的精确分数仅核对这两个<strong>已显示近似值</strong>的换算，没有修改冻结参数的更完整精度。</p>
+<p>如果只是将图表中的 RMSE 乘100显示，拟合目标没有变，原参数也不变。换单位时误差和惩罚要配套；展示单位变化不等于重新估计。</p>
+</section>
+</section>
+<section id="两轮-boosting-的候选切点" class="level2">
+<h2 class="anchored" data-anchor-id="两轮-boosting-的候选切点">2. 两轮 Boosting 的候选切点</h2>
+<p>下面使用同一组四条构造记录：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=(1,2,3,4)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=(1,2,3,6)</annotation></semantics></math>，没有经济单位。每轮只用一棵两叶浅树拟合当前残差，叶值为叶内残差均值，不加正则化惩罚。学习率固定为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu=1/2</annotation></semantics></math>。</p>
+<p>初始预测为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">F_{0}=\bar y=3</annotation></semantics></math>。第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 轮开始前，残差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_{im}=y_{i}-F_{m-1}(x_{i})</annotation></semantics></math>。对切点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>，等于切点的记录归左，分别计算左右组残差均值作为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>m</mi><mo>,</mo><mi>s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_{m,s}(x_{i})</annotation></semantics></math>，再比较</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow><mo>,</mo><mi>m</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">[</mo><msub><mi>r</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><mo>−</mo><msub><mi>h</mi><mrow><mi>m</mi><mo>,</mo><mi>s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{RSS}_{\mathrm{res},m}(s)
+=\sum_{i}[r_{im}-h_{m,s}(x_{i})]^{2}.</annotation></semantics></math></p>
+<p>三个合法内部中点是1.5、2.5、3.5。选择本轮残差拟合 RSS 最小的切点后，再计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>ν</mi><msub><mi>h</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">F_{m}=F_{m-1}+\nu h_{m}</annotation></semantics></math>。以下函数只枚举三个分组并计算均值，不调用模型训练程序。</p>
+<div id="af48ba39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-20T04:02:47.099873Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-20T04:02:47.099873Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-20T04:02:47.106942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-20T04:02:47.106942Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cuts <span class="op">=</span> (F(<span class="dv">3</span>, <span class="dv">2</span>), F(<span class="dv">5</span>, <span class="dv">2</span>), F(<span class="dv">7</span>, <span class="dv">2</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> F(<span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate_cut(residual, cut):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    left <span class="op">=</span> <span class="bu">tuple</span>(i <span class="cf">for</span> i, xi <span class="kw">in</span> <span class="bu">enumerate</span>(x) <span class="cf">if</span> xi <span class="op">&lt;=</span> cut)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    right <span class="op">=</span> <span class="bu">tuple</span>(i <span class="cf">for</span> i, xi <span class="kw">in</span> <span class="bu">enumerate</span>(x) <span class="cf">if</span> xi <span class="op">&gt;</span> cut)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> left <span class="kw">and</span> right</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    left_mean <span class="op">=</span> <span class="bu">sum</span>(residual[i] <span class="cf">for</span> i <span class="kw">in</span> left) <span class="op">/</span> <span class="bu">len</span>(left)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    right_mean <span class="op">=</span> <span class="bu">sum</span>(residual[i] <span class="cf">for</span> i <span class="kw">in</span> right) <span class="op">/</span> <span class="bu">len</span>(right)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    correction <span class="op">=</span> <span class="bu">tuple</span>(left_mean <span class="cf">if</span> xi <span class="op">&lt;=</span> cut <span class="cf">else</span> right_mean <span class="cf">for</span> xi <span class="kw">in</span> x)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cut"</span>: cut,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"left_mean"</span>: left_mean,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"right_mean"</span>: right_mean,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"correction"</span>: correction,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">"residual_rss"</span>: rss(residual, correction),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_candidates(residual):</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    candidates <span class="op">=</span> <span class="bu">tuple</span>(evaluate_cut(residual, cut) <span class="cf">for</span> cut <span class="kw">in</span> cuts)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"切点  左叶均值  右叶均值  残差拟合RSS"</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> candidates:</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(row[<span class="st">"cut"</span>], row[<span class="st">"left_mean"</span>], row[<span class="st">"right_mean"</span>], row[<span class="st">"residual_rss"</span>])</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> candidates</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add_correction(previous, correction, learning_rate):</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">tuple</span>(pi <span class="op">+</span> learning_rate <span class="op">*</span> hi <span class="cf">for</span> pi, hi <span class="kw">in</span> <span class="bu">zip</span>(previous, correction))</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>initial_prediction <span class="op">=</span> <span class="bu">tuple</span>(<span class="bu">sum</span>(y) <span class="op">/</span> <span class="bu">len</span>(y) <span class="cf">for</span> _ <span class="kw">in</span> y)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>residual_1 <span class="op">=</span> <span class="bu">tuple</span>(yi <span class="op">-</span> pi <span class="cf">for</span> yi, pi <span class="kw">in</span> <span class="bu">zip</span>(y, initial_prediction))</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"初始预测:"</span>, [<span class="bu">str</span>(v) <span class="cf">for</span> v <span class="kw">in</span> initial_prediction])</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"第一轮残差:"</span>, [<span class="bu">str</span>(v) <span class="cf">for</span> v <span class="kw">in</span> residual_1])</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> residual_1 <span class="op">==</span> (F(<span class="op">-</span><span class="dv">2</span>), F(<span class="op">-</span><span class="dv">1</span>), F(<span class="dv">0</span>), F(<span class="dv">3</span>))</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> rss(y, initial_prediction) <span class="op">==</span> <span class="dv">14</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>初始预测: ['3', '3', '3', '3']
+第一轮残差: ['-2', '-1', '0', '3']</code></pre>
+</div>
+</div>
+<section id="第一轮" class="level3">
+<h3 class="anchored" data-anchor-id="第一轮">2.1 第一轮</h3>
+<p>例如，切点1.5把第1条单独归左，左叶均值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>；右侧三个残差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0,3)</annotation></semantics></math> 的均值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>，因而残差拟合 RSS 为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>−</mo><mn>2</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>26</mn><mi>/</mi><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">(-1-2/3)^{2}+(0-2/3)^{2}+(3-2/3)^{2}=26/3.</annotation></semantics></math></p>
+<p>切点3.5的两叶均值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> 和3，其残差拟合 RSS 为2。三个候选都按同一种误差比较，不能把某个候选先乘学习率再与另一个未乘学习率的候选比较。</p>
+<div id="5bc5061d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-20T04:02:47.108461Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-20T04:02:47.108461Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-20T04:02:47.113037Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-20T04:02:47.113037Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>candidates_1 <span class="op">=</span> show_candidates(residual_1)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>candidate_rss_1 <span class="op">=</span> <span class="bu">tuple</span>(row[<span class="st">"residual_rss"</span>] <span class="cf">for</span> row <span class="kw">in</span> candidates_1)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> candidate_rss_1 <span class="op">==</span> (F(<span class="dv">26</span>, <span class="dv">3</span>), F(<span class="dv">5</span>), F(<span class="dv">2</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>best_1 <span class="op">=</span> <span class="bu">min</span>(candidates_1, key<span class="op">=</span><span class="kw">lambda</span> row: row[<span class="st">"residual_rss"</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>prediction_1 <span class="op">=</span> add_correction(initial_prediction, best_1[<span class="st">"correction"</span>], rate)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>total_rss_1 <span class="op">=</span> rss(y, prediction_1)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"第一轮选中切点:"</span>, best_1[<span class="st">"cut"</span>])</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"乘学习率后的新预测:"</span>, [<span class="bu">str</span>(v) <span class="cf">for</span> v <span class="kw">in</span> prediction_1])</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"更新后总RSS:"</span>, total_rss_1)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> best_1[<span class="st">"cut"</span>] <span class="op">==</span> F(<span class="dv">7</span>, <span class="dv">2</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> prediction_1 <span class="op">==</span> (F(<span class="dv">5</span>, <span class="dv">2</span>), F(<span class="dv">5</span>, <span class="dv">2</span>), F(<span class="dv">5</span>, <span class="dv">2</span>), F(<span class="dv">9</span>, <span class="dv">2</span>))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> total_rss_1 <span class="op">==</span> <span class="dv">5</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>切点  左叶均值  右叶均值  残差拟合RSS
+3/2 -2 2/3 26/3
+5/2 -3/2 3/2 5
+7/2 -1 3 2
+第一轮选中切点: 7/2
+乘学习率后的新预测: ['5/2', '5/2', '5/2', '9/2']
+更新后总RSS: 5</code></pre>
+</div>
+</div>
+<p>切点3.5对应的残差树误差为2，但只加入一半修正后，总模型预测为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2.5</mn><mo>,</mo><mn>2.5</mn><mo>,</mo><mn>2.5</mn><mo>,</mo><mn>4.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2.5,2.5,2.5,4.5)</annotation></semantics></math>，因此总 RSS 为5。</p>
+</section>
+<section id="第二轮" class="level3">
+<h3 class="anchored" data-anchor-id="第二轮">2.2 第二轮</h3>
+<p>第二轮针对<strong>更新后的模型</strong>计算残差，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1.5,-0.5,0.5,1.5)</annotation></semantics></math>，再比较三个候选。切点2.5使左右残差均值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> 和1，四个组内偏差分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mi>−</mi><mn>0.5</mn><mo>,</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">-0.5,0.5,-0.5,0.5</annotation></semantics></math>，所以残差拟合 RSS 为1。</p>
+<div id="8d741a8b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-20T04:02:47.114562Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-20T04:02:47.113037Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-20T04:02:47.118367Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-20T04:02:47.118367Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>residual_2 <span class="op">=</span> <span class="bu">tuple</span>(yi <span class="op">-</span> pi <span class="cf">for</span> yi, pi <span class="kw">in</span> <span class="bu">zip</span>(y, prediction_1))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> residual_2 <span class="op">==</span> (F(<span class="op">-</span><span class="dv">3</span>, <span class="dv">2</span>), F(<span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>), F(<span class="dv">1</span>, <span class="dv">2</span>), F(<span class="dv">3</span>, <span class="dv">2</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>candidates_2 <span class="op">=</span> show_candidates(residual_2)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>candidate_rss_2 <span class="op">=</span> <span class="bu">tuple</span>(row[<span class="st">"residual_rss"</span>] <span class="cf">for</span> row <span class="kw">in</span> candidates_2)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> candidate_rss_2 <span class="op">==</span> (F(<span class="dv">2</span>), F(<span class="dv">1</span>), F(<span class="dv">2</span>))</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>best_2 <span class="op">=</span> <span class="bu">min</span>(candidates_2, key<span class="op">=</span><span class="kw">lambda</span> row: row[<span class="st">"residual_rss"</span>])</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>prediction_2 <span class="op">=</span> add_correction(prediction_1, best_2[<span class="st">"correction"</span>], rate)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>total_rss_2 <span class="op">=</span> rss(y, prediction_2)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"第二轮选中切点:"</span>, best_2[<span class="st">"cut"</span>])</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"第二轮后的总预测:"</span>, [<span class="bu">str</span>(v) <span class="cf">for</span> v <span class="kw">in</span> prediction_2])</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"总RSS顺序:"</span>, [<span class="bu">str</span>(rss(y, initial_prediction)), <span class="bu">str</span>(total_rss_1), <span class="bu">str</span>(total_rss_2)])</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> best_2[<span class="st">"cut"</span>] <span class="op">==</span> F(<span class="dv">5</span>, <span class="dv">2</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> prediction_2 <span class="op">==</span> (F(<span class="dv">2</span>), F(<span class="dv">2</span>), F(<span class="dv">3</span>), F(<span class="dv">5</span>))</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> total_rss_2 <span class="op">==</span> <span class="dv">2</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>切点  左叶均值  右叶均值  残差拟合RSS
+3/2 -3/2 1/2 2
+5/2 -1 1 1
+7/2 -1/2 3/2 2
+第二轮选中切点: 5/2
+第二轮后的总预测: ['2', '2', '3', '5']
+总RSS顺序: ['14', '5', '2']</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="残差树-rss-与总模型-rss-的差别" class="level2">
+<h2 class="anchored" data-anchor-id="残差树-rss-与总模型-rss-的差别">3. 残差树 RSS 与总模型 RSS 的差别</h2>
+<p>省略轮次下标，用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_{i}=y_{i}-F_{m-1}(x_{i})</annotation></semantics></math> 表示本轮开始时的残差，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>i</mi></msub><annotation encoding="application/x-tex">h_{i}</annotation></semantics></math> 表示选中新树的修正值。候选比较使用</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><msub><mi>h</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathrm{RSS}_{\mathrm{res}}=\sum_{i}(r_{i}-h_{i})^{2},</annotation></semantics></math></p>
+<p>而加入学习率后的总模型误差为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ν</mi><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mi>ν</mi><msub><mi>h</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mn>2</mn><mi>ν</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>r</mi><mi>i</mi></msub><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msup><mi>ν</mi><mn>2</mn></msup><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathrm{RSS}_{\mathrm{total}}
+&amp;=\sum_{i}[y_{i}-(F_{m-1}(x_{i})+\nu h_{i})]^{2}\\
+&amp;=\sum_{i}(r_{i}-\nu h_{i})^{2}\\
+&amp;=\sum_{i} r_{i}^{2}-2\nu\sum_{i} r_{i}h_{i}+\nu^{2}\sum_{i} h_{i}^{2}.
+\end{aligned}</annotation></semantics></math></p>
+<p>本例使用未惩罚叶内均值。同叶偏差之和为零，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_{i}(r_{i}-h_{i})h_{i}=0</annotation></semantics></math>。写成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_{i}=h_{i}+(r_{i}-h_{i})</annotation></semantics></math> 后可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ν</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{RSS}_{\mathrm{total}}
+=\mathrm{RSS}_{\mathrm{res}}+(1-\nu)^{2}\sum_{i} h_{i}^{2}.</annotation></semantics></math></p>
+<p>第一轮 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\sum_{i} h_{i}^{2}=12</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>×</mo><mn>12</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2+(1/2)^{2}\times12=5</annotation></semantics></math>；第二轮为4，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>×</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1+(1/2)^{2}\times4=2</annotation></semantics></math>。这个简化式依赖叶内均值的正交性质，不能未经推导直接套到带叶值收缩的 XGBoost 算例。</p>
+<div id="4380c966" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-20T04:02:47.119629Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-20T04:02:47.119629Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-20T04:02:47.123709Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-20T04:02:47.123709Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>gap_checks <span class="op">=</span> []</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> stage, residual, best, total_error <span class="kw">in</span> (</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        (<span class="dv">1</span>, residual_1, best_1, total_rss_1),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        (<span class="dv">2</span>, residual_2, best_2, total_rss_2)):</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> best[<span class="st">"correction"</span>]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    cross_term <span class="op">=</span> <span class="bu">sum</span>((ri <span class="op">-</span> hi) <span class="op">*</span> hi <span class="cf">for</span> ri, hi <span class="kw">in</span> <span class="bu">zip</span>(residual, h))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    correction_square <span class="op">=</span> <span class="bu">sum</span>(hi <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> hi <span class="kw">in</span> h)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    expanded <span class="op">=</span> best[<span class="st">"residual_rss"</span>] <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> rate) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> correction_square</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> cross_term <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> expanded <span class="op">==</span> total_error</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    gap_checks.append((best[<span class="st">"residual_rss"</span>], correction_square, total_error))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"轮次"</span>, stage, <span class="st">": 残差树RSS ="</span>, best[<span class="st">"residual_rss"</span>],</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>          <span class="st">"; 修正值平方和 ="</span>, correction_square, <span class="st">"; 总模型RSS ="</span>, total_error)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> gap_checks <span class="op">==</span> [(F(<span class="dv">2</span>), F(<span class="dv">12</span>), F(<span class="dv">5</span>)), (F(<span class="dv">1</span>), F(<span class="dv">4</span>), F(<span class="dv">2</span>))]</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>轮次 1 : 残差树RSS = 2 ; 修正值平方和 = 12 ; 总模型RSS = 5
+轮次 2 : 残差树RSS = 1 ; 修正值平方和 = 4 ; 总模型RSS = 2</code></pre>
+</div>
+</div>
+</section>
+<section id="练习与可运行核验" class="level2">
+<h2 class="anchored" data-anchor-id="练习与可运行核验">4. 练习与可运行核验</h2>
+<p>先判断，再运行下一单元：</p>
+<ol type="1">
+<li>如果同时把目标乘100、把平均损失换成 RSS，参数应如何变化？</li>
+<li>如果只把 RMSE 图示单位乘100，是否需要改原拟合参数？</li>
+<li>第一轮若取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\nu=1</annotation></semantics></math>，选中残差树的 RSS 和更新后总 RSS 是否相同？</li>
+</ol>
+<p>答案：第一题为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>×</mo><msup><mn>100</mn><mn>2</mn></msup><msub><mi>α</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{\mathrm{tr}}\times100^{2}\alpha_{\mathrm{mean}}</annotation></semantics></math>；第二题不改；第三题相同，都是2。下面仅用教学记录数4验证代数比例，不能把它当作企业训练集规模。</p>
+<div id="fbfe8efe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-20T04:02:47.125229Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-20T04:02:47.125229Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-20T04:02:47.128257Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-20T04:02:47.128257Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>alpha_rss_demo <span class="op">=</span> n_demo <span class="op">*</span> alpha_mean</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>alpha_both_changes_demo <span class="op">=</span> n_demo <span class="op">*</span> scale <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> alpha_mean</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> alpha_both_changes_demo <span class="op">==</span> scale <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> alpha_rss_demo</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"仅对4条教学记录：两种变化后的alpha ="</span>, <span class="bu">float</span>(alpha_both_changes_demo))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>prediction_full_step <span class="op">=</span> add_correction(initial_prediction, best_1[<span class="st">"correction"</span>], F(<span class="dv">1</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> rss(y, prediction_full_step) <span class="op">==</span> best_1[<span class="st">"residual_rss"</span>] <span class="op">==</span> <span class="dv">2</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"学习率1的第一轮总RSS:"</span>, rss(y, prediction_full_step))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>仅对4条教学记录：两种变化后的alpha = 0.09623
+学习率1的第一轮总RSS: 2</code></pre>
+</div>
+</div>
+<p>本 Notebook 只核解释所需的尺度与四点算术。它没有生成新的剪枝路径，没有改变企业数据单位，没有重新选择企业超参数；四点上的训练误差变化也不代表样本外表现改善。下列对象汇总正文需要核对的值，便于与执行回执逐项对应。</p>
+<div id="1bf77259" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-20T04:02:47.129785Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-20T04:02:47.129785Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-20T04:02:47.134333Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-20T04:02:47.134333Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>arithmetic_summary <span class="op">=</span> {</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"alpha_mean_display_example"</span>: <span class="bu">str</span>(alpha_mean),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"target_scale"</span>: <span class="bu">str</span>(scale),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"alpha_scaled_display_example"</span>: <span class="bu">str</span>(scale <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> alpha_mean),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"round_1_candidate_residual_rss"</span>: [<span class="bu">str</span>(v) <span class="cf">for</span> v <span class="kw">in</span> candidate_rss_1],</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"round_2_candidate_residual_rss"</span>: [<span class="bu">str</span>(v) <span class="cf">for</span> v <span class="kw">in</span> candidate_rss_2],</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"selected_cutpoints"</span>: [<span class="bu">str</span>(best_1[<span class="st">"cut"</span>]), <span class="bu">str</span>(best_2[<span class="st">"cut"</span>])],</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"total_model_rss"</span>: [<span class="bu">str</span>(rss(y, initial_prediction)), <span class="bu">str</span>(total_rss_1), <span class="bu">str</span>(total_rss_2)],</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"final_predictions"</span>: [<span class="bu">str</span>(v) <span class="cf">for</span> v <span class="kw">in</span> prediction_2],</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"read_input_files"</span>: <span class="va">False</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"enterprise_models_run"</span>: <span class="va">False</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pruning_path_recomputed"</span>: <span class="va">False</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(arithmetic_summary, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{
+  "alpha_mean_display_example": "9623/4000000000",
+  "target_scale": "100",
+  "alpha_scaled_display_example": "9623/400000",
+  "round_1_candidate_residual_rss": [
+    "26/3",
+    "5",
+    "2"
+  ],
+  "round_2_candidate_residual_rss": [
+    "2",
+    "1",
+    "2"
+  ],
+  "selected_cutpoints": [
+    "7/2",
+    "5/2"
+  ],
+  "total_model_rss": [
+    "14",
+    "5",
+    "2"
+  ],
+  "final_predictions": [
+    "2",
+    "2",
+    "3",
+    "5"
+  ],
+  "read_input_files": false,
+  "enterprise_models_run": false,
+  "pruning_path_recomputed": false
+}</code></pre>
+</div>
+</div>
+</section>
+<section id="冻结样本的候选切点及加权-gini" class="level2">
+<h2 class="anchored" data-anchor-id="冻结样本的候选切点及加权-gini">5. 冻结样本的候选切点及加权 Gini</h2>
+<p>对应 13.2.1–13.2.2、13.3.2–13.3.3。配送习题可借用下列 RSS 比较思路。前四节使用无外部输入的四点记录，本节另外打开固定教学数据。相邻不同取值的中点代表一个候选分区，在并列取值内部切分无法按特征确定边界。先复算完整样本均值 RSS 和零切点，再核对 1,920 个合法中点。均值和 RSS 使用小数比率及其平方，乘 100 后的组均值才是百分数。</p>
+<p>复杂度参数对照：<code>max_depth</code> 限制一条根到叶路径的分裂次数，<code>max_leaf_nodes</code> 限制总叶数，整数 <code>min_samples_leaf</code> 限制每叶最少记录数。<code>ccp_alpha</code> 用于后剪枝，须与训练损失单位配套。</p>
+<p>可复制提示词</p>
+<blockquote class="blockquote">
+<p>读取 <code>csmar_tree.csv</code> 和配套的 <code>teaching_estimation_keys.csv</code>、<code>split_candidates.csv</code>，编写代码复算 2022 年以经营现金流资产比作第一次分割的结果。</p>
+<ol type="1">
+<li>按证券代码和年份连接固定样本键，检查键唯一、连接完整及样本量 2,399。</li>
+<li>用相邻不同取值的中点生成候选，保留左右各至少 240 条的切点。输出候选数、人数、组均值和 RSS，与保存结果对照，注明单位供我手工核算。</li>
+<li>保持保存样本原样，用完整精度输出最优切点及不一致清单。换数据时，让我先确认记录键、结果列、候选特征和最小叶节点记录数。</li>
+</ol>
+</blockquote>
+<div id="aafa4e7d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T08:31:53.456761Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T08:31:53.456761Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T08:31:53.982629Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T08:31:53.982629Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>root <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> (Path.cwd(), <span class="op">*</span>Path.cwd().parents)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (p <span class="op">/</span> <span class="st">"data/csmar_tree.csv"</span>).is_file()</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">and</span> (p <span class="op">/</span> <span class="st">"results/models_v5/teaching_estimation_keys.csv"</span>).is_file()</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> root <span class="op">/</span> <span class="st">"results/models_v5"</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>frozen_data <span class="op">=</span> pd.read_csv(root <span class="op">/</span> <span class="st">"data/csmar_tree.csv"</span>, dtype<span class="op">=</span>{<span class="st">"firm_id"</span>: <span class="st">"string"</span>})</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>sample_keys <span class="op">=</span> pd.read_csv(results <span class="op">/</span> <span class="st">"teaching_estimation_keys.csv"</span>, dtype<span class="op">=</span>{<span class="st">"firm_id"</span>: <span class="st">"string"</span>})</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> sample_keys.merge(frozen_data, on<span class="op">=</span>[<span class="st">"firm_id"</span>, <span class="st">"year"</span>], validate<span class="op">=</span><span class="st">"one_to_one"</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(sample) <span class="op">==</span> <span class="bu">len</span>(sample_keys) <span class="op">==</span> <span class="dv">2399</span> <span class="kw">and</span> sample[<span class="st">"year"</span>].eq(<span class="dv">2022</span>).<span class="bu">all</span>()</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>cash_ratio <span class="op">=</span> sample[<span class="st">"cfo_ta"</span>].to_numpy(<span class="bu">float</span>)</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> sample[<span class="st">"roa"</span>].to_numpy(<span class="bu">float</span>)</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>rss_null <span class="op">=</span> np.square(response <span class="op">-</span> response.mean()).<span class="bu">sum</span>()</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> cash_ratio <span class="op">&lt;=</span> <span class="dv">0</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>means <span class="op">=</span> response[low].mean(), response[<span class="op">~</span>low].mean()</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> <span class="bu">int</span>(low.<span class="bu">sum</span>()), <span class="bu">int</span>((<span class="op">~</span>low).<span class="bu">sum</span>())</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>rss_zero <span class="op">=</span> np.square(response <span class="op">-</span> np.where(low, means[<span class="dv">0</span>], means[<span class="dv">1</span>])).<span class="bu">sum</span>()</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>zero <span class="op">=</span> pd.read_csv(results <span class="op">/</span> <span class="st">"teaching_summary.csv"</span>).query(<span class="st">"type == 'given'"</span>).iloc[<span class="dv">0</span>]</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>actual_zero <span class="op">=</span> [rss_null, rss_zero, <span class="op">*</span>means, <span class="op">*</span>counts]</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>frozen_zero <span class="op">=</span> zero[[<span class="st">"rss_null"</span>, <span class="st">"rss"</span>, <span class="st">"mean_left"</span>, <span class="st">"mean_right"</span>, <span class="st">"n_left"</span>, <span class="st">"n_right"</span>]].to_numpy(<span class="bu">float</span>)</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(actual_zero, frozen_zero, rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"完整样本均值 RSS </span><span class="sc">{</span>rss_null<span class="sc">:.12f}</span><span class="ss">"</span>)</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"零切点：左右 </span><span class="sc">{</span>counts<span class="sc">}</span><span class="ss">，组均值 </span><span class="sc">{</span>means[<span class="dv">0</span>]<span class="sc">:.12f}</span><span class="ss">、</span><span class="sc">{</span>means[<span class="dv">1</span>]<span class="sc">:.12f}</span><span class="ss">，"</span></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"RSS </span><span class="sc">{</span>rss_zero<span class="sc">:.12f}</span><span class="ss">，降幅 </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> rss_zero <span class="op">/</span> rss_null)<span class="sc">:.9f}</span><span class="ss">%"</span>)</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> np.argsort(cash_ratio, kind<span class="op">=</span><span class="st">"stable"</span>)</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>values, sorted_y <span class="op">=</span> cash_ratio[order], response[order]</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>positions <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(values))</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>ends <span class="op">=</span> (values[:<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;</span> values[<span class="dv">1</span>:]) <span class="op">&amp;</span> (positions <span class="op">&gt;=</span> <span class="dv">240</span>) <span class="op">&amp;</span> (<span class="bu">len</span>(values) <span class="op">-</span> positions <span class="op">&gt;=</span> <span class="dv">240</span>)</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>n_left <span class="op">=</span> positions[ends]</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>n_right <span class="op">=</span> <span class="bu">len</span>(values) <span class="op">-</span> n_left</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>thresholds <span class="op">=</span> values[n_left <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> (values[n_left] <span class="op">-</span> values[n_left <span class="op">-</span> <span class="dv">1</span>]) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>sum_y, sum_y2 <span class="op">=</span> np.cumsum(sorted_y), np.cumsum(sorted_y <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>left_sum <span class="op">=</span> sum_y[n_left <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>right_sum <span class="op">=</span> sum_y[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> left_sum</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>left_square_sum <span class="op">=</span> sum_y2[n_left <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>right_square_sum <span class="op">=</span> sum_y2[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> left_square_sum</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>rss_candidates <span class="op">=</span> (left_square_sum <span class="op">-</span> left_sum <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> n_left</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>                  <span class="op">+</span> right_square_sum <span class="op">-</span> right_sum <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> n_right)</span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>candidates <span class="op">=</span> pd.read_csv(results <span class="op">/</span> <span class="st">"split_candidates.csv"</span>)</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>cfo_candidates <span class="op">=</span> candidates.loc[candidates[<span class="st">"feature"</span>].eq(<span class="st">"cfo_ta"</span>)].sort_values(<span class="st">"threshold"</span>)</span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>actual <span class="op">=</span> np.column_stack((thresholds, n_left, n_right, left_sum <span class="op">/</span> n_left,</span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>                          right_sum <span class="op">/</span> n_right, rss_candidates))</span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">"threshold"</span>, <span class="st">"n_left"</span>, <span class="st">"n_right"</span>, <span class="st">"mean_left"</span>, <span class="st">"mean_right"</span>, <span class="st">"rss"</span>]</span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>frozen <span class="op">=</span> cfo_candidates[columns].to_numpy()</span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(actual) <span class="op">==</span> <span class="bu">len</span>(frozen) <span class="op">==</span> <span class="dv">1920</span></span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(actual, frozen, rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> cfo_candidates.loc[cfo_candidates[<span class="st">"rss"</span>].idxmin()]</span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(best[<span class="st">"threshold"</span>], thresholds[rss_candidates.argmin()], rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-15</span>)</span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"最优切点与两组统计"</span>)</span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> columns <span class="op">+</span> [<span class="st">"rss_reduction"</span>]:</span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> best[name]</span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="bu">format</span>(<span class="bu">int</span>(value), <span class="st">"d"</span>) <span class="cf">if</span> name <span class="kw">in</span> (<span class="st">"n_left"</span>, <span class="st">"n_right"</span>) <span class="cf">else</span> <span class="bu">format</span>(value, <span class="st">".17g"</span>)</span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>result<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>完整样本均值 RSS 16.317464443221
+零切点：左右 (442, 1957)，组均值 -0.012759845231、0.042315905613，RSS 15.223750622349，降幅 6.702719192%
+最优切点与两组统计
+threshold: 0.12711732236339657
+n_left: 2110
+n_right: 289
+mean_left: 0.020267572332470951
+mean_right: 0.119058124810941
+rss: 13.836726561767822
+rss_reduction: 0.1520296177194288</code></pre>
+</div>
+</div>
+<section id="gini平方误差与记录数权重" class="level3">
+<h3 class="anchored" data-anchor-id="gini平方误差与记录数权重">Gini、平方误差与记录数权重</h3>
+<p>在含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>m</mi></msub><annotation encoding="application/x-tex">n_m</annotation></semantics></math> 条记录的叶节点，亏损记录数是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>m</mi></msub><msub><mi>p</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">n_m p_m</annotation></semantics></math>。以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>m</mi></msub><annotation encoding="application/x-tex">p_m</annotation></semantics></math> 预测 0/1 标签时，叶节点平方误差和为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>m</mi></msub><msub><mi>p</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>m</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msub><mi>n</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><msubsup><mi>p</mi><mi>m</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>n</mi><mi>m</mi></msub><msub><mi>p</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n_m p_m(1-p_m)^2 + n_m(1-p_m)p_m^2=n_m p_m(1-p_m)</annotation></semantics></math>。 样本平均平方误差因此等于按记录数加权的二分类 Gini 的一半，候选排序相同。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>L</mi></msub><mo>+</mo><msub><mi>w</mi><mi>R</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w_L+w_R=1</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mi>w</mi><mi>L</mi></msub><msub><mi>p</mi><mi>L</mi></msub><mo>+</mo><msub><mi>w</mi><mi>R</mi></msub><msub><mi>p</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">p=w_Lp_L+w_Rp_R</annotation></semantics></math>，展开父子 Gini 差得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mi>L</mi></msub><msubsup><mi>p</mi><mi>L</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>w</mi><mi>R</mi></msub><msubsup><mi>p</mi><mi>R</mi><mn>2</mn></msubsup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mi>L</mi></msub><msub><mi>p</mi><mi>L</mi></msub><mo>+</mo><msub><mi>w</mi><mi>R</mi></msub><msub><mi>p</mi><mi>R</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><msub><mi>w</mi><mi>L</mi></msub><msub><mi>w</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>L</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2( w_Lp_L^2+w_Rp_R^2-(w_Lp_L+w_Rp_R)^2)=2w_Lw_R(p_L-p_R)^2</annotation></semantics></math>。 这两条关系均使用同样的候选分区与记录数权重。</p>
+<div id="1d668b6e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T08:31:53.984634Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T08:31:53.984634Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T08:31:53.991594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T08:31:53.991594Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>splits <span class="op">=</span> pd.read_csv(results <span class="op">/</span> <span class="st">"classification_splits.csv"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>row <span class="op">=</span> splits.query(<span class="st">"criterion == 'gini' and feature == 'cfo_ta'"</span>).iloc[<span class="dv">0</span>]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> row.n_left <span class="op">+</span> row.n_right</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>w_left, w_right <span class="op">=</span> row.n_left <span class="op">/</span> n, row.n_right <span class="op">/</span> n</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(w_left <span class="op">+</span> w_right, <span class="dv">1</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>p_left, p_right <span class="op">=</span> row.p_left, row.p_right</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>p_parent <span class="op">=</span> (response <span class="op">&lt;</span> <span class="dv">0</span>).mean()</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>left <span class="op">=</span> cash_ratio <span class="op">&lt;=</span> row.threshold</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (left.<span class="bu">sum</span>(), (<span class="op">~</span>left).<span class="bu">sum</span>()) <span class="op">==</span> (row.n_left, row.n_right)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose([(response[left] <span class="op">&lt;</span> <span class="dv">0</span>).mean(), (response[<span class="op">~</span>left] <span class="op">&lt;</span> <span class="dv">0</span>).mean()],</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>                   [p_left, p_right], rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> p_parent <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_parent)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>weighted <span class="op">=</span> w_left <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> p_left <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_left) <span class="op">+</span> w_right <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> p_right <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_right)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>gain <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> w_left <span class="op">*</span> w_right <span class="op">*</span> (p_left <span class="op">-</span> p_right) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>expected <span class="op">=</span> row[[<span class="st">"parent_impurity"</span>, <span class="st">"weighted_impurity"</span>, <span class="st">"gain"</span>]].to_numpy(<span class="bu">float</span>)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose([parent, weighted, gain], expected, rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(parent <span class="op">-</span> weighted, gain, rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"父节点 Gini </span><span class="sc">{</span>parent<span class="sc">:.6f}</span><span class="ss">；分割后 </span><span class="sc">{</span>weighted<span class="sc">:.6f}</span><span class="ss">；下降 </span><span class="sc">{</span>gain<span class="sc">:.6f}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>父节点 Gini 0.329962；分割后 0.299388；下降 0.030575</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="两轮提升的代码与提示词" class="level2">
+<h2 class="anchored" data-anchor-id="两轮提升的代码与提示词">6. 两轮提升的代码与提示词</h2>
+<p>对应 13.5.3、第 5 题。下面保留正文学习率 0.5 的演示，做题时另用题设学习率。以下使用前面同一组四点数据，保存两棵浅树供新点使用。每轮拟合当前总预测留下的残差，再把该树输出的一半加到总预测上。预测新点只需要它的特征。第 2 节逐个比较选切点所用的残差树 RSS。</p>
+<p>13.2.2 先用原始 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=(1,2,3,6)</annotation></semantics></math> 求得三个候选 RSS：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">26/3</annotation></semantics></math>、5、2。从各记录减去初值 3 时，组均值同步移动，故第一轮拟合残差的三个 RSS 与原始 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> 的相同。第二轮的值变为 2、1、2。乘学习率后的总模型训练 RSS 另算，依次是 14、5、2。</p>
+<p>可复制提示词</p>
+<blockquote class="blockquote">
+<p>根据 正文的「两轮 Boosting 的预测变化」表 的四条记录写出平方损失下的两轮计算。初值取结果均值，每轮只允许一次分割，学习率为 0.5。依次列出当前残差、各候选切点的残差 RSS、选中的切点、叶修正值和更新后的总模型训练 RSS。</p>
+<p>把输入、学习率和最小叶节点记录数留作参数，并说明如何对新对象作预测。我会手算一条记录的更新，核对两种 RSS 各用于哪一步。</p>
+</blockquote>
+<div id="701ca868" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T08:31:53.993599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T08:31:53.993599Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T08:31:55.181721Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T08:31:55.181721Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.tree <span class="im">import</span> DecisionTreeRegressor</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>demo_x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], dtype<span class="op">=</span><span class="bu">float</span>).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>demo_y <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">6</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>initial <span class="op">=</span> demo_y.mean()</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>prediction <span class="op">=</span> np.full_like(demo_y, initial)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>learning_rate <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>fitted <span class="op">=</span> []</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> stage, (expected_cut, expected_total_rss) <span class="kw">in</span> <span class="bu">enumerate</span>([(<span class="fl">3.5</span>, <span class="dv">5</span>), (<span class="fl">2.5</span>, <span class="dv">2</span>)], <span class="dv">1</span>):</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    residual <span class="op">=</span> demo_y <span class="op">-</span> prediction</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    stump <span class="op">=</span> DecisionTreeRegressor(max_depth<span class="op">=</span><span class="dv">1</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    stump.fit(demo_x, residual)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    fitted.append(stump)</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    predicted_residual <span class="op">=</span> stump.predict(demo_x)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    residual_tree_rss <span class="op">=</span> np.square(residual <span class="op">-</span> predicted_residual).<span class="bu">sum</span>()</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    prediction <span class="op">+=</span> learning_rate <span class="op">*</span> predicted_residual</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    total_rss <span class="op">=</span> np.square(demo_y <span class="op">-</span> prediction).<span class="bu">sum</span>()</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> stump.tree_.threshold[<span class="dv">0</span>] <span class="op">==</span> expected_cut</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> total_rss <span class="op">==</span> expected_total_rss</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(stage, expected_cut, residual_tree_rss, total_rss)</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>new_x <span class="op">=</span> np.array([[<span class="fl">3.</span>]])</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>new_prediction <span class="op">=</span> initial <span class="op">+</span> learning_rate <span class="op">*</span> <span class="bu">sum</span>(tree.predict(new_x) <span class="cf">for</span> tree <span class="kw">in</span> fitted)</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> new_prediction[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">3</span></span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"沿两棵已训练树预测 x=3 时，结果为 </span><span class="sc">{</span>new_prediction[<span class="dv">0</span>]<span class="sc">:g}</span><span class="ss">。"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1 3.5 2.0 5.0
+2 2.5 1.0 2.0
+沿两棵已训练树预测 x=3 时，结果为 3。</code></pre>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lianxhcn\.github\.io\/FinEco\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-data-guide.html" class="pagination-link" aria-label="树模型数据导读">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">树模型数据导读</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.html" class="pagination-link" aria-label="XGBoost 四点示例">
+        <span class="nav-page-text">XGBoost 四点示例</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>LN429 · 中山大学岭南学院</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://www.lianxh.cn">连享会</a> · Quarto Book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

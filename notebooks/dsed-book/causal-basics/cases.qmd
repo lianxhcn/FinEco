@@ -1,0 +1,15 @@
+---
+title: "# 因果推断基础：案例与代码 {.unnumbered}"
+number-sections: false
+toc: false
+---
+
+[返回本章正文](../../../lectures/dsed-book/causal-basics.html)
+
+::: {.dsed-case-index}
+- [A/B 随机实验](dsed-causal-foundations-abtest.html)
+- [断点回归基础](dsed-causal-foundations-rdd-basics.html)
+- [断点回归选读](dsed-causal-foundations-rdd-optional.html)
+- [回归调整](dsed-causal-foundations-controls.html)
+- [ATT 的收益换算](dsed-causal-foundations-decision.html)
+:::

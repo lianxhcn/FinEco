@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>双重差分实验 – 金融计量经济学</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.html" rel="next">
+<link href="../../../notebooks/dsed-book/panel-causal/cases.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-3e842a449a7375cea0a826a050188065.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<link rel="icon" type="image/png" sizes="40x40" href="https://fig-lianxh.oss-cn-shenzhen.aliyuncs.com/fineco-fig02-icon-40-20260909-150949.png">
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/panel-causal/did-replenish.html">双重差分实验</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../../index.html" class="sidebar-logo-link">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">金融计量经济学</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lianxhcn/FinEco" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📚 课程资料</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📌 课件使用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📅 课程安排</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../homework.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">作业</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">hw-01</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第二次作业：金融数据分析</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第三次作业：线性回归分析 (OLS)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第四次作业：Bootstrap 推断</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">🛠️ 环境配置</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../settings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">软件配置</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">同步与发布</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">研究基础</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">研究流程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/portfolio-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">组合实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/policy-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">政策实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">数据流程与获取</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">数据管理</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">数据清洗与审计</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/financial-data/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">CSMAR：Agent 实战</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">条件期望与 OLS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/ols/ols-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">OLS：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">线性回归：解释与设定</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/linear-regression/linear-regression-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">线性回归：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Python 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Stata 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monte Carlo 模拟</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/monte-carlo/monte-carlo-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo：案例与代码</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">因果推断与机器学习</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/causal-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 9 章 因果推断基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A/B 随机实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归选读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-controls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">回归调整</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ATT 的收益换算</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/panel-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 10 章 双重差分与合成控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/did-replenish.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">双重差分实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成与回归控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish-portable-v1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成控制适配版</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 11 章 机器学习基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">正则化与交叉验证</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-ddml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重机器学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-roa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ROA 预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">机器学习配套详解</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/logit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 12 章 Logit 回归</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">上市公司亏损预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/saved-dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Logit 保存的运行结果</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/tree-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 13 章 树模型与集成学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/tree_chapter_v5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型综合实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-data-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型数据导读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">损失尺度与切点</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XGBoost 四点示例</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">收益与风险</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/capm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">资本资产定价模型</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/capm/capm-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CAPM：Stata 完整实验</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">公共书目</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#双重差分与自动补货系统" id="toc-双重差分与自动补货系统" class="nav-link active" data-scroll-target="#双重差分与自动补货系统">双重差分与自动补货系统</a>
+  <ul class="collapse">
+  <li><a href="#案例与数据" id="toc-案例与数据" class="nav-link" data-scroll-target="#案例与数据">1. 案例与数据</a></li>
+  <li><a href="#运行准备" id="toc-运行准备" class="nav-link" data-scroll-target="#运行准备">2. 运行准备</a></li>
+  <li><a href="#从反事实到四格比较" id="toc-从反事实到四格比较" class="nav-link" data-scroll-target="#从反事实到四格比较">3. 从反事实到四格比较</a></li>
+  <li><a href="#交互项回归" id="toc-交互项回归" class="nav-link" data-scroll-target="#交互项回归">4. 交互项回归</a></li>
+  <li><a href="#月度固定效应" id="toc-月度固定效应" class="nav-link" data-scroll-target="#月度固定效应">5. 月度固定效应</a></li>
+  <li><a href="#季度动态比较" id="toc-季度动态比较" class="nav-link" data-scroll-target="#季度动态比较">6. 季度动态比较</a></li>
+  <li><a href="#事前系数的联合检验" id="toc-事前系数的联合检验" class="nav-link" data-scroll-target="#事前系数的联合检验">7. 事前系数的联合检验</a></li>
+  <li><a href="#三种比较及数值核验" id="toc-三种比较及数值核验" class="nav-link" data-scroll-target="#三种比较及数值核验">8. 三种比较及数值核验</a></li>
+  <li><a href="#结果图件与进一步阅读" id="toc-结果图件与进一步阅读" class="nav-link" data-scroll-target="#结果图件与进一步阅读">9. 结果、图件与进一步阅读</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/panel-causal/did-replenish.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/panel-causal/did-replenish.html">双重差分实验</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">双重差分实验</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../dsed-companion/panel-causal/notebooks/did/notebooks/did-replenish.ipynb" download="">下载 Notebook 原件</a>。本页展示原配套及其保存的结果，学生版执行验收另行安排。</p>
+<section id="双重差分与自动补货系统" class="level1">
+<h1>双重差分与自动补货系统</h1>
+<p>本 Notebook 可独立完成从四格均值到回归、固定效应和季度动态比较的分析。正文、数据、绘图程序和冻结参考结果均在本项目内。</p>
+<p>运行目标是解释自动补货系统对缺货率的影响，并核对程序计算是否与 DID 的比较关系一致。原理图中的人为设定数值与案例数据分别使用；两类图都已随包提供。</p>
+<section id="案例与数据" class="level2">
+<h2 class="anchored" data-anchor-id="案例与数据">1. 案例与数据</h2>
+<p>某连锁零售企业在 2025 年为预先选定的 40 家门店上线自动补货系统，其余 60 家门店在这一年尚未上线。系统推广包括订货建议、业务规则调整和操作培训，本例评估整套上线安排。</p>
+<p><code>data/replenish.csv</code> 是完全模拟的数据，记录 100 家门店在 2020—2027 年的月度结果，共 9,600 条记录。每行是一个“门店—月份”观察值，主键为 <code>store</code> 与 <code>month</code>。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>store</code></td>
+<td>门店编号</td>
+</tr>
+<tr class="even">
+<td><code>month</code></td>
+<td>实际年月，如 <code>2025-01</code></td>
+</tr>
+<tr class="odd">
+<td><code>time</code></td>
+<td>连续月份编号</td>
+</tr>
+<tr class="even">
+<td><code>pilot</code></td>
+<td>是否属于 2025 年首批试点，1 为是、0 为否</td>
+</tr>
+<tr class="odd">
+<td><code>active</code></td>
+<td>当月是否已经上线，1 为是、0 为否</td>
+</tr>
+<tr class="even">
+<td><code>stockout</code></td>
+<td>月度缺货率，按百分数记录；8 表示 8%</td>
+</tr>
+</tbody>
+</table>
+<p>本 Notebook 固定使用 2020—2025 年，比较 40 家首批试点与 60 家在该窗口内尚未上线的门店。2026 年后部分对照门店也会上线，不能继续把它们全部当作未处理对照。完整面板保留在 <code>data_all</code> 中，此处不运行分批 DID。</p>
+<p>缺货率的差值用“百分点”解释。月度记录按等权方式汇总；文件没有逐次检查的分母，不能据此计算按检查次数加权的总缺货率。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">门店</th>
+<th>月份</th>
+<th style="text-align: right;">首批试点</th>
+<th style="text-align: right;">当月已上线</th>
+<th style="text-align: right;">缺货率 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>2024-12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11.82</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>2025-01</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10.81</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">41</td>
+<td>2024-12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">41</td>
+<td>2025-01</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13.29</td>
+</tr>
+</tbody>
+</table>
+<p>例如，1 号店在 2025 年 1 月已上线，而 41 号店在这一月仍未上线。组别身份与当期处理状态分别记录。</p>
+</section>
+<section id="运行准备" class="level2">
+<h2 class="anchored" data-anchor-id="运行准备">2. 运行准备</h2>
+<p>可从项目根目录或 <code>notebooks/</code> 目录启动。本项目使用 Python 3.12；在项目根目录建立虚拟环境并安装 <code>requirements.txt</code>，精确的本次运行依赖另见 <code>requirements-lock.txt</code>。Windows 环境中可按根目录 README 安装。</p>
+<p>下面的初始化单元自动定位项目，不使用作者个人目录或整章工程。后续九个核心计算/核验单元保留已确认专题的计算思路，重新估计年度 DID、月度固定效应和季度事件研究。</p>
+<p>需要一次重建全部 CSV、三幅图及数值检查时，在终端运行 <code>python code/reproduce.py</code>。本 Notebook 会重新计算核心模型并比较冻结参考结果；图像读取本项目当前出版版图件，原分析数据不重新生成。</p>
+<div id="3333eeaf" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 只在当前目录或其父目录寻找本项目，支持从根目录和 notebooks/ 启动。</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>here <span class="op">=</span> Path.cwd().resolve()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> <span class="bu">next</span>((p <span class="cf">for</span> p <span class="kw">in</span> (here, here.parent)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>             <span class="cf">if</span> (p <span class="op">/</span> <span class="st">"code/run_did.py"</span>).is_file()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>             <span class="kw">and</span> (p <span class="op">/</span> <span class="st">"data/replenish.csv"</span>).is_file()), <span class="va">None</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> ROOT <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="st">"请从本项目根目录或 notebooks/ 目录启动。"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>os.chdir(ROOT)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>expected <span class="op">=</span> <span class="st">"0e9f6bcbb99caca9a62ff188a0a12f97e8af07de747bcc205fc507d6d00c6aac"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hashlib.sha256((ROOT <span class="op">/</span> <span class="st">"data/replenish.csv"</span>).read_bytes()).hexdigest() <span class="op">==</span> expected</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"项目已定位，固定数据的 SHA-256 核验通过。"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>项目已定位，固定数据的 SHA-256 核验通过。</code></pre>
+</div>
+</div>
+</section>
+<section id="从反事实到四格比较" class="level2">
+<h2 class="anchored" data-anchor-id="从反事实到四格比较">3. 从反事实到四格比较</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../../dsed-companion/panel-causal/notebooks/did/reference/original-figures/did-two-period.png" class="img-fluid figure-img"></p>
+<figcaption>不同走势下的双重差分</figcaption>
+</figure>
+</div>
+<p>这是原理示意图。图 (a) 的对照组由 3 增至 5，处理组由 7 增至 10。按对照组的变化构造处理组反事实，得到 9，政策效应为 1。截距为 3、处理前组间差异为 4、共同时间变化为 2，三个量有不同含义。</p>
+<p>案例分析需要把这个比较落实到真实计算。下面先生成门店年度均值，再取 2024 年和 2025 年，形成 200 条“门店—年份”观察值。</p>
+<div id="source-code-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;dsed_source&quot;,&quot;value&quot;:{&quot;file&quot;:&quot;did-section.qmd&quot;,&quot;python_block&quot;:1,&quot;sha256&quot;:&quot;1e52c7863b3b940a1dc8c66f7d56dcf5c0c3687fa3826fc75462b9045ba60c81&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 完整数据保留在 data_all 中，供后续分批分析使用。</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>data_all <span class="op">=</span> pd.read_csv(<span class="st">"data/replenish.csv"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>data_all[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(data_all[<span class="st">"month"</span>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>data_all[<span class="st">"year"</span>] <span class="op">=</span> data_all[<span class="st">"date"</span>].dt.year</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 评估 2025 年首批试点；此时其余 60 家门店尚未上线。</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>data_main <span class="op">=</span> data_all.loc[data_all[<span class="st">"year"</span>] <span class="op">&lt;=</span> <span class="dv">2025</span>].copy()</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 先计算门店年度均值，再取 2024 年和 2025 年。</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>annual <span class="op">=</span> (</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    data_main.groupby([<span class="st">"store"</span>, <span class="st">"pilot"</span>, <span class="st">"year"</span>], as_index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"stockout"</span>].mean()</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>did_data <span class="op">=</span> annual.loc[annual[<span class="st">"year"</span>].isin([<span class="dv">2024</span>, <span class="dv">2025</span>])].copy()</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>did_data[<span class="st">"post"</span>] <span class="op">=</span> (did_data[<span class="st">"year"</span>] <span class="op">==</span> <span class="dv">2025</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 行为组别，列为年份；计算时保留原有精度。</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> did_data.groupby([<span class="st">"pilot"</span>, <span class="st">"year"</span>])[<span class="st">"stockout"</span>].mean().unstack()</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cells.<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>year    2024   2025
+pilot              
+0      10.27  11.24
+1      11.46  10.52</code></pre>
+</div>
+</div>
+<p>输出表中 <code>pilot=0</code> 为对照组，<code>pilot=1</code> 为首批试点。试点门店的缺货率由约 11.46% 降至 10.52%，对照门店则由约 10.27% 升至 11.24%。</p>
+<p>差值计算使用未四舍五入的均值。下面直接计算四格 DID，并检查样本范围。</p>
+<div id="check-four-cells" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 四格计算保留完整精度，仅在显示时四舍五入。</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>treated_change <span class="op">=</span> cells.loc[<span class="dv">1</span>, <span class="dv">2025</span>] <span class="op">-</span> cells.loc[<span class="dv">1</span>, <span class="dv">2024</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>control_change <span class="op">=</span> cells.loc[<span class="dv">0</span>, <span class="dv">2025</span>] <span class="op">-</span> cells.loc[<span class="dv">0</span>, <span class="dv">2024</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>did_manual <span class="op">=</span> treated_change <span class="op">-</span> control_change</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>counterfactual <span class="op">=</span> cells.loc[<span class="dv">1</span>, <span class="dv">2024</span>] <span class="op">+</span> control_change</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(data_main) <span class="op">==</span> <span class="dv">7200</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(did_data) <span class="op">==</span> <span class="dv">200</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> did_data[<span class="st">"store"</span>].nunique() <span class="op">==</span> <span class="dv">100</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">int</span>(did_data.drop_duplicates(<span class="st">"store"</span>)[<span class="st">"pilot"</span>].<span class="bu">sum</span>()) <span class="op">==</span> <span class="dv">40</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"试点组变化：</span><span class="sc">{</span>treated_change<span class="sc">:.2f}</span><span class="ss"> 个百分点"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"对照组变化：</span><span class="sc">{</span>control_change<span class="sc">:.2f}</span><span class="ss"> 个百分点"</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"试点组 2025 年反事实：</span><span class="sc">{</span>counterfactual<span class="sc">:.2f}</span><span class="ss">%"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"四格 DID：</span><span class="sc">{</span>did_manual<span class="sc">:.2f}</span><span class="ss"> 个百分点"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>试点组变化：-0.95 个百分点
+对照组变化：0.97 个百分点
+试点组 2025 年反事实：12.43%
+四格 DID：-1.92 个百分点</code></pre>
+</div>
+</div>
+</section>
+<section id="交互项回归" class="level2">
+<h2 class="anchored" data-anchor-id="交互项回归">4. 交互项回归</h2>
+<p><code>pilot * post</code> 同时包含组别指标、时期指标及二者的交互项。没有其他协变量时，交互项系数应与四格 DID 相同。</p>
+<p>同一家门店有两年的记录，下面按门店计算聚类稳健标准误。<code>use_correction</code> 与 <code>df_correction</code> 使用相应小样本校正，<code>use_t=True</code> 使本次区间采用与 100 个聚类相应的 t(99) 分布。</p>
+<div id="source-code-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;dsed_source&quot;,&quot;value&quot;:{&quot;file&quot;:&quot;did-section.qmd&quot;,&quot;python_block&quot;:2,&quot;sha256&quot;:&quot;46d3cd64913d4fbf1162b7f3ab9feb455ce4daeee750579aa9903ec89c142511&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 同一家门店有两年的记录，按门店计算聚类稳健标准误。</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> smf.ols(<span class="st">"stockout ~ pilot * post"</span>, data<span class="op">=</span>did_data).fit(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    cov_type<span class="op">=</span><span class="st">"cluster"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    cov_kwds<span class="op">=</span>{</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"groups"</span>: did_data[<span class="st">"store"</span>],</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"use_correction"</span>: <span class="va">True</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"df_correction"</span>: <span class="va">True</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    use_t<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 只提取本节需要解读的四个系数及其区间。</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"coef"</span>: fit.params,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"se"</span>: fit.bse,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lower"</span>: fit.conf_int()[<span class="dv">0</span>],</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"upper"</span>: fit.conf_int()[<span class="dv">1</span>],</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             coef    se  lower  upper
+Intercept   10.27  0.24   9.80  10.75
+pilot        1.19  0.26   0.68   1.70
+post         0.97  0.04   0.89   1.05
+pilot:post  -1.92  0.08  -2.06  -1.77</code></pre>
+</div>
+</div>
+<p>重点看 <code>pilot:post</code> 这一行：系数为 -1.92，95% 置信区间为 [-2.06, -1.77] 个百分点。<code>pilot</code> 反映处理前的组间水平差，<code>post</code> 反映对照组的同期变化。</p>
+<p>在平行趋势、无提前反应和对照组未受干预等条件下，估计表明这套上线安排使首批试点门店的年度平均缺货率降低约 1.92 个百分点。这个结论不是仅由程序运行成功或系数显著得到的，也不能区分系统、规则和培训各自的贡献。</p>
+</section>
+<section id="月度固定效应" class="level2">
+<h2 class="anchored" data-anchor-id="月度固定效应">5. 月度固定效应</h2>
+<p>现在使用 2020—2025 年的全部月度记录。门店固定效应吸收稳定的门店水平差异，月份固定效应吸收共同的月份变化。此窗口内的 <code>active</code> 等于首批试点身份与 2025 年指示变量的乘积。</p>
+<div id="source-code-3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;dsed_source&quot;,&quot;value&quot;:{&quot;file&quot;:&quot;did-section.qmd&quot;,&quot;python_block&quot;:3,&quot;sha256&quot;:&quot;d58aa5214e31a7c4f57355c1dc0b6630ad8b71f04dc31de9a2398c6ff0e4ebfe&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>twfe <span class="op">=</span> smf.ols(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"stockout ~ active + C(store) + C(time)"</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>data_main,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>).fit(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    cov_type<span class="op">=</span><span class="st">"cluster"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    cov_kwds<span class="op">=</span>{</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"groups"</span>: data_main[<span class="st">"store"</span>],</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"use_correction"</span>: <span class="va">True</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"df_correction"</span>: <span class="va">True</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    use_t<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(twfe.params[<span class="st">"active"</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(twfe.conf_int().loc[<span class="st">"active"</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>-1.93
+0   -2.06
+1   -1.79
+Name: active, dtype: float64</code></pre>
+</div>
+</div>
+<p><code>active</code> 的系数为 -1.93 个百分点。它与两期 DID 很接近，但参照期不同：两期回归以 2024 年为基期，月度固定效应模型利用 2020—2024 年全部事前月份。二者不要求完全相等。</p>
+<p>加入固定效应不会自动解决组间不同趋势。下面先用原理图说明这种区别，再用季度数据估计上线后的逐期变化。</p>
+</section>
+<section id="季度动态比较" class="level2">
+<h2 class="anchored" data-anchor-id="季度动态比较">6. 季度动态比较</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../../dsed-companion/panel-causal/notebooks/did/reference/original-figures/did-pretrends.png" class="img-fluid figure-img"></p>
+<figcaption>反事实、动态效应与平行趋势</figcaption>
+</figure>
+</div>
+<p>这张图仍是原理示意，<strong>每点代表一年</strong>。前两列用共同起伏说明平行趋势可以对应非直线路径；第三列显示原有趋势差异如何混入 DID。上层真实反事实仅因人为设定而已知。</p>
+<p>下面的补货案例改用<strong>每点一个季度</strong>。每家门店每个季度有一个观察值，共 2,400 条记录。模型展开、变量定义与基期解释采用正文中已确认的版本。</p>
+<p><strong>从一个处理后指标到多个时期指标。</strong> 在两期 DID 模型中，交互项 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">G_{i}\times P_{t}</annotation></semantics></math> 只有在“门店属于处理组，而且观察时期处于政策实施后”时才取 1。它对应一个系数，用来概括处理后的平均效果。</p>
+<p>有多个处理后时期时，可以把这个交互项拆开：分别为上线后的第一个季度、第二个季度等设置交互项，每一项对应一个系数。这样，就可以观察系统上线后的效果如何随时间变化。为检查两组在上线前的变化，还可以用同样的方法设置处理前各期的交互项。</p>
+<p>补货案例在 2025 年只有一个上线后年份。下面将月度记录汇总为季度均值，以便观察年内变化。仍然使用 2020—2025 年的同一批门店，并将上线季度作为相对时间的起点：</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>：2025 年第一季度，即首个上线季度。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=1,2,3</annotation></semantics></math>：2025 年第二、第三、第四季度。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">k=-1</annotation></semantics></math>：2024 年第四季度，即最后一个上线前季度。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">k=-2</annotation></semantics></math>：2024 年第三季度。更早的季度依此向前编号。</li>
+</ul>
+<p>这里一期为一个季度，共有 20 个上线前季度和 4 个上线后季度。</p>
+<p><strong>每个交互项在什么情况下取 1。</strong> 沿用前面的处理组指标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_{i}</annotation></semantics></math>：首批试点门店取 1，对照门店取 0。</p>
+<p>再定义一个时期指标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">P_{k,t}</annotation></semantics></math>：观察时期 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 恰好处于相对时期 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 时取 1，其他时期取 0。例如，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">P_{0,t}</annotation></semantics></math> 只在 2025 年第一季度取 1，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mn>1</mn><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">P_{1,t}</annotation></semantics></math> 只在 2025 年第二季度取 1。</p>
+<p>时期指标本身对两组门店都适用。将它与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_{i}</annotation></semantics></math> 相乘后，便得到相应的交互项：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{i}\times P_{k,t}.
+</annotation></semantics></math></p>
+<p>这个乘积只有在“门店属于处理组，并且观察值来自第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 期”时才取 1。以首个上线季度的交互项为例，取值见下表。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>观察值</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_{i}</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">P_{0,t}</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{i}\times P_{0,t}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>试点门店，2025 年第一季度</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>对照门店，2025 年第一季度</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>试点门店，2025 年第二季度</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>对照门店，2025 年第二季度</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><em>首个上线季度的交互项取值</em></p>
+<p>因此，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{i}\times P_{0,t}</annotation></semantics></math> 标记的是处理组在首个上线季度的观察值；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mn>1</mn><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{i}\times P_{1,t}</annotation></semantics></math> 标记的是处理组在第二个上线季度的观察值。处理前的交互项也按相同规则构造。</p>
+<p><strong>将各期交互项放入回归。</strong> 选择最后一个上线前季度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">k=-1</annotation></semantics></math> 作为基期，回归中省略这一期的交互项，加入其余各期的交互项：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>t</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>+</mi><msub><mi>β</mi><mrow><mi>−</mi><mn>20</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mi>−</mi><mn>20</mn><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>β</mi><mrow><mi>−</mi><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mi>−</mi><mn>2</mn><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>+</mi><msub><mi>β</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mn>1</mn><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>+</mi><msub><mi>β</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mn>2</mn><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>β</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>×</mo><msub><mi>P</mi><mrow><mn>3</mn><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+Y_{it}
+={}&amp;\alpha_{i}+\lambda_{t}\\
+&amp;+\beta_{-20}(G_{i}\times P_{-20,t})
++\cdots
++\beta_{-2}(G_{i}\times P_{-2,t})\\
+&amp;+\beta_{0}(G_{i}\times P_{0,t})
++\beta_{1}(G_{i}\times P_{1,t})\\
+&amp;+\beta_{2}(G_{i}\times P_{2,t})
++\beta_{3}(G_{i}\times P_{3,t})
++\varepsilon_{it}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这个模型仍然保留门店固定效应 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_{i}</annotation></semantics></math> 和季度固定效应 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\lambda_{t}</annotation></semantics></math>。新增的交互项分为两部分：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mrow><mi>−</mi><mn>20</mn></mrow></msub><annotation encoding="application/x-tex">\beta_{-20}</annotation></semantics></math> 至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mrow><mi>−</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">\beta_{-2}</annotation></semantics></math> 对应上线前各期，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_{0}</annotation></semantics></math> 至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\beta_{3}</annotation></semantics></math> 对应上线后四个季度。省略号表示中间各期采用完全相同的写法。这里所有处理单位在同一时点上线，不涉及分批处理之间的相互比较。</p>
+<p>处理组身份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_{i}</annotation></semantics></math> 不随时间变化，其主效应已经包含在门店固定效应中；各时期指标的主效应已经包含在季度固定效应中。因此，模型另外加入的是这些组别与时期的交互项。</p>
+<p><strong>每个系数都与同一个基期比较。</strong> 理解系数时，可以先看两组在某一期的平均差距，再与基期的平均差距比较。</p>
+<p>例如，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\widehat{\beta}_{0}</annotation></semantics></math> 的计算关系为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>T</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>−</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>C</mi><mo>,</mo><mn>0</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>T</mi><mo>,</mo><mi>−</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>C</mi><mo>,</mo><mi>−</mi><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat{\beta}_{0}
+=(\bar{Y}_{T,0}-\bar{Y}_{C,0})
+-(\bar{Y}_{T,-1}-\bar{Y}_{C,-1}).
+</annotation></semantics></math></p>
+<p>前一个括号是两组在 2025 年第一季度的平均缺货率之差，后一个括号是两组在 2024 年第四季度的平均缺货率之差。两者相减，得到首个上线季度的 DID。</p>
+<p>同样，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><annotation encoding="application/x-tex">\widehat{\beta}_{1}</annotation></semantics></math> 比较的是 2025 年第二季度与同一个基期：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>T</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>C</mi><mo>,</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>T</mi><mo>,</mo><mi>−</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mrow><mi>C</mi><mo>,</mo><mi>−</mi><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat{\beta}_{1}
+=(\bar{Y}_{T,1}-\bar{Y}_{C,1})
+-(\bar{Y}_{T,-1}-\bar{Y}_{C,-1}).
+</annotation></semantics></math></p>
+<p>它不是第二季度与第一季度的比较。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub><annotation encoding="application/x-tex">\widehat{\beta}_{2}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>3</mn></msub><annotation encoding="application/x-tex">\widehat{\beta}_{3}</annotation></semantics></math> 也都以 2024 年第四季度为参照。在前文讨论的平行趋势、无提前反应等条件下，这些处理后系数可以解释为相应季度对处理组的平均影响。</p>
+<p>处理前系数使用相同的比较方式。例如，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mrow><mi>−</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">\widehat{\beta}_{-2}</annotation></semantics></math> 表示：2024 年第三季度的组间差距，相对于 2024 年第四季度的组间差距，相差多少。它可以帮助检查两组在上线前的差距是否稳定，不能称为“事前 ATT”。</p>
+<p>上述回归系数与组均值差的对应，适用于这里共同上线、没有其他协变量的平衡面板设定。</p>
+<p><strong>为什么不加入基期的交互项。</strong> 各期变化需要一个共同的比较基准。本例选择最后一个上线前季度，并将其他时期的系数都表示为相对于它的变化。</p>
+<p>从变量构造看，如果把所有时期的交互项全部加入，那么一行数据中的这些交互项相加，恰好又等于处理组指标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_{i}</annotation></semantics></math>。而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_{i}</annotation></semantics></math> 已被门店固定效应吸收，因此全部保留会造成完全共线性，需要省略一期。</p>
+<p>所以，基期的零是参照期的设定，不是回归估计出来的零。动态图中可以把它画成一个空心零点，但不应为它绘制通常意义上的估计置信区间。</p>
+<div id="source-code-4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;dsed_source&quot;,&quot;value&quot;:{&quot;file&quot;:&quot;did-section.qmd&quot;,&quot;python_block&quot;:4,&quot;sha256&quot;:&quot;b47f51991c94afc80324591a8459a23c95a5cb7d3a5753a05d037e99345a5697&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 每个门店每季度形成一个观察值，月度率等权平均。</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>data_main[<span class="st">"qtime"</span>] <span class="op">=</span> (</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    (data_main[<span class="st">"year"</span>] <span class="op">-</span> <span class="dv">2020</span>) <span class="op">*</span> <span class="dv">4</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> (data_main[<span class="st">"date"</span>].dt.month <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">3</span> <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>quarterly <span class="op">=</span> (</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    data_main.groupby([<span class="st">"store"</span>, <span class="st">"pilot"</span>, <span class="st">"qtime"</span>], as_index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"stockout"</span>].mean()</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>quarterly[<span class="st">"event"</span>] <span class="op">=</span> quarterly[<span class="st">"qtime"</span>] <span class="op">-</span> <span class="dv">21</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 对照组的所有交互项都为 0；省略基期 event=-1。</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>terms <span class="op">=</span> []</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">20</span>, <span class="dv">4</span>):</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> k <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> <span class="ss">f"lead</span><span class="sc">{</span><span class="op">-</span>k<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> k <span class="op">&lt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="ss">f"lag</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    quarterly[name] <span class="op">=</span> (</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        quarterly[<span class="st">"pilot"</span>] <span class="op">*</span> (quarterly[<span class="st">"event"</span>] <span class="op">==</span> k).astype(<span class="bu">int</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    terms.append(name)</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>formula <span class="op">=</span> <span class="st">"stockout ~ C(store) + C(qtime) + "</span> <span class="op">+</span> <span class="st">" + "</span>.join(terms)</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>event_fit <span class="op">=</span> smf.ols(formula, data<span class="op">=</span>quarterly).fit(</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    cov_type<span class="op">=</span><span class="st">"cluster"</span>,</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>    cov_kwds<span class="op">=</span>{</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"groups"</span>: quarterly[<span class="st">"store"</span>],</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"use_correction"</span>: <span class="va">True</span>,</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">"df_correction"</span>: <span class="va">True</span>,</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>    use_t<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a><span class="co"># lag0 至 lag3 分别对应 2025 年的四个季度。</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(event_fit.params[[<span class="st">"lag0"</span>, <span class="st">"lag1"</span>, <span class="st">"lag2"</span>, <span class="st">"lag3"</span>]].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>lag0   -1.52
+lag1   -2.02
+lag2   -2.00
+lag3   -2.14
+dtype: float64</code></pre>
+</div>
+</div>
+<p><code>lag0</code> 至 <code>lag3</code> 依次对应 2025 年的四个季度。这些系数以 2024Q4 为基期，不是以 2024 年全年为基期的年度 DID 的逐季拆分。</p>
+<p>下面把首个上线季度的交互项单独写出。为核对它与循环的构造是否一致，先保存循环生成的 <code>lag0</code>；随后执行正文示例，并逐项比较两列。这里重写同一列不会重新估计模型，也不改变这列的取值。</p>
+<div id="save-lag0-for-check" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 保留循环生成的交互项，供后面的单列示例核对。</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>lag0_from_loop <span class="op">=</span> quarterly[<span class="st">"lag0"</span>].copy()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="source-code-5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;dsed_source&quot;,&quot;value&quot;:{&quot;file&quot;:&quot;did-section.qmd&quot;,&quot;python_block&quot;:5,&quot;sha256&quot;:&quot;eb9d403d959a899358c09d16480c694a1efe575b64e8651f4bf71936d269dbfc&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 单独写出首个上线季度的交互项，与循环中 k=0 的结果相同。</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>quarterly[<span class="st">"lag0"</span>] <span class="op">=</span> (</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    quarterly[<span class="st">"pilot"</span>] <span class="op">*</span> (quarterly[<span class="st">"event"</span>] <span class="op">==</span> <span class="dv">0</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="check-regression-and-quarters" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 单列示例必须与原循环生成的交互项逐项相同，含索引与数据类型。</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>pd.testing.assert_series_equal(quarterly[<span class="st">"lag0"</span>], lag0_from_loop)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"核验通过：单列 lag0 示例与循环生成的交互项完全一致。"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 核对两期均值差与回归交互项。</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(<span class="bu">float</span>(fit.params[<span class="st">"pilot:post"</span>]) <span class="op">-</span> did_manual) <span class="op">&lt;</span> <span class="fl">1e-10</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 动态系数也应等于“本期组间差距减去基期组间差距”。</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>quarter_means <span class="op">=</span> quarterly.groupby([<span class="st">"event"</span>, <span class="st">"pilot"</span>])[<span class="st">"stockout"</span>].mean().unstack()</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>gaps <span class="op">=</span> quarter_means[<span class="dv">1</span>] <span class="op">-</span> quarter_means[<span class="dv">0</span>]</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">20</span>, <span class="dv">4</span>):</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> k <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> <span class="ss">f"lead</span><span class="sc">{</span><span class="op">-</span>k<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> k <span class="op">&lt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="ss">f"lag</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">abs</span>(<span class="bu">float</span>(event_fit.params[name]) <span class="op">-</span> (gaps.loc[k] <span class="op">-</span> gaps.loc[<span class="op">-</span><span class="dv">1</span>])) <span class="op">&lt;</span> <span class="fl">1e-10</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>post_terms <span class="op">=</span> [<span class="st">"lag0"</span>, <span class="st">"lag1"</span>, <span class="st">"lag2"</span>, <span class="st">"lag3"</span>]</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>quarter_result <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"coef"</span>: event_fit.params.loc[post_terms],</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lower"</span>: event_fit.conf_int().loc[post_terms, <span class="dv">0</span>],</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"upper"</span>: event_fit.conf_int().loc[post_terms, <span class="dv">1</span>],</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(quarter_result.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"核验通过：两期和季度的均值差均与相应回归系数一致。"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>核验通过：单列 lag0 示例与循环生成的交互项完全一致。
+      coef  lower  upper
+lag0 -1.52  -1.78  -1.27
+lag1 -2.02  -2.32  -1.71
+lag2 -2.00  -2.24  -1.76
+lag3 -2.14  -2.32  -1.95
+核验通过：两期和季度的均值差均与相应回归系数一致。</code></pre>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../../dsed-companion/panel-causal/notebooks/did/reference/original-figures/did-case-quarterly.png" class="img-fluid figure-img"></p>
+<figcaption>首批试点的季度结果与动态 DID</figcaption>
+</figure>
+</div>
+<p>上层画组别季度均值，下层画季度 DID 及其逐点 95% 置信区间。每个点对应同一个季度，0 为 2025Q1。基期空心零点由归一化定义，不绘制置信区间。</p>
+<p>首个上线季度的估计约为 −1.52 个百分点，随后三个季度约为 −2 个百分点。这与逐步适应的案例设定相容，但不能仅凭这些点区分不同实施环节的贡献。第二与第三季度的细小差别不能直接解读为有统计意义的效应差别。</p>
+<p>图像由本包程序及同版本公开数据生成，已随包提供。它是从数据计算的案例图，不是前面人为设定的原理图。</p>
+</section>
+<section id="事前系数的联合检验" class="level2">
+<h2 class="anchored" data-anchor-id="事前系数的联合检验">7. 事前系数的联合检验</h2>
+<p>基期 −1 已被省略，对剩余 19 个事前季度交互项作联合检验。原假设是这些系数共同为零，即相对于基期的组间差异没有系统变化。</p>
+<div id="source-code-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;dsed_source&quot;,&quot;value&quot;:{&quot;file&quot;:&quot;did-section.qmd&quot;,&quot;python_block&quot;:6,&quot;sha256&quot;:&quot;0d7d7eee5a88634ee3e42227558ac511477fd90d8672b4924d8d40a998f26f96&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 检验所有事前系数共同为 0，不能只挑选个别时期。</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>pre_terms <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> terms <span class="cf">if</span> name.startswith(<span class="st">"lead"</span>)]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>hypothesis <span class="op">=</span> <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> = 0"</span> <span class="cf">for</span> name <span class="kw">in</span> pre_terms)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>pretest <span class="op">=</span> event_fit.f_test(hypothesis)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"F = </span><span class="sc">{</span><span class="bu">float</span>(pretest.fvalue)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span><span class="bu">float</span>(pretest.pvalue)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>F = 0.50
+p = 0.96</code></pre>
+</div>
+</div>
+<p>本次事前联合检验的 p 值约为 0.96。未拒绝不等于证明政策后的平行趋势成立：事前检验可能缺乏识别偏离的能力，也不能排除政策实施时才出现的组别冲击。区间按门店聚类且是逐点区间，不是动态路径的同时置信带。</p>
+</section>
+<section id="三种比较及数值核验" class="level2">
+<h2 class="anchored" data-anchor-id="三种比较及数值核验">8. 三种比较及数值核验</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>分析</th>
+<th>观察单位与样本量</th>
+<th>参照时期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>两期 DID</td>
+<td>门店—年份，200 条</td>
+<td>2024 年全年</td>
+</tr>
+<tr class="even">
+<td>月度固定效应</td>
+<td>门店—月份，7,200 条</td>
+<td>2020—2024 年全部月份</td>
+</tr>
+<tr class="odd">
+<td>季度动态 DID</td>
+<td>门店—季度，2,400 条</td>
+<td>2024Q4</td>
+</tr>
+</tbody>
+</table>
+<p>下面将本次计算与冻结参考结果比较，覆盖估计值、标准误、区间和样本量。参考文件只用于比较，不作为本次模型拟合的输入。它们与三个规格使用同一版本数据，但不能把相近估计误解为相同的参照期或已证明因果条件。</p>
+<div id="87bddf17" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>reference <span class="op">=</span> pd.read_csv(ROOT <span class="op">/</span> <span class="st">"reference/original-results/model_results.csv"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> spec, model, term <span class="kw">in</span> [(<span class="st">"did_2x2_annual"</span>, fit, <span class="st">"pilot:post"</span>),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>                          (<span class="st">"twfe_monthly"</span>, twfe, <span class="st">"active"</span>)]:</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    ref <span class="op">=</span> reference.loc[(reference[<span class="st">"spec_id"</span>] <span class="op">==</span> spec) <span class="op">&amp;</span> (reference[<span class="st">"term"</span>] <span class="op">==</span> term)].iloc[<span class="dv">0</span>]</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    ci <span class="op">=</span> model.conf_int().loc[term]</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    actual <span class="op">=</span> [<span class="bu">float</span>(model.params[term]), <span class="bu">float</span>(model.bse[term]), <span class="bu">float</span>(ci.iloc[<span class="dv">0</span>]), <span class="bu">float</span>(ci.iloc[<span class="dv">1</span>])]</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    expected <span class="op">=</span> ref[[<span class="st">"estimate"</span>, <span class="st">"se"</span>, <span class="st">"ci_low"</span>, <span class="st">"ci_high"</span>]].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> np.allclose(actual, expected, atol<span class="op">=</span><span class="fl">1e-9</span>, rtol<span class="op">=</span><span class="fl">1e-9</span>)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">int</span>(model.nobs) <span class="op">==</span> <span class="bu">int</span>(ref[<span class="st">"nobs"</span>])</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"spec_id"</span>: spec, <span class="st">"estimate"</span>: actual[<span class="dv">0</span>], <span class="st">"se"</span>: actual[<span class="dv">1</span>],</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"ci_low"</span>: actual[<span class="dv">2</span>], <span class="st">"ci_high"</span>: actual[<span class="dv">3</span>], <span class="st">"nobs"</span>: <span class="bu">int</span>(model.nobs)})</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>reference_event <span class="op">=</span> pd.read_csv(ROOT <span class="op">/</span> <span class="st">"reference/original-results/event_quarterly.csv"</span>)</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, ref <span class="kw">in</span> reference_event.loc[<span class="op">~</span>reference_event[<span class="st">"baseline"</span>]].iterrows():</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>    term <span class="op">=</span> ref[<span class="st">"term"</span>]</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>    ci <span class="op">=</span> event_fit.conf_int().loc[term]</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    actual <span class="op">=</span> [event_fit.params[term], event_fit.bse[term], ci.iloc[<span class="dv">0</span>], ci.iloc[<span class="dv">1</span>]]</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> np.allclose(actual, ref[[<span class="st">"estimate"</span>, <span class="st">"se"</span>, <span class="st">"ci_low"</span>, <span class="st">"ci_high"</span>]].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>),</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>                       atol<span class="op">=</span><span class="fl">1e-9</span>, rtol<span class="op">=</span><span class="fl">1e-9</span>)</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">int</span>(event_fit.nobs) <span class="op">==</span> <span class="dv">2400</span></span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>(ROOT <span class="op">/</span> <span class="st">"results"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).to_csv(ROOT <span class="op">/</span> <span class="st">"results/notebook_core_results.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a>(ROOT <span class="op">/</span> <span class="st">"review"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>(ROOT <span class="op">/</span> <span class="st">"review/notebook-numeric-comparison.json"</span>).write_text(json.dumps({</span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"completed_utc"</span>: datetime.now(timezone.utc).isoformat(),</span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"models_refit"</span>: <span class="dv">3</span>, <span class="st">"quarter_coefficients_compared"</span>: <span class="dv">23</span>,</span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"atol"</span>: <span class="fl">1e-9</span>, <span class="st">"rtol"</span>: <span class="fl">1e-9</span>, <span class="st">"status"</span>: <span class="st">"matched"</span></span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a>}, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">2</span>), encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(rows).<span class="bu">round</span>(<span class="dv">4</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"全部季度估计值、标准误、区间及样本量与冻结参考结果一致。"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       spec_id  estimate     se  ci_low  ci_high  nobs
+did_2x2_annual   -1.9156 0.0750 -2.0645  -1.7667   200
+  twfe_monthly   -1.9264 0.0663 -2.0579  -1.7949  7200
+全部季度估计值、标准误、区间及样本量与冻结参考结果一致。</code></pre>
+</div>
+</div>
+</section>
+<section id="结果图件与进一步阅读" class="level2">
+<h2 class="anchored" data-anchor-id="结果图件与进一步阅读">9. 结果、图件与进一步阅读</h2>
+<ul>
+<li>一键完整复现：<code>python code/reproduce.py</code>，重建分析 CSV、三幅原理/案例图并逐字段比较参考结果。</li>
+<li>当前独立正文：<code>manuscript/</code>；阅读成品：<code>output/</code>。</li>
+<li>当前数值和运行证据：<code>results/</code>、<code>review/replication-audit.md</code>。</li>
+<li>原 Notebook、原结果和原脚本：<code>reference/</code>，用于保留版本身份；不作为当前默认运行入口。</li>
+<li>图件与数值映射：<code>docs/replication-map.md</code>。图形使用随包 SC 字体，环境替代与字号见字体说明。</li>
+</ul>
+<p>缺货率改善可以为推广决策提供一项依据，但当前模拟面板没有系统成本、库存占用和利润，不能直接据此计算投资回报。本项目没有增加分批 DID 或习题解答。</p>
+<p>参考：Callaway and Sant’Anna (2021)，<a href="https://doi.org/10.1016/j.jeconom.2020.12.001">DOI</a>；Roth et al.&nbsp;(2023)，<a href="https://doi.org/10.1016/j.jeconom.2023.03.008">DOI</a>。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lianxhcn\.github\.io\/FinEco\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../notebooks/dsed-book/panel-causal/cases.html" class="pagination-link" aria-label="案例与代码">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">案例与代码</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.html" class="pagination-link" aria-label="合成与回归控制">
+        <span class="nav-page-text">合成与回归控制</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>LN429 · 中山大学岭南学院</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/panel-causal/did-replenish.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://www.lianxh.cn">连享会</a> · Quarto Book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>断点回归基础 – 金融计量经济学</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.html" rel="next">
+<link href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-3e842a449a7375cea0a826a050188065.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<link rel="icon" type="image/png" sizes="40x40" href="https://fig-lianxh.oss-cn-shenzhen.aliyuncs.com/fineco-fig02-icon-40-20260909-150949.png">
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.html">断点回归基础</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../../index.html" class="sidebar-logo-link">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">金融计量经济学</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lianxhcn/FinEco" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📚 课程资料</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📌 课件使用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📅 课程安排</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../homework.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">作业</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">hw-01</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第二次作业：金融数据分析</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第三次作业：线性回归分析 (OLS)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第四次作业：Bootstrap 推断</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">🛠️ 环境配置</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../settings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">软件配置</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">同步与发布</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">研究基础</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">研究流程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/portfolio-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">组合实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/policy-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">政策实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">数据流程与获取</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">数据管理</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">数据清洗与审计</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/financial-data/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">CSMAR：Agent 实战</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">条件期望与 OLS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/ols/ols-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">OLS：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">线性回归：解释与设定</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/linear-regression/linear-regression-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">线性回归：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Python 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Stata 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monte Carlo 模拟</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/monte-carlo/monte-carlo-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo：案例与代码</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">因果推断与机器学习</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/causal-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 9 章 因果推断基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A/B 随机实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">断点回归基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归选读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-controls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">回归调整</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ATT 的收益换算</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/panel-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 10 章 双重差分与合成控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/did-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重差分实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成与回归控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish-portable-v1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成控制适配版</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 11 章 机器学习基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">正则化与交叉验证</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-ddml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重机器学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-roa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ROA 预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">机器学习配套详解</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/logit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 12 章 Logit 回归</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">上市公司亏损预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/saved-dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Logit 保存的运行结果</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/tree-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 13 章 树模型与集成学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/tree_chapter_v5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型综合实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-data-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型数据导读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">损失尺度与切点</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XGBoost 四点示例</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">收益与风险</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/capm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">资本资产定价模型</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/capm/capm-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CAPM：Stata 完整实验</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">公共书目</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#商铺节能改造断点回归基础" id="toc-商铺节能改造断点回归基础" class="nav-link active" data-scroll-target="#商铺节能改造断点回归基础">9.3 商铺节能改造：断点回归基础</a>
+  <ul class="collapse">
+  <li><a href="#从数据记录开始" id="toc-从数据记录开始" class="nav-link" data-scroll-target="#从数据记录开始">1. 从数据记录开始</a></li>
+  <li><a href="#在窄窗口中估计两条平行直线" id="toc-在窄窗口中估计两条平行直线" class="nav-link" data-scroll-target="#在窄窗口中估计两条平行直线">2. 在窄窗口中估计两条平行直线</a></li>
+  <li><a href="#中心化只改变横轴原点" id="toc-中心化只改变横轴原点" class="nav-link" data-scroll-target="#中心化只改变横轴原点">3. 中心化只改变横轴原点</a></li>
+  <li><a href="#放松共同斜率与线性限制" id="toc-放松共同斜率与线性限制" class="nav-link" data-scroll-target="#放松共同斜率与线性限制">4. 放松共同斜率与线性限制</a></li>
+  <li><a href="#带宽变化与政策前特征" id="toc-带宽变化与政策前特征" class="nav-link" data-scroll-target="#带宽变化与政策前特征">5. 带宽变化与政策前特征</a></li>
+  <li><a href="#保存基础结果" id="toc-保存基础结果" class="nav-link" data-scroll-target="#保存基础结果">保存基础结果</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.html">断点回归基础</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">断点回归基础</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../dsed-companion/causal-basics/notebooks/rdd/dsed-causal-foundations-rdd-basics.ipynb" download="">下载 Notebook 原件</a></p>
+<section id="商铺节能改造断点回归基础" class="level1">
+<h1>9.3 商铺节能改造：断点回归基础</h1>
+<p>某地按登记面积分配商铺节能改造：面积不超过 80 平方米的商铺接受改造，其他商铺未改造。用政策实施半年后的连续三个月月均用电量衡量效果。</p>
+<p>本 Notebook 先在 75 至 85 平方米内估计简单直线，再通过中心化理解门槛处的截距与跳跃。随后将窗口扩大为 70 至 90 平方米，比较两侧线性与二次模型。最后检查带宽变化及政策前特征。</p>
+<p>公开表的五个字段是 <code>id</code>、<code>area</code>、<code>treat</code>、<code>kwh</code>、<code>age</code>。面积单位为平方米，用电量为千瓦时，经营年限为年。本例使用固定 v2 教学模拟数据。学生副本把文件放在 <code>data/shop_energy_public.csv</code>。在任务目录启动 Python 3 内核，按顺序完成各节。图和完整精度结果分别写入 <code>figures/</code>、<code>outputs/</code>；偏差校正另有选读入口。</p>
+<div id="94850594" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> importlib.metadata <span class="im">import</span> version</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display, Image</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> Path.cwd()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> (ROOT <span class="op">/</span> <span class="st">"rdd_ols.py"</span>).is_file():</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="st">"请在含本 Notebook 和 rdd_ols.py 的任务目录启动内核。"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rdd_ols <span class="im">import</span> read_public, student_data_path</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>data_path <span class="op">=</span> student_data_path(ROOT)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> read_public(data_path)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rdd_ols <span class="im">import</span> DATA_SHA256, DATA_VERSION, fit_local_ols, summarize_ols, teaching_analysis</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rdd_figures <span class="im">import</span> setup_style, centering_figure, flexibility_figure</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"商铺数：</span><span class="sc">{</span><span class="bu">len</span>(data)<span class="sc">}</span><span class="ss">；重复编号：</span><span class="sc">{</span>data<span class="sc">.</span><span class="bu">id</span><span class="sc">.</span>duplicated()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">；缺失单元格：</span><span class="sc">{</span>data<span class="sc">.</span>isna()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"资格规则与实际改造一致：</span><span class="sc">{</span>((data.area <span class="op">&lt;=</span> <span class="dv">80</span>).astype(<span class="bu">int</span>) <span class="op">==</span> data.treat)<span class="sc">.</span><span class="bu">all</span>()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"恰好位于 80 平方米的记录数：</span><span class="sc">{</span>data<span class="sc">.</span>area<span class="sc">.</span>eq(<span class="dv">80</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>商铺数：1000；重复编号：0；缺失单元格：0
+资格规则与实际改造一致：True
+恰好位于 80 平方米的记录数：0</code></pre>
+</div>
+</div>
+<section id="从数据记录开始" class="level2">
+<h2 class="anchored" data-anchor-id="从数据记录开始">1. 从数据记录开始</h2>
+<p>按面积距离选取门槛两侧各两家商铺。编号只是标签，既不代表样本数，也不表明改造状态。表格显示到一位小数，计算仍保留全部精度。</p>
+<p>四行记录只帮助读懂数据。两行与另外两行的均值差不直接用作门槛处效应：有限的面积差异与个体波动都会进入这种简单比较。</p>
+<div id="72905c47" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nearest <span class="op">=</span> pd.concat([</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    data[data.area <span class="op">&lt;</span> <span class="dv">80</span>].nlargest(<span class="dv">2</span>, <span class="st">"area"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    data[data.area <span class="op">&gt;</span> <span class="dv">80</span>].nsmallest(<span class="dv">2</span>, <span class="st">"area"</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>]).sort_values(<span class="st">"area"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>display(nearest.<span class="bu">round</span>({<span class="st">"area"</span>: <span class="dv">1</span>, <span class="st">"kwh"</span>: <span class="dv">1</span>, <span class="st">"age"</span>: <span class="dv">1</span>}).reset_index(drop<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>group_means <span class="op">=</span> data.groupby(<span class="st">"treat"</span>).kwh.agg([<span class="st">"count"</span>, <span class="st">"mean"</span>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>display(group_means.<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"全样本处理减未处理的均值差：</span><span class="sc">{</span>group_means<span class="sc">.</span>loc[<span class="dv">1</span>, <span class="st">'mean'</span>] <span class="op">-</span> group_means<span class="sc">.</span>loc[<span class="dv">0</span>, <span class="st">'mean'</span>]<span class="sc">:.1f}</span><span class="ss"> 千瓦时"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">area</th>
+<th data-quarto-table-cell-role="th">treat</th>
+<th data-quarto-table-cell-role="th">kwh</th>
+<th data-quarto-table-cell-role="th">age</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>A638</td>
+<td>79.9</td>
+<td>1</td>
+<td>723.7</td>
+<td>1.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>A238</td>
+<td>79.9</td>
+<td>1</td>
+<td>918.2</td>
+<td>12.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>A138</td>
+<td>80.1</td>
+<td>0</td>
+<td>875.9</td>
+<td>4.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>A251</td>
+<td>80.2</td>
+<td>0</td>
+<td>782.4</td>
+<td>5.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">count</th>
+<th data-quarto-table-cell-role="th">mean</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">treat</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>489</td>
+<td>1030.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>511</td>
+<td>621.4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>全样本处理减未处理的均值差：-409.2 千瓦时</code></pre>
+</div>
+</div>
+</section>
+<section id="在窄窗口中估计两条平行直线" class="level2">
+<h2 class="anchored" data-anchor-id="在窄窗口中估计两条平行直线">2. 在窄窗口中估计两条平行直线</h2>
+<p>取带宽 <code>h=5</code>，仅使用 75 至 85 平方米的商铺。先采用共同斜率模型 <code>kwh ~ treat + area</code>。处理指标允许门槛两侧有不同高度，但面积的斜率暂时相同。</p>
+<p>模型估计后，可以计算窗口内不同面积的拟合值。例如，79.99 平方米对应处理状态 1，80.01 平方米对应处理状态 0；两点的拟合值之差仍包含很小的面积差异项。当两点分别趋近 80 时，这一项趋于零，剩下的就是处理系数。下面直接计算两侧关系在断点处的预测值。</p>
+<div id="558cf020" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 窗口内每家商铺权重相同，使用普通最小二乘。</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>local5 <span class="op">=</span> data.loc[(data.area <span class="op">-</span> <span class="dv">80</span>).<span class="bu">abs</span>() <span class="op">&lt;=</span> <span class="dv">5</span>].copy()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>fit_raw <span class="op">=</span> smf.ols(<span class="st">"kwh ~ treat + area"</span>, data<span class="op">=</span>local5).fit(cov_type<span class="op">=</span><span class="st">"HC3"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame({<span class="st">"系数"</span>: fit_raw.params, <span class="st">"HC3标准误"</span>: fit_raw.bse}).<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>at_cutoff <span class="op">=</span> pd.DataFrame({<span class="st">"treat"</span>: [<span class="dv">1</span>, <span class="dv">0</span>], <span class="st">"area"</span>: [<span class="dv">80</span>, <span class="dv">80</span>]})</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>cutoff_predictions <span class="op">=</span> fit_raw.predict(at_cutoff)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"窗口内左侧 </span><span class="sc">{</span>local5<span class="sc">.</span>treat<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> 家，右侧 </span><span class="sc">{</span>(local5.treat <span class="op">==</span> <span class="dv">0</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> 家。"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"门槛处改造状态预测值：</span><span class="sc">{</span>cutoff_predictions<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"门槛处未改造状态预测值：</span><span class="sc">{</span>cutoff_predictions<span class="sc">.</span>iloc[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"两侧预测值之差：</span><span class="sc">{</span>cutoff_predictions<span class="sc">.</span>iloc[<span class="dv">0</span>] <span class="op">-</span> cutoff_predictions<span class="sc">.</span>iloc[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">系数</th>
+<th data-quarto-table-cell-role="th">HC3标准误</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Intercept</th>
+<td>282.1588</td>
+<td>382.7422</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">treat</th>
+<td>-71.3980</td>
+<td>29.2151</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">area</th>
+<td>6.9730</td>
+<td>4.6106</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>窗口内左侧 68 家，右侧 60 家。
+门槛处改造状态预测值：768.6044
+门槛处未改造状态预测值：840.0023
+两侧预测值之差：-71.3980</code></pre>
+</div>
+</div>
+<p>HC3 标准误描述给定局部回归模型的估计精度。若窗口内直线近似不合适，普通稳健标准误并不会自动消除由此产生的偏差；正式 RD 推断见选读部分。</p>
+</section>
+<section id="中心化只改变横轴原点" class="level2">
+<h2 class="anchored" data-anchor-id="中心化只改变横轴原点">3. 中心化只改变横轴原点</h2>
+<p>正文将中心化面积记为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>c</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mi>i</mi></msub><mo>−</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">x_{c,i}=A_{i}-80</annotation></semantics></math>。代码中令 <code>xc=area-80</code>，再用相同样本估计 <code>kwh ~ treat + xc</code>。此时门槛对应 <code>xc=0</code>，截距直接表示未改造侧在门槛处的拟合值。</p>
+<p>这只是把横轴原点从 0 平方米移到 80 平方米，不增加数据，也不改变拟合关系。下面核对处理系数、标准误、预测值和残差。</p>
+<p><a href="../../../dsed-companion/causal-basics/notebooks/rdd/figures/fig-rdd-centering-v5.png">中心化示意图（PNG）</a>作为正文中心化对照表的补充。下面的代码用同一份固定输入重新生成两面板图。</p>
+<div id="ac451e41" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>local5[<span class="st">"xc"</span>] <span class="op">=</span> local5.area <span class="op">-</span> <span class="dv">80</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fit_centered <span class="op">=</span> smf.ols(<span class="st">"kwh ~ treat + xc"</span>, data<span class="op">=</span>local5).fit(cov_type<span class="op">=</span><span class="st">"HC3"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>center_predictions <span class="op">=</span> fit_centered.predict(pd.DataFrame({<span class="st">"treat"</span>: [<span class="dv">1</span>, <span class="dv">0</span>], <span class="st">"xc"</span>: [<span class="dv">0</span>, <span class="dv">0</span>]}))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"未中心化"</span>: [fit_raw.params[<span class="st">"Intercept"</span>], fit_raw.params[<span class="st">"treat"</span>],</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>               fit_raw.params[<span class="st">"area"</span>], cutoff_predictions.iloc[<span class="dv">1</span>], cutoff_predictions.iloc[<span class="dv">0</span>],</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>               fit_raw.bse[<span class="st">"treat"</span>]],</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"中心化"</span>: [fit_centered.params[<span class="st">"Intercept"</span>], fit_centered.params[<span class="st">"treat"</span>],</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>              fit_centered.params[<span class="st">"xc"</span>], center_predictions.iloc[<span class="dv">1</span>], center_predictions.iloc[<span class="dv">0</span>],</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>              fit_centered.bse[<span class="st">"treat"</span>]],</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>[<span class="st">"截距"</span>, <span class="st">"处理系数"</span>, <span class="st">"面积斜率"</span>, <span class="st">"门槛处未改造预测值"</span>, <span class="st">"门槛处改造预测值"</span>, <span class="st">"处理系数HC3标准误"</span>])</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>display(comparison.<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(fit_raw.fittedvalues, fit_centered.fittedvalues, atol<span class="op">=</span><span class="fl">1e-8</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(fit_raw.resid, fit_centered.resid, atol<span class="op">=</span><span class="fl">1e-8</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(fit_raw.params[<span class="st">"treat"</span>], fit_centered.params[<span class="st">"treat"</span>], atol<span class="op">=</span><span class="fl">1e-8</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(fit_raw.bse[<span class="st">"treat"</span>], fit_centered.bse[<span class="st">"treat"</span>], atol<span class="op">=</span><span class="fl">1e-8</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(fit_centered.params[<span class="st">"Intercept"</span>],</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>                  fit_raw.params[<span class="st">"Intercept"</span>] <span class="op">+</span> <span class="dv">80</span> <span class="op">*</span> fit_raw.params[<span class="st">"area"</span>], atol<span class="op">=</span><span class="fl">1e-8</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"中心化核对通过：预测、残差、处理系数与其标准误保持不变。"</span>)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 图形读取本次固定窗口 OLS 结果。</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>teaching <span class="op">=</span> teaching_analysis(data)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>setup_style()</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>figure_path <span class="op">=</span> centering_figure(data, teaching[<span class="st">"models"</span>], ROOT <span class="op">/</span> <span class="st">"figures"</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="bu">str</span>(figure_path)))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">未中心化</th>
+<th data-quarto-table-cell-role="th">中心化</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">截距</th>
+<td>282.1588</td>
+<td>840.0023</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">处理系数</th>
+<td>-71.3980</td>
+<td>-71.3980</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">面积斜率</th>
+<td>6.9730</td>
+<td>6.9730</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">门槛处未改造预测值</th>
+<td>840.0023</td>
+<td>840.0023</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">门槛处改造预测值</th>
+<td>768.6044</td>
+<td>768.6044</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">处理系数HC3标准误</th>
+<td>29.2151</td>
+<td>29.2151</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>中心化核对通过：预测、残差、处理系数与其标准误保持不变。</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="dsed-causal-foundations-rdd-basics_files/figure-html/cell-5-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>两幅图包含同一批 128 家商铺，只改变横轴刻度。门槛处的高度差均约为 −71.4 千瓦时。在这个共同斜率模型中，即使不中心化，处理系数也等于两条平行线的高度差；中心化使截距和后续交互项的解释更直接。</p>
+</section>
+<section id="放松共同斜率与线性限制" class="level2">
+<h2 class="anchored" data-anchor-id="放松共同斜率与线性限制">4. 放松共同斜率与线性限制</h2>
+<p>将带宽扩大到 <code>h=10</code> 后，窗口内商铺增加。下面在同一窗口中比较两侧线性和二次模型，从而将样本变化与模型形式的变化区分开。</p>
+<p><code>treat * xc</code> 展开为 <code>treat + xc + treat:xc</code>，允许两侧斜率不同。再加入 <code>xc</code> 的平方及其与 <code>treat</code> 的交互项，可以分别拟合两侧二次曲线。在门槛 <code>xc=0</code> 处，这些含 <code>xc</code> 的项都为零，所以处理系数仍然表示门槛跳跃。</p>
+<div id="95f41c00" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>local10 <span class="op">=</span> data.loc[(data.area <span class="op">-</span> <span class="dv">80</span>).<span class="bu">abs</span>() <span class="op">&lt;=</span> <span class="dv">10</span>].copy()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>local10[<span class="st">"xc"</span>] <span class="op">=</span> local10.area <span class="op">-</span> <span class="dv">80</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>fit_linear <span class="op">=</span> smf.ols(<span class="st">"kwh ~ treat * xc"</span>, data<span class="op">=</span>local10).fit(cov_type<span class="op">=</span><span class="st">"HC3"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>fit_quadratic <span class="op">=</span> smf.ols(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"kwh ~ treat * (xc + I(xc ** 2))"</span>, data<span class="op">=</span>local10</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>).fit(cov_type<span class="op">=</span><span class="st">"HC3"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, fit <span class="kw">in</span> [(<span class="st">"两侧线性"</span>, fit_linear), (<span class="st">"两侧二次"</span>, fit_quadratic)]:</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> fit.predict(pd.DataFrame({<span class="st">"treat"</span>: [<span class="dv">1</span>, <span class="dv">0</span>], <span class="st">"xc"</span>: [<span class="dv">0</span>, <span class="dv">0</span>]}))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    rows.append({</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"模型"</span>: label, <span class="st">"左侧商铺数"</span>: <span class="bu">int</span>(local10.treat.<span class="bu">sum</span>()),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"右侧商铺数"</span>: <span class="bu">int</span>((local10.treat <span class="op">==</span> <span class="dv">0</span>).<span class="bu">sum</span>()),</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"门槛处改造预测值"</span>: predictions.iloc[<span class="dv">0</span>],</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"门槛处未改造预测值"</span>: predictions.iloc[<span class="dv">1</span>],</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"跳跃"</span>: fit.params[<span class="st">"treat"</span>], <span class="st">"HC3标准误"</span>: fit.bse[<span class="st">"treat"</span>],</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame(rows).<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"两侧线性模型的完整系数："</span>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>display(fit_linear.params.<span class="bu">round</span>(<span class="dv">4</span>).to_frame(<span class="st">"估计值"</span>))</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"两侧二次模型的完整系数："</span>)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>display(fit_quadratic.params.<span class="bu">round</span>(<span class="dv">4</span>).to_frame(<span class="st">"估计值"</span>))</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>figure_path <span class="op">=</span> flexibility_figure(data, teaching[<span class="st">"models"</span>], ROOT <span class="op">/</span> <span class="st">"figures"</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="bu">str</span>(figure_path)))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">模型</th>
+<th data-quarto-table-cell-role="th">左侧商铺数</th>
+<th data-quarto-table-cell-role="th">右侧商铺数</th>
+<th data-quarto-table-cell-role="th">门槛处改造预测值</th>
+<th data-quarto-table-cell-role="th">门槛处未改造预测值</th>
+<th data-quarto-table-cell-role="th">跳跃</th>
+<th data-quarto-table-cell-role="th">HC3标准误</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>两侧线性</td>
+<td>132</td>
+<td>123</td>
+<td>762.6296</td>
+<td>830.4134</td>
+<td>-67.7838</td>
+<td>20.3568</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>两侧二次</td>
+<td>132</td>
+<td>123</td>
+<td>768.7471</td>
+<td>811.5794</td>
+<td>-42.8323</td>
+<td>31.2835</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>两侧线性模型的完整系数：</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">估计值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Intercept</th>
+<td>830.4134</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">treat</th>
+<td>-67.7838</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">xc</th>
+<td>11.8242</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">treat:xc</th>
+<td>-4.5949</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>两侧二次模型的完整系数：</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">估计值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Intercept</th>
+<td>811.5794</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">treat</th>
+<td>-42.8323</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">xc</th>
+<td>23.0192</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">I(xc ** 2)</th>
+<td>-1.1221</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">treat:xc</th>
+<td>-11.7889</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">treat:I(xc ** 2)</th>
+<td>1.5279</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="dsed-causal-foundations-rdd-basics_files/figure-html/cell-6-output-6.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>同一 <code>h=10</code> 窗口内，两侧线性模型估计约为 −67.8 千瓦时，二次模型约为 −42.8 千瓦时。二次模型更灵活，同时处理系数的标准误从约 20.4 增至 31.3。这一比较说明模型设定会影响门槛预测值，不表示二次模型一定更接近真实效果。</p>
+<p>增加高阶项并不能无限补偿过宽的窗口。实际选择应综合门槛附近的样本量、拟合关系与结果对窗口的敏感性，避免反复试验后只报告显著结果。</p>
+</section>
+<section id="带宽变化与政策前特征" class="level2">
+<h2 class="anchored" data-anchor-id="带宽变化与政策前特征">5. 带宽变化与政策前特征</h2>
+<p>保持两侧线性模型不变，分别使用 <code>h=5,10,15</code>。这样改变的是窗口范围，不同时更换多项式阶数。</p>
+<p>下表的标准误均为 HC3，仍以所设局部模型为前提；它们不替代对模型近似误差的判断。</p>
+<div id="dd32927b" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sensitivity <span class="op">=</span> []</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> [<span class="fl">5.0</span>, <span class="fl">10.0</span>, <span class="fl">15.0</span>]:</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    fit, sample <span class="op">=</span> fit_local_ols(data, h<span class="op">=</span>h, model<span class="op">=</span><span class="st">"separate_linear"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> summarize_ols(fit, sample, h, <span class="st">"separate_linear"</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    sensitivity.append({</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"带宽"</span>: h, <span class="st">"左侧商铺数"</span>: row[<span class="st">"n_left"</span>], <span class="st">"右侧商铺数"</span>: row[<span class="st">"n_right"</span>],</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"跳跃"</span>: row[<span class="st">"estimate"</span>], <span class="st">"HC3标准误"</span>: row[<span class="st">"se_hc3"</span>],</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"模型条件95%区间下限"</span>: row[<span class="st">"ci95_hc3"</span>][<span class="dv">0</span>],</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"模型条件95%区间上限"</span>: row[<span class="st">"ci95_hc3"</span>][<span class="dv">1</span>],</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame(sensitivity).<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">带宽</th>
+<th data-quarto-table-cell-role="th">左侧商铺数</th>
+<th data-quarto-table-cell-role="th">右侧商铺数</th>
+<th data-quarto-table-cell-role="th">跳跃</th>
+<th data-quarto-table-cell-role="th">HC3标准误</th>
+<th data-quarto-table-cell-role="th">模型条件95%区间下限</th>
+<th data-quarto-table-cell-role="th">模型条件95%区间上限</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5.0</td>
+<td>68</td>
+<td>60</td>
+<td>-68.7454</td>
+<td>29.3260</td>
+<td>-126.7898</td>
+<td>-10.7010</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>10.0</td>
+<td>132</td>
+<td>123</td>
+<td>-67.7838</td>
+<td>20.3568</td>
+<td>-107.8756</td>
+<td>-27.6919</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>15.0</td>
+<td>211</td>
+<td>181</td>
+<td>-74.8034</td>
+<td>16.3365</td>
+<td>-106.9225</td>
+<td>-42.6842</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>三个带宽下，两侧线性点估计约为 −68.7、−67.8、−74.8 千瓦时。随着样本增多，标准误在本例中下降，但这一现象并不能证明更宽窗口的近似偏差也更小。无论使用哪个窗口，比较目标都仍是 80 平方米处的跳跃。</p>
+<div id="0ad5f030" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 将政策前经营年限作为结果变量，在相同 h=10 窗口与分侧线性模型下检查。</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>age_fit, age_sample <span class="op">=</span> fit_local_ols(data, h<span class="op">=</span><span class="fl">10.0</span>, model<span class="op">=</span><span class="st">"separate_linear"</span>, outcome<span class="op">=</span><span class="st">"age"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>age_result <span class="op">=</span> summarize_ols(age_fit, age_sample, <span class="fl">10.0</span>, <span class="st">"separate_linear"</span>, <span class="st">"age"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame({</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"年限差异(年)"</span>: [age_result[<span class="st">"estimate"</span>]],</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HC3标准误"</span>: [age_result[<span class="st">"se_hc3"</span>]],</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"模型条件95%区间下限"</span>: [age_result[<span class="st">"ci95_hc3"</span>][<span class="dv">0</span>]],</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"模型条件95%区间上限"</span>: [age_result[<span class="st">"ci95_hc3"</span>][<span class="dv">1</span>]],</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>}).<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 门槛附近各2平方米区间的商铺数，只描述分布，不冒充正式密度检验。</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.arange(<span class="dv">70</span>, <span class="dv">92</span>, <span class="dv">2</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> pd.cut(data.area, bins<span class="op">=</span>bins, right<span class="op">=</span><span class="va">False</span>).value_counts(sort<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>display(counts.rename(<span class="st">"商铺数"</span>).to_frame())</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">年限差异(年)</th>
+<th data-quarto-table-cell-role="th">HC3标准误</th>
+<th data-quarto-table-cell-role="th">模型条件95%区间下限</th>
+<th data-quarto-table-cell-role="th">模型条件95%区间上限</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.9107</td>
+<td>0.9913</td>
+<td>-1.0416</td>
+<td>2.8631</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">商铺数</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">area</th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">[70, 72)</th>
+<td>25</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">[72, 74)</th>
+<td>29</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">[74, 76)</th>
+<td>22</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">[76, 78)</th>
+<td>19</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">[78, 80)</th>
+<td>37</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">[80, 82)</th>
+<td>23</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">[82, 84)</th>
+<td>22</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">[84, 86)</th>
+<td>31</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">[86, 88)</th>
+<td>21</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">[88, 90)</th>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>经营年限的局部差异约为 0.91 年，区间包含零。这只是一项辅助检查，不能证明未观测特征连续，也不能替代对登记和审批过程的调查。分布中的集中或空缺需要结合原始记录解释，不能单凭分布图宣布存在或不存在操纵。</p>
+</section>
+<section id="保存基础结果" class="level2">
+<h2 class="anchored" data-anchor-id="保存基础结果">保存基础结果</h2>
+<p>保存完整精度结果，便于和正文及其他环境的运行核对。偏差校正、核权重和自动带宽见同目录的选读 Notebook。</p>
+<div id="f0bdba63" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"outputs"</span> <span class="op">/</span> <span class="st">"rdd-ols-results.json"</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>output.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data_version"</span>: DATA_VERSION,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data_sha256"</span>: DATA_SHA256,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"teaching"</span>: teaching,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"versions"</span>: {name: version(name) <span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"numpy"</span>, <span class="st">"pandas"</span>, <span class="st">"scipy"</span>, <span class="st">"statsmodels"</span>, <span class="st">"matplotlib"</span>]},</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>output.write_text(json.dumps(results, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">2</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"已保存"</span>, output.relative_to(ROOT))</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"公开数据 SHA-256："</span>, DATA_SHA256)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>已保存 outputs\rdd-ols-results.json
+公开数据 SHA-256： 8acea84d5f4cf64ed4eae9df08b56aea26498d10a17e960ab142e13409412bac</code></pre>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lianxhcn\.github\.io\/FinEco\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.html" class="pagination-link" aria-label="A/B 随机实验">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">A/B 随机实验</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.html" class="pagination-link" aria-label="断点回归选读">
+        <span class="nav-page-text">断点回归选读</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>LN429 · 中山大学岭南学院</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://www.lianxh.cn">连享会</a> · Quarto Book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

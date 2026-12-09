@@ -1,0 +1,48 @@
+{
+  "regression": {
+    "mean": {},
+    "linear": {},
+    "tree": {
+      "max_depth": 8,
+      "min_samples_leaf": 100
+    },
+    "bagging": {
+      "n_estimators": 200,
+      "min_samples_leaf": 30
+    },
+    "forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 30,
+      "max_features": 3
+    },
+    "boosting": {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 30
+    }
+  },
+  "classification": {
+    "mean": {},
+    "linear": {},
+    "tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 30
+    },
+    "bagging": {
+      "n_estimators": 200,
+      "min_samples_leaf": 30
+    },
+    "forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 30,
+      "max_features": 3
+    },
+    "boosting": {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 30
+    }
+  }
+}

@@ -1,0 +1,29 @@
+﻿task,model,feature,mean_delta,repeat_sd,unit,n_repeats,stage,method
+regression,forest,lev,0.27014981065456717,0.01474003174898293,RMSE percentage point increase,5,validation,permutation
+regression,forest,growth,0.52321049622843419,0.010154551042538356,RMSE percentage point increase,5,validation,permutation
+regression,forest,cfo_ta,0.68444738358501067,0.0067687971783912089,RMSE percentage point increase,5,validation,permutation
+regression,forest,size,0.016992710722283366,0.0068083771433081527,RMSE percentage point increase,5,validation,permutation
+regression,forest,soe,0.0071137814840749325,0.0016913866443387031,RMSE percentage point increase,5,validation,permutation
+regression,forest,liq,0.11805568728713439,0.008899991008797202,RMSE percentage point increase,5,validation,permutation
+regression,forest,lnsales,0.12807892547138544,0.0085071880648557481,RMSE percentage point increase,5,validation,permutation
+regression,forest,lev,0.14656326857799243,0,mean impurity decrease share,0,training,impurity
+regression,forest,growth,0.22459804864385846,0,mean impurity decrease share,0,training,impurity
+regression,forest,cfo_ta,0.30368101652881874,0,mean impurity decrease share,0,training,impurity
+regression,forest,size,0.14003281447993718,0,mean impurity decrease share,0,training,impurity
+regression,forest,soe,0.006366345277554853,0,mean impurity decrease share,0,training,impurity
+regression,forest,liq,0.092672166424574626,0,mean impurity decrease share,0,training,impurity
+regression,forest,lnsales,0.086086340067263678,0,mean impurity decrease share,0,training,impurity
+classification,forest,lev,0.0096821569997687425,0.0017072272496601549,log loss increase,5,validation,permutation
+classification,forest,growth,0.032955207020237853,0.0017172015575466085,log loss increase,5,validation,permutation
+classification,forest,cfo_ta,0.044397099225796058,0.0013190765025161944,log loss increase,5,validation,permutation
+classification,forest,size,-0.0022369229508499068,0.00062089739526085478,log loss increase,5,validation,permutation
+classification,forest,soe,0.00053358606974224232,0.0002646378522450385,log loss increase,5,validation,permutation
+classification,forest,liq,0.01559560455657355,0.0013319749226788189,log loss increase,5,validation,permutation
+classification,forest,lnsales,0.01702309490074113,0.00081277913271047045,log loss increase,5,validation,permutation
+classification,forest,lev,0.14543260484446774,0,mean impurity decrease share,0,training,impurity
+classification,forest,growth,0.20257761282057038,0,mean impurity decrease share,0,training,impurity
+classification,forest,cfo_ta,0.23722799469983361,0,mean impurity decrease share,0,training,impurity
+classification,forest,size,0.10068185817314101,0,mean impurity decrease share,0,training,impurity
+classification,forest,soe,0.014723650292132422,0,mean impurity decrease share,0,training,impurity
+classification,forest,liq,0.16885157916624094,0,mean impurity decrease share,0,training,impurity
+classification,forest,lnsales,0.13050470000361397,0,mean impurity decrease share,0,training,impurity

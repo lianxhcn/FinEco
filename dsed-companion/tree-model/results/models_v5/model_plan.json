@@ -1,0 +1,164 @@
+{
+  "features": [
+    "lev",
+    "growth",
+    "cfo_ta",
+    "size",
+    "soe",
+    "liq",
+    "lnsales"
+  ],
+  "seed": 20261103,
+  "split_unit": "target_year",
+  "train": [
+    2011,
+    2019
+  ],
+  "validation": [
+    2020,
+    2022
+  ],
+  "historical_evaluation": [
+    2023,
+    2025
+  ],
+  "grid": {
+    "mean": [
+      {}
+    ],
+    "linear": [
+      {}
+    ],
+    "tree": [
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 100
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 100
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 100
+      }
+    ],
+    "bagging": [
+      {
+        "n_estimators": 200,
+        "min_samples_leaf": 10
+      },
+      {
+        "n_estimators": 200,
+        "min_samples_leaf": 30
+      }
+    ],
+    "forest": [
+      {
+        "n_estimators": 200,
+        "min_samples_leaf": 10,
+        "max_features": 3
+      },
+      {
+        "n_estimators": 200,
+        "min_samples_leaf": 30,
+        "max_features": 3
+      }
+    ],
+    "boosting": [
+      {
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_samples_leaf": 30
+      },
+      {
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_samples_leaf": 30
+      },
+      {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "min_samples_leaf": 30
+      },
+      {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "min_samples_leaf": 30
+      },
+      {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_samples_leaf": 30
+      },
+      {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_samples_leaf": 30
+      },
+      {
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "min_samples_leaf": 30
+      },
+      {
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "min_samples_leaf": 30
+      }
+    ]
+  },
+  "schemes": [
+    "raw_x_raw_y",
+    "cap_x_raw_y",
+    "cap_x_cap_train_y"
+  ],
+  "selection": "Only primary raw_x_raw_y grid selects hyperparameters on validation. Sensitivities reuse these parameters.",
+  "preprocessing": "Each fit estimates caps from its own training keys. Complete-case seven features; no imputation. Logistic scaling fits training only. Tree models need no scaling.",
+  "evaluation": "All regression metrics use raw valid y. Labels always from raw valid y<0. PR-AUC is average precision.",
+  "history": "2023 had informed feature selection; 2024/2025 had been viewed. None is an untouched independent test. Annual reports lack verified announcement-time snapshots: historical cross-year evaluation only.",
+  "calibration": "No probability calibration fitted.",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1"
+  },
+  "history_evidence": {
+    "feature_selection": "archive/roa_feature_selection_v1/roa_feature_selection/selection_frozen_before_test.json",
+    "selection_years": [
+      2021,
+      2022,
+      2023
+    ],
+    "previous_evaluation_years": [
+      2024,
+      2025
+    ],
+    "previous_future_benchmark_target_years": [
+      2023,
+      2024,
+      2025
+    ]
+  }
+}

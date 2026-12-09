@@ -2,6 +2,112 @@ project:
   type: book
   output-dir: docs
   resources:
+    - "dsed-companion/causal-basics/notebooks/abtest/dsed-causal-foundations-abtest.ipynb"
+    - "dsed-companion/causal-basics/notebooks/controls/dsed-causal-foundations-controls.ipynb"
+    - "dsed-companion/causal-basics/notebooks/decision/dsed-causal-foundations-decision.ipynb"
+    - "dsed-companion/causal-basics/notebooks/rdd/dsed-causal-foundations-rdd-basics.ipynb"
+    - "dsed-companion/causal-basics/notebooks/rdd/dsed-causal-foundations-rdd-optional.ipynb"
+    - "dsed-companion/causal-basics/notebooks/rdd/figures/fig-rdd-centering-v5.png"
+    - "dsed-companion/logit/data/README-group-exercise.md"
+    - "dsed-companion/logit/dsed-logit-csmar.ipynb"
+    - "dsed-companion/logit/historical-output/dsed-logit-csmar.ipynb"
+    - "dsed-companion/machine-learning/data/CSMAR_ML-data-dictionary.md"
+    - "dsed-companion/machine-learning/docs/data_audit_v5.md"
+    - "dsed-companion/machine-learning/notebooks/dsed-ml01-ddml.ipynb"
+    - "dsed-companion/machine-learning/notebooks/dsed-ml01-foundations.ipynb"
+    - "dsed-companion/machine-learning/notebooks/dsed-ml01-roa.ipynb"
+    - "dsed-companion/panel-causal/notebooks/did/notebooks/did-replenish.ipynb"
+    - "dsed-companion/panel-causal/notebooks/did/reference/original-figures/did-case-quarterly.png"
+    - "dsed-companion/panel-causal/notebooks/did/reference/original-figures/did-pretrends.png"
+    - "dsed-companion/panel-causal/notebooks/did/reference/original-figures/did-two-period.png"
+    - "dsed-companion/panel-causal/notebooks/scm/dsed-causal-foundations-scm-replenish-portable-v1.ipynb"
+    - "dsed-companion/panel-causal/notebooks/scm/dsed-causal-foundations-scm-replenish.ipynb"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig07-r06-20261201-023000.pdf"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig08-r2d-20261201-023000.pdf"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig11-prt-20261201-023000.pdf"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig16-pct-20261201-023000.pdf"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig18-breg-20261201-023000.pdf"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig19-bcls-20261201-023000.pdf"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig20-ireg-20261201-023000.pdf"
+    - "dsed-companion/tree-model/figs/book-v6/tree-model-fig21-icls-20261201-023000.pdf"
+    - "dsed-companion/tree-model/notebooks/dsed-tree-data-guide.ipynb"
+    - "dsed-companion/tree-model/notebooks/dsed-tree-loss-scale-split.ipynb"
+    - "dsed-companion/tree-model/notebooks/dsed-tree-xgboost-demo.ipynb"
+    - "dsed-companion/tree-model/notebooks/tree_chapter_v5.ipynb"
+    - "dsed-companion/tree-model/reports/data_audit_v5.md"
+    - "dsed-companion/tree-model/results/data_v5/future_target_recovery_bridge.csv"
+    - "dsed-companion/tree-model/results/models_v5/benchmark_keys.csv"
+    - "dsed-companion/tree-model/results/models_v5/importance.csv"
+    - "dsed-companion/tree-model/results/models_v5/model_plan.json"
+    - "dsed-companion/tree-model/results/models_v5/preprocessing_bounds.csv"
+    - "dsed-companion/tree-model/results/models_v5/pruning_nodes.csv"
+    - "dsed-companion/tree-model/results/models_v5/pruning_selection.csv"
+    - "dsed-companion/tree-model/results/models_v5/selected_parameters.json"
+    - "dsed-companion/tree-model/results/models_v5/two_feature_regions.csv"
+    - "lectures/dsed-book/causal-basics-lecture.pdf"
+    - "lectures/dsed-book/figures/causal-basics/fig-ab-outcomes-times-v3.png"
+    - "lectures/dsed-book/figures/causal-basics/fig-causal-comparisons-times-v3.png"
+    - "lectures/dsed-book/figures/causal-basics/fig-controls-adjustment-scatter-times-v3.png"
+    - "lectures/dsed-book/figures/causal-basics/fig-controls-variable-roles-times-v3.png"
+    - "lectures/dsed-book/figures/causal-basics/fig-decision-benefit-threshold-v5.png"
+    - "lectures/dsed-book/figures/causal-basics/fig-rdd-continuity-v5.png"
+    - "lectures/dsed-book/figures/causal-basics/fig-rdd-flexibility-times-v4.png"
+    - "lectures/dsed-book/figures/logit/latent-probabilities.png"
+    - "lectures/dsed-book/figures/logit/logistic-models.png"
+    - "lectures/dsed-book/figures/logit/logit-classification-roc-20261116-v1.png"
+    - "lectures/dsed-book/figures/logit/logit-fig01-binary-proportions-20261120-210132.png"
+    - "lectures/dsed-book/figures/logit/logit-fig05-logit-probit-20261201-004128.png"
+    - "lectures/dsed-book/figures/logit/logit-fig06-probability-marginal-20261201-004128.png"
+    - "lectures/dsed-book/figures/logit/logit-fig08-csmar-history-20261201-004128.png"
+    - "lectures/dsed-book/figures/logit/lpm-proportions.png"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml-bias-variance-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml-cv-folds-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml-geometry-constraints-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml-lasso-path-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml-poly-fits-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml-roa-predictions-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml-shrinkage-map-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/fig-ml01-ddml-crossfit-print-20261201-v3.svg"
+    - "lectures/dsed-book/figures/machine-learning/ml01-cv-folds-refit-v1.png"
+    - "lectures/dsed-book/figures/machine-learning/ml01-ddml-cross-fitting-20261111-152104.png"
+    - "lectures/dsed-book/figures/machine-learning/ml01-shrinkage-by-lambda-v1.png"
+    - "lectures/dsed-book/figures/machine-learning/ml01-shrinkage-map-zero-v2.png"
+    - "lectures/dsed-book/figures/machine-learning/polynomial-bias-variance.png"
+    - "lectures/dsed-book/figures/machine-learning/polynomial-cv.png"
+    - "lectures/dsed-book/figures/machine-learning/polynomial-fits.png"
+    - "lectures/dsed-book/figures/machine-learning/polynomial-lasso-path.png"
+    - "lectures/dsed-book/figures/machine-learning/polynomial-risk.png"
+    - "lectures/dsed-book/figures/machine-learning/roa-predictions.svg"
+    - "lectures/dsed-book/figures/panel-causal/fig-did-case-quarterly-v4.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-did-coefficients-v5.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-did-pretrends-v4.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-did-two-period-times-v3.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-scm-classic-result-times-v3.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-scm-donor-weights-v5.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-scm-paths-times-v3.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-scm-placebo-times-v3.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-scm-space-placebo-times-v3.png"
+    - "lectures/dsed-book/figures/panel-causal/fig-scm-support-limit-v4.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig01-housing-wide-leaves-20261201-145357.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig02-housing-surfaces-20261201-111800.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig03-t04-20261201-023000.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig04-t03-tall-tree-20261201-145357.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig05-r03-aligned-20261201-144920.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig06-r04-panel-gap-20261201-144920.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig08-r2d-partition-20261201-162203.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig09-rdepth-20261201-023000.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig10-preg-20261201-023000.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig12-cg02-20261201-023000.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig13-impurity-20261201-023000.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig14-cg04-20261201-023000.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig15-importance-20261201-162500.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig15-pcls-20261201-023000.png"
+    - "lectures/dsed-book/figures/tree-model/tree-model-fig17-extrapolation-20261201-023000.png"
+    - "lectures/dsed-book/logit-lecture.pdf"
+    - "lectures/dsed-book/machine-learning-lecture.pdf"
+    - "lectures/dsed-book/panel-causal-lecture.pdf"
+    - "lectures/dsed-book/tree-model-lecture.pdf"
+    - "figs/raw/fineco-fig02-icon-40-20260909-150949.png"
     - resources/monte-carlo/downloads/*.zip
     - notebooks/monte-carlo/*.ipynb
     - data/monte-carlo/README.md
@@ -103,7 +209,7 @@ book:
   repo-actions: [edit, issue]
   reader-mode: true
   sidebar:
-    logo: https://fig-lianxh.oss-cn-shenzhen.aliyuncs.com/fineco-fig02-icon-40-20260909-150949.png
+    logo: figs/raw/fineco-fig02-icon-40-20260909-150949.png
     title: "金融计量经济学"
     style: floating
     search: true
@@ -156,6 +262,64 @@ book:
           text: Monte Carlo 模拟
         - href: notebooks/monte-carlo/monte-carlo-cases.ipynb
           text: Monte Carlo：案例与代码
+    - part: "因果推断与机器学习"
+      chapters:
+        - href: lectures/dsed-book/causal-basics.qmd
+          text: 第 9 章 因果推断基础
+        - href: notebooks/dsed-book/causal-basics/cases.qmd
+          text: 案例与代码
+        - href: notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.ipynb
+          text: A/B 随机实验
+        - href: notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.ipynb
+          text: 断点回归基础
+        - href: notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.ipynb
+          text: 断点回归选读
+        - href: notebooks/dsed-book/causal-basics/dsed-causal-foundations-controls.ipynb
+          text: 回归调整
+        - href: notebooks/dsed-book/causal-basics/dsed-causal-foundations-decision.ipynb
+          text: ATT 的收益换算
+        - href: lectures/dsed-book/panel-causal.qmd
+          text: 第 10 章 双重差分与合成控制
+        - href: notebooks/dsed-book/panel-causal/cases.qmd
+          text: 案例与代码
+        - href: notebooks/dsed-book/panel-causal/did-replenish.ipynb
+          text: 双重差分实验
+        - href: notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.ipynb
+          text: 合成与回归控制
+        - href: notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish-portable-v1.ipynb
+          text: 合成控制适配版
+        - href: lectures/dsed-book/machine-learning.qmd
+          text: 第 11 章 机器学习基础
+        - href: notebooks/dsed-book/machine-learning/cases.qmd
+          text: 案例与代码
+        - href: notebooks/dsed-book/machine-learning/dsed-ml01-foundations.ipynb
+          text: 正则化与交叉验证
+        - href: notebooks/dsed-book/machine-learning/dsed-ml01-ddml.ipynb
+          text: 双重机器学习
+        - href: notebooks/dsed-book/machine-learning/dsed-ml01-roa.ipynb
+          text: ROA 预测
+        - href: lectures/dsed-book/machine-learning-notes.qmd
+          text: 机器学习配套详解
+        - href: lectures/dsed-book/logit.qmd
+          text: 第 12 章 Logit 回归
+        - href: notebooks/dsed-book/logit/cases.qmd
+          text: 案例与代码
+        - href: notebooks/dsed-book/logit/dsed-logit-csmar.ipynb
+          text: 上市公司亏损预测
+        - href: notebooks/dsed-book/logit/saved-dsed-logit-csmar.ipynb
+          text: Logit 保存的运行结果
+        - href: lectures/dsed-book/tree-model.qmd
+          text: 第 13 章 树模型与集成学习
+        - href: notebooks/dsed-book/tree-model/cases.qmd
+          text: 案例与代码
+        - href: notebooks/dsed-book/tree-model/tree_chapter_v5.ipynb
+          text: 树模型综合实验
+        - href: notebooks/dsed-book/tree-model/dsed-tree-data-guide.ipynb
+          text: 树模型数据导读
+        - href: notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.ipynb
+          text: 损失尺度与切点
+        - href: notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.ipynb
+          text: XGBoost 四点示例
     - part: "收益与风险"
       chapters:
         - lectures/capm.qmd

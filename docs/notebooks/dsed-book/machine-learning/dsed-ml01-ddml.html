@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>双重机器学习 – 金融计量经济学</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-roa.html" rel="next">
+<link href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-foundations.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-3e842a449a7375cea0a826a050188065.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<link rel="icon" type="image/png" sizes="40x40" href="https://fig-lianxh.oss-cn-shenzhen.aliyuncs.com/fineco-fig02-icon-40-20260909-150949.png">
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-ddml.html">双重机器学习</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../../index.html" class="sidebar-logo-link">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">金融计量经济学</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lianxhcn/FinEco" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📚 课程资料</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📌 课件使用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📅 课程安排</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../homework.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">作业</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">hw-01</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第二次作业：金融数据分析</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第三次作业：线性回归分析 (OLS)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第四次作业：Bootstrap 推断</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">🛠️ 环境配置</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../settings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">软件配置</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">同步与发布</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">研究基础</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">研究流程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/portfolio-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">组合实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/policy-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">政策实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">数据流程与获取</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">数据管理</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">数据清洗与审计</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/financial-data/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">CSMAR：Agent 实战</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">条件期望与 OLS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/ols/ols-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">OLS：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">线性回归：解释与设定</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/linear-regression/linear-regression-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">线性回归：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Python 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Stata 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monte Carlo 模拟</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/monte-carlo/monte-carlo-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo：案例与代码</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">因果推断与机器学习</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/causal-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 9 章 因果推断基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A/B 随机实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归选读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-controls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">回归调整</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ATT 的收益换算</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/panel-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 10 章 双重差分与合成控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/did-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重差分实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成与回归控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish-portable-v1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成控制适配版</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 11 章 机器学习基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">正则化与交叉验证</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-ddml.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">双重机器学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-roa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ROA 预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">机器学习配套详解</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/logit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 12 章 Logit 回归</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">上市公司亏损预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/saved-dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Logit 保存的运行结果</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/tree-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 13 章 树模型与集成学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/tree_chapter_v5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型综合实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-data-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型数据导读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">损失尺度与切点</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XGBoost 四点示例</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">收益与风险</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/capm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">资本资产定价模型</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/capm/capm-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CAPM：Stata 完整实验</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">公共书目</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#双重机器学习的数值演示" id="toc-双重机器学习的数值演示" class="nav-link active" data-scroll-target="#双重机器学习的数值演示">双重机器学习的数值演示</a>
+  <ul class="collapse">
+  <li><a href="#环境与固定参数" id="toc-环境与固定参数" class="nav-link" data-scroll-target="#环境与固定参数">1. 环境与固定参数</a></li>
+  <li><a href="#培训安排与生产率" id="toc-培训安排与生产率" class="nav-link" data-scroll-target="#培训安排与生产率">2. 培训安排与生产率</a></li>
+  <li><a href="#交叉验证与交叉拟合" id="toc-交叉验证与交叉拟合" class="nav-link" data-scroll-target="#交叉验证与交叉拟合">3. 交叉验证与交叉拟合</a></li>
+  <li><a href="#比较六种程序" id="toc-比较六种程序" class="nav-link" data-scroll-target="#比较六种程序">4. 比较六种程序</a></li>
+  <li><a href="#读取已完成的-200-次重复实验" id="toc-读取已完成的-200-次重复实验" class="nav-link" data-scroll-target="#读取已完成的-200-次重复实验">5. 读取已完成的 200 次重复实验</a></li>
+  <li><a href="#置信区间的实际覆盖" id="toc-置信区间的实际覆盖" class="nav-link" data-scroll-target="#置信区间的实际覆盖">6. 置信区间的实际覆盖</a></li>
+  <li><a href="#可选的完整重新计算" id="toc-可选的完整重新计算" class="nav-link" data-scroll-target="#可选的完整重新计算">7. 可选的完整重新计算</a></li>
+  <li><a href="#正交性与适用条件" id="toc-正交性与适用条件" class="nav-link" data-scroll-target="#正交性与适用条件">8. 正交性与适用条件</a></li>
+  <li><a href="#参考资料" id="toc-参考资料" class="nav-link" data-scroll-target="#参考资料">参考资料</a></li>
+  <li><a href="#执行记录" id="toc-执行记录" class="nav-link" data-scroll-target="#执行记录">执行记录</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/machine-learning/dsed-ml01-ddml.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-ddml.html">双重机器学习</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">双重机器学习</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../dsed-companion/machine-learning/notebooks/dsed-ml01-ddml.ipynb" download="">下载 Notebook 原件</a></p>
+<section id="双重机器学习的数值演示" class="level1">
+<h1>双重机器学习的数值演示</h1>
+<p>配套章节：ML01 的 11.6 节。版本日期：2026-11-11。</p>
+<p>估计培训效应时，既要选择适当的控制信息，也要描述控制变量与培训安排、生产率之间的关系。真实关系可能存在非线性关系、门槛效应与交互作用，DDML 可以结合灵活的辅助预测与正交估计、交叉拟合，减少对预先指定函数形式的依赖，并降低辅助估计误差的影响。需要说明的是，模型仍须包含影响因果识别的重要混淆信息，DDML 不能弥补这些信息的缺失。</p>
+<p>为便于核对残差化和估计过程，本文件采用一个已知真值的线性机制。它说明为什么需要两个预测任务以及 DDML 的有限样本表现，不用于展示非线性误设的纠正效果。</p>
+<p>数据由本文件直接生成。每行表示一个人的一次观察，包含培训强度 <code>d</code>、生产率指标 <code>y</code> 和 60 个培训前的候选控制变量。变量用围绕零取值的指标表示，负的培训强度表示低于总体平均水平。</p>
+<p>默认运行会重新生成并拟合一份样本，随后读取文件内嵌的 200 次重复实验结果，重建比较表。<strong>内嵌结果是此前已经完整运行的正式实验，默认运行不会重新执行这 200 次 DDML。</strong> 第 7 节提供重新运行全部重复实验的开关。</p>
+<p>本文件不读取外部 CSV，不需要其他项目脚本。顺序运行代码单元即可。</p>
+<p>合章记录 (2026-11-13)：内容沿用已审定 v4，写作指南采用 v1.14.0。默认仍不重跑 200 次 Monte Carlo；本包单次展示输入另存 <code>data/ddml.csv</code> 供查验。</p>
+<section id="环境与固定参数" class="level2">
+<h2 class="anchored" data-anchor-id="环境与固定参数">1. 环境与固定参数</h2>
+<p>本例采用 Python、NumPy、pandas、SciPy、scikit-learn 和 threadpoolctl。原始 200 次正式模拟使用 Python 3.12.14、NumPy 2.3.5、pandas 2.2.3、SciPy 1.17.0、scikit-learn 1.8.0 和 threadpoolctl 3.6.0。不同环境可能出现微小的浮点差异。</p>
+<p>需要建立环境时，可以在终端执行：</p>
+<pre><code>python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 threadpoolctl==3.6.0</code></pre>
+<p>以下参数在实验前固定：每份样本 500 个观察值、60 个控制变量；外层 5 折交叉拟合，内层 3 折交叉验证。16 个惩罚参数用于预测误差选参，模型拟合不读取已知的真实函数。</p>
+<p>本次合章默认流程已在 Python 3.13.5 中重新运行；其余实际依赖版本见 <code>docs/environment.json</code>。默认重算展示样本与汇总，不重算 200 次 DDML。</p>
+<div id="ml01-ddml-03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:02.528673Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:02.528564Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:03.118688Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:03.117762Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 限制底层线性代数线程，减少小矩阵运算的线程开销。</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> (<span class="st">"OPENBLAS_NUM_THREADS"</span>, <span class="st">"OMP_NUM_THREADS"</span>, <span class="st">"MKL_NUM_THREADS"</span>):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    os.environ[name] <span class="op">=</span> <span class="st">"1"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> base64</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> zlib</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sklearn</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> threadpoolctl</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> Lasso</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GridSearchCV, KFold</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> threadpoolctl <span class="im">import</span> threadpool_limits</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">500</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>THETA0 <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>DISPLAY_SEED <span class="op">=</span> <span class="dv">20261111</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>MC_SEED <span class="op">=</span> <span class="dv">20261112</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>FOLD_SEED <span class="op">=</span> <span class="dv">1106</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> <span class="dv">200</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>ALPHAS <span class="op">=</span> np.logspace(<span class="op">-</span><span class="fl">2.5</span>, <span class="op">-</span><span class="fl">0.2</span>, <span class="dv">16</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>METHOD_NAMES <span class="op">=</span> {</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"naive_ols"</span>: <span class="st">"无控制 OLS"</span>,</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y_residual_only"</span>: <span class="st">"只对 Y 残差化"</span>,</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"direct_lasso"</span>: <span class="st">"直接 Lasso"</span>,</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ddml"</span>: <span class="st">"交叉拟合 DDML"</span>,</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"full_ols"</span>: <span class="st">"全部控制变量 OLS"</span>,</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"oracle"</span>: <span class="st">"已知条件均值残差回归"</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.unicode.east_asian_width"</span>, <span class="va">True</span>)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.width"</span>, <span class="dv">130</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>({</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Python"</span>: platform.python_version(),</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NumPy"</span>: np.__version__, <span class="st">"pandas"</span>: pd.__version__,</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SciPy"</span>: scipy.__version__, <span class="st">"scikit-learn"</span>: sklearn.__version__,</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"threadpoolctl"</span>: threadpoolctl.__version__,</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"n=</span><span class="sc">{</span>N<span class="sc">}</span><span class="ss">, p=</span><span class="sc">{</span>P<span class="sc">}</span><span class="ss">, 目标参数=</span><span class="sc">{</span>THETA0<span class="sc">}</span><span class="ss">, 外层5折, 内层3折, 候选惩罚参数</span><span class="sc">{</span><span class="bu">len</span>(ALPHAS)<span class="sc">}</span><span class="ss">个"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'Python': '3.13.5', 'NumPy': '2.3.5', 'pandas': '2.2.3', 'SciPy': '1.17.0', 'scikit-learn': '1.8.0', 'threadpoolctl': '3.6.0'}
+n=500, p=60, 目标参数=1.0, 外层5折, 内层3折, 候选惩罚参数16个</code></pre>
+</div>
+</div>
+</section>
+<section id="培训安排与生产率" class="level2">
+<h2 class="anchored" data-anchor-id="培训安排与生产率">2. 培训安排与生产率</h2>
+<p>各个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">X_{ij}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>i</mi></msub><annotation encoding="application/x-tex">V_{i}</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>i</mi></msub><annotation encoding="application/x-tex">U_{i}</annotation></semantics></math> 相互独立，均服从标准正态分布。令：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>i</mi><mn>3</mn></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>i</mi><mn>4</mn></mrow></msub></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mn>0.6</mn><msub><mi>X</mi><mrow><mi>i</mi><mn>5</mn></mrow></msub><mo>+</mo><mn>0.4</mn><msub><mi>X</mi><mrow><mi>i</mi><mn>6</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s_{i}=\frac{X_{i1}+X_{i2}+X_{i3}+X_{i4}}{2},
+\qquad
+r_{i}=0.6X_{i5}+0.4X_{i6}.
+</annotation></semantics></math></p>
+<p>培训安排和生产率分别为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><msub><mi>V</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><msub><mi>U</mi><mi>i</mi></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><msub><mi>V</mi><mi>i</mi></msub><mo>+</mo><msub><mi>U</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_{i}=-s_{i}+V_{i},
+\qquad
+Y_{i}=D_{i}+s_{i}+r_{i}+U_{i}=r_{i}+V_{i}+U_{i}.
+</annotation></semantics></math></p>
+<p>目标系数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\theta_{0}=1</annotation></semantics></math>。第一组背景条件 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_{i}</annotation></semantics></math> 同时影响培训安排与生产率；另一组条件 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_{i}</annotation></semantics></math> 直接进入生产率。后 54 个控制变量的真实系数为零，但估计时仍把全部 60 个变量作为候选信息。</p>
+<p>本例的三个函数为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><msub><mi>r</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>D</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>−</mi><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ℓ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_{0}(X_{i})=s_{i}+r_{i},\qquad
+m_{0}(X_{i})=E[D_{i}\mid X_{i}]=-s_{i},\qquad
+\ell_{0}(X_{i})=E[Y_{i}\mid X_{i}]=r_{i}.
+</annotation></semantics></math></p>
+<p>因此，只根据 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 的预测筛选信息，会忽略影响培训安排的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\operatorname{Var}(s)=\operatorname{Var}(V)=1</annotation></semantics></math>，无控制总体回归斜率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>；即使使用正确的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\ell_{0}</annotation></semantics></math> 只对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 残差化，再对原来的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 回归，总体斜率仍为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>。</p>
+<p>生成程序把真实函数放在 <code>truth</code> 中。只有核验和已知函数参照使用它，实际 Lasso 和 DDML 估计不读取它。</p>
+<div id="ml01-ddml-05" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:03.120279Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:03.120063Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:03.169838Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:03.168801Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_data(seed):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''生成一份样本；返回 X、D、Y 与单独的真值。'''</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> rng.normal(size<span class="op">=</span>(N, P))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> rng.normal(size<span class="op">=</span>N)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> rng.normal(size<span class="op">=</span>N)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> x[:, :<span class="dv">4</span>].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="fl">0.6</span> <span class="op">*</span> x[:, <span class="dv">4</span>] <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> x[:, <span class="dv">5</span>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> <span class="op">-</span>s <span class="op">+</span> v</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> THETA0 <span class="op">*</span> d <span class="op">+</span> s <span class="op">+</span> r <span class="op">+</span> u</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    truth <span class="op">=</span> {<span class="st">"s"</span>: s, <span class="st">"r"</span>: r, <span class="st">"v"</span>: v, <span class="st">"u"</span>: u, <span class="st">"ell0"</span>: r, <span class="st">"m0"</span>: <span class="op">-</span>s}</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x, d, y, truth</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>x, d, y, truth <span class="op">=</span> generate_data(DISPLAY_SEED)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.DataFrame(x, columns<span class="op">=</span>[<span class="ss">f"x</span><span class="sc">{</span>j<span class="op">+</span><span class="dv">1</span><span class="sc">:02d}</span><span class="ss">"</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(P)])</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>data.insert(<span class="dv">0</span>, <span class="st">"d"</span>, d)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>data.insert(<span class="dv">0</span>, <span class="st">"y"</span>, y)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>data.insert(<span class="dv">0</span>, <span class="st">"observation_id"</span>, np.arange(N))</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.loc[:<span class="dv">2</span>, [<span class="st">"observation_id"</span>, <span class="st">"x01"</span>, <span class="st">"x05"</span>, <span class="st">"d"</span>, <span class="st">"y"</span>]].<span class="bu">round</span>(<span class="dv">4</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"完整分析表：</span><span class="sc">{</span><span class="bu">len</span>(data)<span class="sc">}</span><span class="ss"> 行；</span><span class="sc">{</span>P<span class="sc">}</span><span class="ss"> 个控制变量，另有 d、y 和观察值编号。"</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 将当前展示样本另存为固定 CSV，供读者逐行核对；真函数不写入特征表。</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>root <span class="op">=</span> Path.cwd()</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> (root <span class="op">/</span> <span class="st">"data"</span>).is_dir():</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    root <span class="op">=</span> root.parent</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>(root <span class="op">/</span> <span class="st">"data"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>data.to_csv(root <span class="op">/</span> <span class="st">"data/ddml.csv"</span>, index<span class="op">=</span><span class="va">False</span>, float_format<span class="op">=</span><span class="st">"</span><span class="sc">%.17g</span><span class="st">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> observation_id     x01    x05       d       y
+              0  0.9095 0.7863  0.9680  2.6805
+              1  1.2190 1.4068 -2.5808 -0.5743
+              2 -1.1196 1.2601 -0.2593 -0.2214
+完整分析表：500 行；60 个控制变量，另有 d、y 和观察值编号。</code></pre>
+</div>
+</div>
+<p>上表只节选两个控制变量。<code>x01</code> 属于同时影响培训安排与生产率的第一组条件，<code>x05</code> 属于直接影响生产率的第二组条件。每行的 <code>d</code> 与 <code>y</code> 都包含随机波动，不能根据三条记录判断总体效应。</p>
+<p>例如，编号 0 的 <code>d</code> 约为 0.968，表示培训强度高于总体均值；<code>y</code> 约为 2.681，是该观察对象的生产率指数，不是培训效应估计。</p>
+</section>
+<section id="交叉验证与交叉拟合" class="level2">
+<h2 class="anchored" data-anchor-id="交叉验证与交叉拟合">3. 交叉验证与交叉拟合</h2>
+<p>内层交叉验证选择 Lasso 的惩罚参数。<code>StandardScaler</code> 与 <code>Lasso</code> 放在同一个 <code>Pipeline</code> 中，每个内层训练折重新估计均值、标准差和模型系数。<code>GridSearchCV(refit=True)</code> 随后在传入的整个训练部分重新拟合选中的方案。</p>
+<p>外层交叉拟合另有用途：对每条观察值产生未使用该观察值训练的辅助预测。每次外层训练部分有 400 人、留出部分有 100 人。预测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 与预测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 的两个辅助模型分别选参。</p>
+<p>下面的 <code>fit_ddml()</code> 合并各折残差，估计目标系数与一阶异方差稳健标准误。最终残差回归不另加截距，目标系数也不再受到 Lasso 惩罚。实现对应部分线性模型的 partialling-out score，见 <a href="https://docs.doubleml.org/stable/guide/scores.html">DoubleML 官方说明</a>。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dsed-ml01-ddml_files/figure-html/ml01-ddml-06-1-ml01-ddml-cross-fitting-20261111-152104.png" class="img-fluid figure-img"></p>
+<figcaption>5 折交叉拟合与折外预测</figcaption>
+</figure>
+</div>
+<p>图中每列代表固定的一折，每行代表一轮拟合。每轮只对留出的一折产生预测。合并五轮的留出预测后，每条观察值恰好有一组折外预测。</p>
+<p><code>make_learner()</code> 在下面完整定义：<code>lasso__alpha</code> 指定 Lasso 的候选惩罚参数；负 MSE 的最高评分对应最小的 MSE。选参后的重拟合只使用当前外层训练部分。</p>
+<div id="ml01-ddml-07" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:03.172294Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:03.172131Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:03.176897Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:03.176246Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_learner():</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""整个 Pipeline 进入内层 CV，防止标准化读取验证折。"""</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    pipeline <span class="op">=</span> Pipeline([</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"scale"</span>, StandardScaler()),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"lasso"</span>, Lasso(max_iter<span class="op">=</span><span class="dv">10000</span>, tol<span class="op">=</span><span class="fl">1e-7</span>)),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    ])</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> GridSearchCV(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        pipeline,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        {<span class="st">"lasso__alpha"</span>: ALPHAS},</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        scoring<span class="op">=</span><span class="st">"neg_mean_squared_error"</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        cv<span class="op">=</span>KFold(<span class="dv">3</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span>FOLD_SEED),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        refit<span class="op">=</span><span class="va">True</span>, n_jobs<span class="op">=</span><span class="dv">1</span>, error_score<span class="op">=</span><span class="st">"raise"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fit_ddml(x, y, d, folds):</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""x、y、d 为 NumPy 数组；返回系数、稳健标准误和两组残差。"""</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    y_resid <span class="op">=</span> np.empty(<span class="bu">len</span>(y))</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    d_resid <span class="op">=</span> np.empty(<span class="bu">len</span>(d))</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> train, held <span class="kw">in</span> folds.split(x):</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 选参和标准化都在当前外层训练部分内部完成。</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        y_model <span class="op">=</span> make_learner().fit(x[train], y[train])</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        d_model <span class="op">=</span> make_learner().fit(x[train], d[train])</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 对留出折生成两项预测；该折不参与标准化、选参或拟合。</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>        y_pred <span class="op">=</span> y_model.predict(x[held])</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>        d_pred <span class="op">=</span> d_model.predict(x[held])</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 用实际值减去折外预测，并按原观察值位置写回。</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>        y_resid[held] <span class="op">=</span> y[held] <span class="op">-</span> y_pred</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>        d_resid[held] <span class="op">=</span> d[held] <span class="op">-</span> d_pred</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 合并折外残差，无截距回归；目标系数不再受到惩罚。</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    denominator <span class="op">=</span> np.<span class="bu">sum</span>(d_resid<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> np.<span class="bu">sum</span>(d_resid <span class="op">*</span> y_resid) <span class="op">/</span> denominator</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> y_resid <span class="op">-</span> theta <span class="op">*</span> d_resid</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    se <span class="op">=</span> np.sqrt(np.<span class="bu">sum</span>(d_resid<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> error<span class="op">**</span><span class="dv">2</span>)) <span class="op">/</span> denominator</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> theta, se, y_resid, d_resid</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="比较六种程序" class="level2">
+<h2 class="anchored" data-anchor-id="比较六种程序">4. 比较六种程序</h2>
+<p>四种主要程序分别是无控制 OLS、只对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 残差化、直接 Lasso 和交叉拟合 DDML。“只对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 残差化”复用 DDML 的同一组折外结果预测，因此两者的差别可以直接追溯到处理变量是否也被残差化。</p>
+<p>直接 Lasso 将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 与全部 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 一起投入预测模型，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 的系数同样受罚。由于特征经过标准化，报告培训系数时要除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 的训练标准差，恢复到原单位。</p>
+<p>另外保留两个参照。全部控制变量 OLS 在本例中可行，因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p&lt;n</annotation></semantics></math> 且真实关系线性；已知条件均值残差回归直接读取模拟真值，用于核对估计过程，实际分析不能使用这种信息。</p>
+<p>这个比较同时涉及残差化方式、关注系数是否受罚和分折方式，不能把全部改进归因于交叉拟合。</p>
+<div id="ml01-ddml-09" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:03.178315Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:03.178184Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:04.260044Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:04.259621Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ols_slope(d, y):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''含截距的单变量 OLS。'''</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    design <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(d)), d])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.linalg.lstsq(design, y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>][<span class="dv">1</span>])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fit_all_methods(seed, replication<span class="op">=-</span><span class="dv">1</span>):</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''在同一份样本上拟合六种程序；返回估计结果和两组残差。'''</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> threadpool_limits(limits<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        x, d, y, truth <span class="op">=</span> generate_data(seed)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        folds <span class="op">=</span> KFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span>FOLD_SEED)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        theta, se, y_resid, d_resid <span class="op">=</span> fit_ddml(x, y, d, folds)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 直接 Lasso：第一列是 D，关注的系数也受到惩罚。</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        direct <span class="op">=</span> make_learner().fit(np.column_stack([d, x]), y)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        scaler <span class="op">=</span> direct.best_estimator_.named_steps[<span class="st">"scale"</span>]</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        lasso <span class="op">=</span> direct.best_estimator_.named_steps[<span class="st">"lasso"</span>]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        theta_direct <span class="op">=</span> <span class="bu">float</span>(lasso.coef_[<span class="dv">0</span>] <span class="op">/</span> scaler.scale_[<span class="dv">0</span>])</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 包含全部控制项的 OLS，以及借助生成真值的参照。</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        full_design <span class="op">=</span> np.column_stack([np.ones(N), d, x])</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        theta_full <span class="op">=</span> <span class="bu">float</span>(np.linalg.lstsq(full_design, y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>][<span class="dv">1</span>])</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        oracle_d <span class="op">=</span> d <span class="op">-</span> truth[<span class="st">"m0"</span>]</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        oracle_y <span class="op">=</span> y <span class="op">-</span> truth[<span class="st">"ell0"</span>]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        theta_oracle <span class="op">=</span> <span class="bu">float</span>(oracle_d <span class="op">@</span> oracle_y <span class="op">/</span> (oracle_d <span class="op">@</span> oracle_d))</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        estimates <span class="op">=</span> {</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>            <span class="st">"naive_ols"</span>: ols_slope(d, y),</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>            <span class="st">"y_residual_only"</span>: ols_slope(d, y_resid),</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>            <span class="st">"direct_lasso"</span>: theta_direct,</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>            <span class="st">"ddml"</span>: <span class="bu">float</span>(theta),</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>            <span class="st">"full_ols"</span>: theta_full,</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>            <span class="st">"oracle"</span>: theta_oracle,</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>        rows <span class="op">=</span> []</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> method, estimate <span class="kw">in</span> estimates.items():</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>            row <span class="op">=</span> {<span class="st">"replication"</span>: replication, <span class="st">"method"</span>: method,</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"method_zh"</span>: METHOD_NAMES[method], <span class="st">"estimate"</span>: estimate}</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> method <span class="op">==</span> <span class="st">"ddml"</span>:</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>                lo, hi <span class="op">=</span> theta <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> se, theta <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> se</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>                row.update(se<span class="op">=</span><span class="bu">float</span>(se), ci_low<span class="op">=</span><span class="bu">float</span>(lo), ci_high<span class="op">=</span><span class="bu">float</span>(hi),</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>                           covered<span class="op">=</span><span class="bu">int</span>(lo <span class="op">&lt;=</span> THETA0 <span class="op">&lt;=</span> hi))</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>            rows.append(row)</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(rows), y_resid, d_resid</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>single_result, y_resid, d_resid <span class="op">=</span> fit_all_methods(DISPLAY_SEED)</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(single_result[[<span class="st">"method_zh"</span>, <span class="st">"estimate"</span>]].<span class="bu">round</span>(<span class="dv">6</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>ddml_single <span class="op">=</span> single_result.loc[single_result.method <span class="op">==</span> <span class="st">"ddml"</span>].iloc[<span class="dv">0</span>]</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"</span><span class="ch">\n</span><span class="ss">DDML 标准误=</span><span class="sc">{</span>ddml_single<span class="sc">.</span>se<span class="sc">:.6f}</span><span class="ss">，"</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"名义95%区间=[</span><span class="sc">{</span>ddml_single<span class="sc">.</span>ci_low<span class="sc">:.6f}</span><span class="ss">, </span><span class="sc">{</span>ddml_single<span class="sc">.</span>ci_high<span class="sc">:.6f}</span><span class="ss">]"</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           method_zh  estimate
+          无控制 OLS  0.613723
+       只对 Y 残差化  0.575699
+          直接 Lasso  0.872846
+       交叉拟合 DDML  0.987710
+    全部控制变量 OLS  1.002114
+已知条件均值残差回归  1.035174
+
+DDML 标准误=0.043575，名义95%区间=[0.902303, 1.073117]</code></pre>
+</div>
+</div>
+<div id="ml01-ddml-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:04.263986Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:04.263809Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:04.268353Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:04.267782Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 核对当前重新拟合的单次样本与正式结果。</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>SINGLE_REFERENCE <span class="op">=</span> {<span class="st">'naive_ols'</span>: <span class="fl">0.6137232701191631</span>, <span class="st">'y_residual_only'</span>: <span class="fl">0.5756988766096387</span>, <span class="st">'direct_lasso'</span>: <span class="fl">0.8728461647447268</span>, <span class="st">'ddml'</span>: <span class="fl">0.9877103556791632</span>, <span class="st">'full_ols'</span>: <span class="fl">1.0021144872842551</span>, <span class="st">'oracle'</span>: <span class="fl">1.0351743377280744</span>}</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>differences <span class="op">=</span> [</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">abs</span>(<span class="bu">float</span>(row.estimate) <span class="op">-</span> SINGLE_REFERENCE[row.method])</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> single_result.itertuples()</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">max</span>(differences) <span class="op">&lt;</span> <span class="fl">1e-8</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>score_mean <span class="op">=</span> <span class="bu">float</span>(np.mean(d_resid <span class="op">*</span> (y_resid <span class="op">-</span> ddml_single.estimate <span class="op">*</span> d_resid)))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(score_mean) <span class="op">&lt;</span> <span class="fl">1e-10</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"六种估计与参考结果的最大差异：</span><span class="sc">{</span><span class="bu">max</span>(differences)<span class="sc">:.3e}</span><span class="ss">"</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"DDML 样本 score 的平均值：</span><span class="sc">{</span>score_mean<span class="sc">:.3e}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>六种估计与参考结果的最大差异：5.551e-16
+DDML 样本 score 的平均值：-3.268e-16</code></pre>
+</div>
+</div>
+<p>单次 DDML 估计约为 0.988，名义 95% 区间包含真值 1。这个区间依据大样本近似构造，单次包含真值不能说明它在重复样本中已经达到 95% 覆盖率。需要进一步观察重复实验。</p>
+</section>
+<section id="读取已完成的-200-次重复实验" class="level2">
+<h2 class="anchored" data-anchor-id="读取已完成的-200-次重复实验">5. 读取已完成的 200 次重复实验</h2>
+<p>正式实验每次重新生成 500 个观察值，再完整运行外层交叉拟合和内层选参。数据种子由 <code>SeedSequence(20261112).spawn(200)</code> 给出，各次使用同一套预设模型与参数网格。</p>
+<p>下面的单元内嵌了正式实验的 1,200 行逐次估计，即 200 次重复乘以 6 种方法。压缩仅用于减小文件大小，不改变数值。默认运行在这里解码已有结果，不重新拟合 200 次。需要重算时，使用第 7 节的开关。</p>
+<div id="ml01-ddml-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 已完成实验的逐次结果，压缩后嵌入本文件，无需外部 CSV。</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>EMBEDDED_B64 <span class="op">=</span> (</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"eNq1vV3rr0tyHfZVxFwL0VXVVdXta18q5CJXIYRhkCbRwEgTJNnBCYFACHZwsEIukoCxnUBMTC4cCMEmb9/GI+NvkbX6f16e5zli"</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"/5Snq2fmnJnZ+5x9avfT1fW2aq1/7z/92Z/+8j/69a/+4Bd//qvf/MnP/kb73Z/98S///I9+84c/+xs/+5Nf/Opv//Lnv/n1n/3s"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"+x/8+X/yR/jxv/zv/8e//Af/y2//3r/4nX/79/8d/Nwv/+zPf/XHv/jzX+Lv/r0+WxcZY05pc/b+uz/7M/z4n/ytX//6d3/2B7/6"</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"+a9/8x9f/t8f/eo//KMf/u9v/vYv//SXf/j1f/+z3/2GWX/n53/6yz/71R/+rV/8+ue/+ZNf/52Hcb/9i//1t//b//k7/+7v/OU/"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"//u//Zf//Lf/9X/3tHC4hrg379bF5ICFf/irP/3lH/z5z3/9iz/7s988zPvX//D/+Mt/8E9/5/e/+6mrYcOkxbDedXifmicM+8M/"</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"/vXDoH/1f/3Pv/2L/+ov//4/+e1/8/d+52/+zX/r9x9WzW5TvQe+qJmP8WVV+73Wu8+WLUNmH338aCN+Jx6uGUObT4nhF4vl95qJ"</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"qak7fov4fcrFfvzkN83/D/D7+yvu42//y3/2b/6Lf/Z1JX/7F//Dv/m7f/FXXMwZbagZLMaXnzYOnO5v/vQXf/DrXz6N+5f/+7/+"</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"J//0L//R//Sv/u9/8dt/9Hd/+5//P99dzH/4j3/7//63PzEy8OXHkJjh2bTISNl16jG79rA0fEz8rwNm7Tp14F+GO9pNs48TB/fO"</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"qTNMEs8h73uo+AnDXji1yMw+rY/U3trFqaP17Jau5iJ5c2qVVJmepvw95d2pm6rmFO2Ct6B/8Gmp8ml86RmiaXhmMuPA4Rb4tDve"</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dR1z4KhH2dXUTZ9GEMR9NOnhTVs7YdamT+PYrCGFGLigCIp5wMJ3Pj1VutmEh1go7vwJw/7/+jTcTLtLTgSOBtvMfvRpRaRt4jY8"</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3eLq07M3GwKvt54I2jeXljYC8Zkva2v4az74tJb4NH5lvODRws09pkUcONxdn4aR8B4ccyJIT2Y6RUbabpwOw8kh70pxPDb9gFm7"</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cTpnazM6Dg9xJ04c3MvkG18x4NgJd0D2deLo3sRpC9PR8UprII7kJfke+CHkY/jScJNbnMZP4ccnX0/8192p8UgoXvsU5MJqTEe+"</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"6dRWlnwryofES5QSR+5lRe7toog3EkhhzKte9b7r08ioULUMZDl4cEYcMGvXp3nhkBUmqkOkYv2AhW9zb4eLoHZBpZoa44RhL3wa"</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dSiyLmTaYnDiS+qNBHo64jRS87iF6SHJorU3/DxK12s9jV9vorpAaQ5/l+y8tz+Y3/4Kl+5lLp2JnGG4CoqIOHEvK3waz6AygYns"</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zauM9O162lBHiU8ZjpJgHDBru0mGdBBVFUtEXtQDFr6M02NFL2GHrHvoCcNe5N7MWidyLwS6ntfcG94+4PARSBbj1iTDz4hEV0PI"</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"wV+mj+S7eZdsOYfht2kf4rSXJd+sBYKdPrG6JpnXJt/Ih6YPG2apoyxQx3ZB3fjV8FXxkg+3A2btFtQNx5aIil3Me9mTHftOHYGC"</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"arCVjMRr+gnDXgTqYMHszKaZfl8idWd9CvfojhR73iL1QHqdXZBmI4jnI/lmOW0Jd8ZNSXbdvunUUeXUqOQ9UOkjg5heFm2iNlJP"</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PnWCyznmiLJInbtO3RzvdoyWbJ3YCbO2nbr7QOoXcKIOzz5g4UunTsQ8R46TDc4yxwnDXjj1QCUauaYFqAounW8kY3h+mjr9vt+d"</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"erXAEG/Ybe52d+qcbLf1OTsKINEPTp1V6fdUxSOD7x4dSYceON2CSI27mYGKGq87Hr4iG8euT6MoQMmSfKEdj84Bs3Z9mkO2QHmI"</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"OI2avx+w8GXnm7WrSG8D5o08Ytib7BuBFaVeUwRWk0ugNhEPVM8mHUXDLftWFNNINRAWo6Mav/v0bKgYEfThYEPig0uPqjjNEh6P"</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"0sA/VPuJsy3waFNEwqaSqPl7Vj07c7vx3fGZ8Z3xEuNq5gGzthvfwgx3ri6Ol+U3s6DxbWtuPlGzjOYnju5FmB4DjomQEXO2aSE/"</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"urTT1xU1dZfvGmHfeXQyAAdHYN0ZkO9NMhTlomrBLNhGfmiSzaoo7d0Udk5RR8ZhBw63IPUmCgpm9ol62svqadmGkjkemPn10jSR"</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"OGHXdpusGbJCXFCEESvDkkkBmGwi4HUkucpwLf2IZW+G1GljeXaiSr649bAe6vBQVKpym2dN01CUN0iz3f0eqOHSwtdriM/V4P82"</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7KSVtck4kDOUqmz3nTjagkgdwuY3alaOjnqZ98h2RY280eZItr7lhFXbsJM+E+fmKPiR6YwTJr5uk6mzgYS6oLcyQIzsgsnSk880"</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EjC/Zd8h6bh7CMijzUdF7co/2CLoq1d6zb7x25w8eURqePen3reUoclQ+M/eJx/M6CcOt8Cr6cuJojBQv4xRBifUbdg3nhqCL9mQ"</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"l5Yn7NrHfbNwRYU1UPY3OWHiW+B3N3h18suyXD1i2Qu/1hlNEOQWKCYu7e9EOEa+yDh+n2khKZ9IdGUq4nw8sSeS2oMdQfh+10+d"</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MtEqvyZIVEPw2Vm9xonjLcjCieTprt4aqv8yI7chZXhkJg5uSDQk4nbCru0OOL4vir5EkSCzrPiXAlAZe8YCT0nE65Ajhr2Za6Ea"</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7tloFRLqH1vgCNajc+aVEZ53BAqxcagmDJ5rzeejBd7U2Tn3wYLoE6hMylBlI/hmxkCuNrMuZFtxyDZDmTCjo+CZUpZP7gLLnFsd"</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cO+0bK5loy0pRJY5W7CzoeyTidcnT5j4OmQjvdXZ8EG1lSEapW+W1+wgG2J2/ADeWD0zGUPmnDm+utmXLrgMlLLwI0NsbM8u+Jiu"</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"RJE6dzs+5uG9bF6dhiwN3hLT5xF/qWiEIxqKGhMetzorC6Blgvwr8V8SMfKEXbuJ+HTJlQyOyumWFIDLuHSHa69IJ/Ds2BHLXs2s"</span></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cVIoijMFUfuSiXN1xzzS28x564bjbQ+xNM7eRZ9AFPw6C2nTmDrlx4BdBi8TRuvEQ4MTHvPE8VbE6zEI43FUPfjvsksQ2yU2iqcc"</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EyUXAbd6wq7t1hlXDrp1nJz25idMfBuvkxtbC9w4y0D0EtsVdhL2BDcOtbjuVjM5Q/xTLsrcHbvrmtMlngSJRyKOH0jkJIpgb61/"</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"9OuoSsTxavaxWs1Bs08cbwkY3BB4lAQFVgaDk22ImeDo4DQNOZj0ecKs7QIbvsMNZtbYTY6Y+BZjhg/JvgRswwke+aZv/NqdoEtL"</span></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"4da394tfs6BhFTjafXo9YqiL4+9EWS7jsV3dJXHyOVDkxkeImdRhzDJ9Ws7ZuAV65HQrkKMzVn2Dx93LIEky9udchso6V0ZpdYn4"</span></span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"qMSkoDDsKGHDEFHKgHAyKrYx10ZZR62Qs+sRy95woUwyxygKmKl4dC7gUeVQAcFlNns4thOUBh8yojXbeDh2kFUBjwSBpR8de5Tt"</span></span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bnW84ygTp6L4r2v9jOJ4zWIWbxDeStQxZZdgbnu2IdrAq1E+IU+zE3btr281tbVkmKNuOU8q4GZ0kYCzwLHtyNm927MmwREqAxOZ"</span></span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fuU44gY2CUZUv1vR+iEPnzZxzNGCq9T6WLPGz7HbqwSSRn5y7Dq82WQOOYVILtMj370CcDbg1J3Jm6qWlQtawF1GcoKWHQlvHfJD"</span></span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KwFnEzF7ruUF9TqGBy0AnA0uPCEOsktlZXsouktfNiYcgpMX59T/4trWZsLfkaQjQPt9MxO/E2S+M/GO2ny4dhpitirKXPLHfYrZ"</span></span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"WoY5E+LmiKeZXEXxE+db0RYnrZ44UspEXllGjSP7LAoMOUhyW4y6fWatpDDrwlm7ZJtERskJE9+2xaVxCXkORrx5xLA3PAq5iAm1"</span></span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"G6nMLrizQbhKJBfi1hjsSqSginfAObaReIBJ29qQxHvQcU9UPs27tBB3hnxByMU2YtSFw2Ias6EkqBxEgvABrLJym8cMhzeR6yr5"</span></span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"r1pZu14ricyCUAukl8jEQ8qw2FrAZCZIfBHqQhEi5zxi2Jt9rkmawUg82sgnrvtcDd6JcM7im8jK6yQbXk1qQu+Jv+VRZtOtkdXh"</span></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"CvcvOtJvOnYZlZlpR0YuTqi465HjreAy45oATg2xuy/MXo2Vu8gzPNKzEaqk0cYsoxXSSuSZNulwoe5qhQ00tYJFTSSnXJ4ZpBoI"</span></span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"P2LZK3wKnhxHGCFgPK6TbEaVYFQmNfDds9W+dsmNU6/HJJuMr2Ri0M6Nko8x28o2QEj0EEgm1Kf2I1++BKQypwmyiqmtzsht5Jnx"</span></span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2zdWjMZk64Rd2xvYDclOIwlOtLJdXO0F3KNr2JrCzeRZV2BtA88G3msE2B/Hv1/LmsOTfAqBwP2I1yS/miqCS9oebXE8WURg9M7d"</span></span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">"kTk/LWBrGfJsTFL0onggsfk8cjEr+I9a8A4EzgheXdam8u1MXMl0bSGGrK3NE3ZtA0rTZuLSacPFlDxh4mu2lAgUV3CgjJxHPuor"</span></span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rHiSrI4I74H/XDmQVhjnjJvL2PflLiJ2k93d9lOicO8dp99RqSHFHx9duwx61vrEP1HZIW+tbI9BvXqWjTKMEPzhqLPL4s429iyR"</span></span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tTkLmZyV6WRUjrxI/N+cG6/spJ0w8fUWCFcgQy25J55HLHtTZXPPcQjeQbw5V9fOYahnJlGiGfddbH58Lg4gTkqMJ14cN2QI2QxH"</span></span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">"jk/L2FpGb4YMjRzliIRZtyOgUb23OXg0a7RQdjdzuys+iDZC1c+Ndjli165bUzwBPo0SzzTLJppagD0jEakPsg6xjpEjlr1gTpmN"</span></span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FTR7tD4WO+FVrwfp9MDP5kOvhy3UJGLUk+ORB3UK3AqxPMei14kP1Clahj6z0GGOG+ok8T1yOStm2WauMRcyr45hWMc2I5Ii0402"</span></span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>    <span class="st">"be3cjhN2bcPP2B0dSrT9l0pUvYlvI7bTd5CLOwEVdsSyV1JcSsoEUgL7NWBz0mUE8Rm5j+4olRzdKXk25vciXT8KcY3g3gj5YWzN"</span></span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ar8dsMvQZyj4uX1C4kRXPXI1K9BnzfgaunHqUGXjPtEZKdeHkW8aj2I/Yde2FBdexEnCWQrZmZ4w8e20i2tdneoYbC4dObxXEBVh"</span></span>
+<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">"jxavTXS9anEh10YMJ2qFG333Ejsn4ruuRvp8gs8S5RqK6yR2RfUT+ExnVSKuDSUYuYYIAhpHjreCk1Qbt1pDKPNR1aSytg0qVa5j"</span></span>
+<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>    <span class="st">"J1fkdKadsGu/wsbz0zl5RSFThmi3CuXMTlkZZ2cvR9migrXt9S76NJF6IdctEL6LzmXsNLsLciFYT0YcZB9dHuGawwj8emzFiX4q"</span></span>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">"r61MNxMHSvQPXiDXWfacW7FwpiPzMZyrw1jtZTdgn+1MG6k2uIyLl/qIXftYccQRX3pcYmVteyvAnRG+pcZ93BZRBoyyXeBZb4s9"</span></span>
+<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>    <span class="st">"uHNG9ANV/XdCe9FHxgyuhzwUcUl4x7GWzPW839Di3khKTV3aBXT4tmeX4c7g0OyYDRvp/cThVrAiBRnZJyUqZ51bb9OdcZuYoldc"</span></span>
+<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a>    <span class="st">"D6jbEbdSujMybCayCrNWtxdnBXRn5NUmN2BH2R9lwwTbpTujRFgTagOYXatrrn5wWDhxnuNeXZOGD5lu4EnoXR4shpMijAPeFaaf"</span></span>
+<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gCmmdUk4Fa6DbbOo262wYswZLMtmE/HaqJdSZeU25kwmdVKD2SQXf07YtY05Y6+Wl5HyAGW7e1bAdsabjkQ8ZltbKkcse4MTJ23G"</span></span>
+<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>    <span class="st">"WPoyd3TKQGo7hfoZsRYqrjjxxn0RLg1wZ/snUtdNSMQqCaf/GK7rNDSlD9QLKL5SjnhMRbhmS6L3RiT2D8jdfSu3EWfZCTgiFreP"</span></span>
+<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>    <span class="st">"WVcgViLOci0BkL8DUaOs42gFXGe46ToH8l1cPe9HDu+dPBfyVnhjRyKmFxrDpTLLyQJFr+XBO4x6nHwBJHnS8YjYTsgfHn4CyPWz"</span></span>
+<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Nm4d39nCwg4RIev0ieOtGGDjjFEdhhCaXwaNs23QmcJXuiPZ6Yuo9IRd26Az1AjIH5FROEEqJ0x8KZBLgt8ezTqCdq9rOu6CzrqT"</span></span>
+<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cIS4mfziO/nOs1moIiirIVOPng+C0jaipZGbuD31fBCVWpLuzKi5+WnSZV5GULqInbmfhNeoLux4NfMwSmsbfTXw64J27M+6UBz4"</span></span>
+<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>    <span class="st">"TKOkZpwwa3vUFZmN8tfTsm6WUAA5W+KUkeQrGbMdObtXky64qA5yHcHF7Uopjlfc5vrYYv0OOUOF3TozbsoBPUdd0fnjyknyKtq/"</span></span>
+<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7dhlmDONScSMWp/e6570qF7GblyVa9RmKAOT2jbqbM61RdqUa+JlkBmrRJ3huUYR4/y4qBLlhImvNUBIHsYBL/LXMopF22U8mwYf"</span></span>
+<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a>    <span class="st">"VnJ70hsvno0fIXO4LBySPjx7knQYMX6RUN09m9lcJ7KKACv/mIxnXf/M17p7W4znRy5nxRB7BDE7syG7sFl2P7dJz3RN1vFe52QT"</span></span>
+<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a>    <span class="st">"8oRdu9m4dc4Jm0uSpOKEhS8925GLc6DAXoXFPGLZq2mXU+IMB0Ylg8sUGw844h+KZWTUafdpVzOd5BXvpL5/ws6YpeMvQJ092sf2"</span></span>
+<span id="cb11-68"><a href="#cb11-68" aria-hidden="true" tabindex="-1"></a>    <span class="st">"WRnqjCpE1ql6QJHAOHG8FSwLgnfS1jB7atkWg+1znnEF29kzZX/lhFkVIZtb9iRln7OfMPHtvIsc28OFFAWFhcwu7CzXBqGidCF9"</span></span>
+<span id="cb11-69"><a href="#cb11-69" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5s2vg6AFFYryPdpnPZOKjG1+z1/647yLayHISfh7zE+gMysDnSGxHQ0+E3g4y0hzrBhzJmQpIfWrsTNeZGTf5jsLZ1ucqCLiP/oJ"</span></span>
+<span id="cb11-70"><a href="#cb11-70" aria-hidden="true" tabindex="-1"></a>    <span class="st">"u7ZJkRhzgjUeVcT9hIkve2eexGq1LksIch6x7MX6R0d57dzGbrTq0hXn3kcoPRcf/ebWnMQPDu6QVjI9uq9/dEqdKJ8Fsqvoh/WP"</span></span>
+<span id="cb11-71"><a href="#cb11-71" aria-hidden="true" tabindex="-1"></a>    <span class="st">"XoY7Q/nFjjPJuuE7R5ymIF5TRj5Io+pciK2K130bd2bc02OsdvZc5IRd24NsI2cHUjGjVumRo3tbYxNvJIRZJhk0jlj2psYW4s4U"</span></span>
+<span id="cb11-72"><a href="#cb11-72" aria-hidden="true" tabindex="-1"></a>    <span class="st">"BXPTG5xUKG8gzl2OB8sC//I2pJFCtz/3NZEALMGgSJUltPPNkN3r+M6UHQwS8UW2MiaxXq20aTECaQWOmxwvVVbu851RUTwJVCEd"</span></span>
+<span id="cb11-73"><a href="#cb11-73" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Xz9h1z55is+175pkUTli4usaG3kq0dUoZ+sgKn0XemY4JgpZDxIUXKBnKLBTEHWTY6R4ltiLiI/1tz0F+YSvvnhOj/xa0/6mZ5cp"</span></span>
+<span id="cb11-74"><a href="#cb11-74" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bQZ8GpUB6h24th758CWY0sBDSc6pVQJVWbkNPmOszkG6Wh5eP2HXdpGNdIzaXRSaqRMr6VYwysZzqIuFaI66hb2+Cz5D8qx9cpLN"</span></span>
+<span id="cb11-75"><a href="#cb11-75" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KfClLw5PyYnYy3W5B6q0awz6NOvw+Zx4KXOlngOv19cW9zc9uwx8xrmcMPNA7T/qYnYx/GzGIFY3WDWMMsWA3vdF+TqsUoRtQiT9"</span></span>
+<span id="cb11-76"><a href="#cb11-76" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hF3by9gElWpHyuts0J4w8e0smxp2DX4t3GLuRyx7BReHhwYcIvQHJqmv9lmQUnPxQuYDfaaUF6BGl8x4dMVxO6hPxZWw1SP8tl+X"</span></span>
+<span id="cb11-77"><a href="#cb11-77" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Yc86Ch2S0nJLYJb1z3ox+IyLXcpJILu8ZbRdfVtsM7hhyw0QfOwsE3julWKbacRHtskVIy9jUe0FjGdq2sJj4a+jDAbQfTtioyZG"</span></span>
+<span id="cb11-78"><a href="#cb11-78" aria-hidden="true" tabindex="-1"></a>    <span class="st">"JMF/4iZ7z3UaFMxCCNpDHZtatc67adTUecBKlW2Yjrw+RJWz2m+7tteJ/LB9wY0WxcNy5HwraBaQyJBEpy29hTIrd8FnTro7OPUU"</span></span>
+<span id="cb11-79"><a href="#cb11-79" aria-hidden="true" tabindex="-1"></a>    <span class="st">"wgrrXLtSbRNZRTOqJSvb+OOEiW9D9phGJqHUVREesexNyPbuA4fFE7sCxuHySC08llSb3GV0G8I4yVNk7ZE8YjZ71NoIVKGwxCfP"</span></span>
+<span id="cb11-80"><a href="#cb11-80" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rkOf2WJoIyqSqcaJ463AqIQSWBqTA5KywLONPhNBsMYVgFlWp/HcK9FnahwtESgpUsdT0vfRZ2zXW9eVi3HmccSyF0OvQVbRRAZr"</span></span>
+<span id="cb11-81"><a href="#cb11-81" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Czzzg2dzDQkeTD30GXpb8eLuF94BHeoDqfy4D72GkXPMDMU2uzKfhl51nGc2+NaQvcv8yIevmHkN5BST3cmOerbMym3KM0tkYBTc"</span></span>
+<span id="cb11-82"><a href="#cb11-82" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NCvD9/RSwrNmaeSqpBJIGR97L8CeGWxqyjUvgo/mEcteyfK14QizzTTthj0LynB5T7c57osgvRO9ghwdwdyfRAvJIigWtFQ+xusy"</span></span>
+<span id="cb11-83"><a href="#cb11-83" aria-hidden="true" tabindex="-1"></a>    <span class="st">"6BlKA2HXjuzoWaZS3KuhZ4iIFIzsS8GtzIG2oWeC53u6e0xigvOEXdujbLbOKJ6CZ7tuVLgPPcsBnyY3ElHNowzH3nehZ4jVSAoX"</span></span>
+<span id="cb11-84"><a href="#cb11-84" aria-hidden="true" tabindex="-1"></a>    <span class="st">"oOSShjvjN9lGmU/fCUrJKIaSfFDavrdHGk56CwR/sl1ShPeTW5eJbfYk3RSpkbTVJbjFWpvuqF+HjIbCp44w0Lf5zvBEc+F5esus"</span></span>
+<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a>    <span class="st">"o5XyVinbtdi2UnxyeTxOmPiSyLDjojup2Ds1IY8c3htGcSUmjgI+SMJ9XKiHUR4vxAdHrnHz7Mk5F0tZeFDKfdbFVttAfr5m4+3T"</span></span>
+<span id="cb11-86"><a href="#cb11-86" aria-hidden="true" tabindex="-1"></a>    <span class="st">"CoiXKW0OYmnY0AuGxBOHW1BdczO2kzGQjCV1Vm4Dz0gAmcZV7CXcfcKu7X1svoWMi0qmFzlh4tshtrJG4PwN7uNnLHuThiNgs76e"</span></span>
+<span id="cb11-87"><a href="#cb11-87" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lETqF3yKc9uaSlgkzXkMsadzJZv7c2RRfuThg8PGMFKVp3707DrGs0CFwy3nyLoVEC+mPOOA32MN3LOOMtC3gWe4A2yVovgytqZO"</span></span>
+<span id="cb11-88"><a href="#cb11-88" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2LXr2RSC4L4zUt6hduToXkZsG/BoPDddSSXWj1j2BlK61vUIr+9qV6VNTdVhnCBp6GNtM1B5I5rjbkb3n3APU74Y0ZownE+sZ17G"</span></span>
+<span id="cb11-89"><a href="#cb11-89" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ekYtovU2MSWXI3ezYh+bFcroDQnNlLKtfC9Q2hzUXUwZq4w6Ydf21iZ52bjwPBrDxgkT3yptouZvcBKuPXU5cnivPLs7N7kGuQxD"</span></span>
+<span id="cb11-90"><a href="#cb11-90" aria-hidden="true" tabindex="-1"></a>    <span class="st">"b+TDKmSjNTezW8zmnRSPcBKSPiT5SHOYYUyLxeVTje11Ops2B7t/wVniPHG4FX5tI5GvKblpRlk1to06Iwyb6sMO49KP2LVNUioU"</span></span>
+<span id="cb11-91"><a href="#cb11-91" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Fe9ESFpdVNwHnVH4AW5C5D/lXY+c3ZtBF7Npka8kLOwm7qNJvQCzfp9gU98jkO52G1Tyu4+5IhpqbER/MhN/HHN5r8rDlYo5uTi7"</span></span>
+<span id="cb11-92"><a href="#cb11-92" aria-hidden="true" tabindex="-1"></a>    <span class="st">"M86cbkEi3hBxiHJWWZuSVVZuo84QclypitUnBflO2LWNE2dCmToD9WydMLZ7QSJOlyY1gQ+pwxu577bOgipnKIkDdfG0CzYFoQ9/"</span></span>
+<span id="cb11-93"><a href="#cb11-93" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FirXP5a7ehsWQZJnnHTvj94Z5QabINUU/aIw/WbALtPZxLEKF8E7k9y6oOO1ETtwByZOJpG2Wdnuoce+MrZTxhI1AvU2j9i13T1T"</span></span>
+<span id="cb11-94"><a href="#cb11-94" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EtF6Uo+ijPncC0BnQaGKmTOXcs4Rw95QnvG9QbBDzSy9/ZiHL/JrmEo4+PfAsh8qbHIpcaOFzHIznqCzFM4kyCY55GOJXQY6g8+Q"</span></span>
+<span id="cb11-95"><a href="#cb11-95" aria-hidden="true" tabindex="-1"></a>    <span class="st">"s5t4PtgeJ863YgOEq2/ULnWU2nXt523UGT6bUD+HeMg6tQUvRZ3hLraOUkGMTF4nTHyLOgtOfZEsDnLHxRHLXiTjqEo9SIqDT2tX"</span></span>
+<span id="cb11-96"><a href="#cb11-96" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HZDJ6GL8M3U9btm4EuxOJ5LHPjazYvxq4Sh2J37B/MS04GWgM0pP8R+K30hrdSG7GHVGsXG8oE3C8D/LPGgbdcaHugsZawXJeJyw"</span></span>
+<span id="cb11-97"><a href="#cb11-97" aria-hidden="true" tabindex="-1"></a>    <span class="st">"a5tEheLI6+Mm+VROmPh2H7tT+4aRDolY2T62j21qJDISstW4/nwdZDszdA6t29QHN5Ljh5FNCkHhPyFHUs4cM6hpOz62z0YZO1Ib"</span></span>
+<span id="cb11-98"><a href="#cb11-98" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FB8j1WaZjKmPamnsKclGkE+SbVZZuS21SZk2FNqikVy2P2HXtmMTASBdJ2WSxzxh4jvHDhQIlJAXNpRb6BHLXoRs79S81TmdezOX"</span></span>
+<span id="cb11-99"><a href="#cb11-99" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MjvxCPnCA6CkvjfQSKQAp7cR2uZtBYQ1+BAOT6IhZ/L2sYNWhT2j8gHCIf6xpFpoRy7nfsweye4E2y0yZpQBI2Ob+AzPDfKvmJS8"</span></span>
+<span id="cb11-100"><a href="#cb11-100" aria-hidden="true" tabindex="-1"></a>    <span class="st">"62Wrh1EJPoOBievqynSyrDUerUI0AAWoC2de9JYjlr0ptEl3gqp4rOWNK6yUgh+obnABfd4XsilTbJ0FOKlKH2Bx9qeHwf3JP98+"</span></span>
+<span id="cb11-101"><a href="#cb11-101" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FdpRBj8jUYQqVw+JFDjy5Su2u5BRKp5QQc2iVcViSIFnT9JGW1L+2E/YtT3z6pyzTng2RSzmCRNfC3g56TS5HsmB6xHLXgRtbiaw"</span></span>
+<span id="cb11-102"><a href="#cb11-102" aria-hidden="true" tabindex="-1"></a>    <span class="st">"wT3d7IdcYlEaknPPHe8RqbBunt24Gssmm4W3JvegjViOjAk/nqs7/iFoRx38rMOtjQ8Vx+x64nxLNrLDV4lD8cKyfDy2NTcp1RbE"</span></span>
+<span id="cb11-103"><a href="#cb11-103" aria-hidden="true" tabindex="-1"></a>    <span class="st">"RXriedQTdm0veCEVdEeCKdSI6ydMfM1WyjDGdce0Omau2MWfkS++W1KscvwgGf/d2EsGTA4U1f2OLLUgkwIe0NFy6AOmQrEQKu5M"</span></span>
+<span id="cb11-104"><a href="#cb11-104" aria-hidden="true" tabindex="-1"></a>    <span class="st">"05U1fTtmlxGf9RZU+fRulCU74jMVuyA4k8ZahkDJMl6+sG2gSqhq10Zi+LpBe1QSnw13alwIFQ6X1Gu9iW/V+cgwRtag3qNuFyR2"</span></span>
+<span id="cb11-105"><a href="#cb11-105" aria-hidden="true" tabindex="-1"></a>    <span class="st">"8WekxWWNheq534jPnMMZbsplG34P2kjaEI4RHicR8I90XDIokejaEbQ/ItDC6thKfYkJRnOyuJ0435KgzSYVm9DCTnmVldvCm/HF"</span></span>
+<span id="cb11-106"><a href="#cb11-106" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fe6Dqk9l5F1RKbypMCwJZW5Ny7hKogCDNgVZL3HYPaxrHLHs1VJ2qsvo3Af5YdH+a39TEMXxOuJ/3ntoA6k6kiJpuAIotB/7myRH"</span></span>
+<span id="cb11-107"><a href="#cb11-107" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ig2DI7TbZ88uQ6E5sdgNjw4OtzChLEahEffsLGZJk102X4ptFBo57gJ+M1qMOkR2lHKf5SSBd3RUMnWklVGAQqOQKsm3x5yFOJ/Y"</span></span>
+<span id="cb11-108"><a href="#cb11-108" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5T4bHR4N7yYm9AfFuAUvxQk6mZNQMo9HDy2Q/VIqi2iqfKLGxYxE70vX+NOeV5SB0IwYEIpvWuXmbhSD0PrsxmpmDOSUZXdgW3YT"</span></span>
+<span id="cb11-109"><a href="#cb11-109" aria-hidden="true" tabindex="-1"></a>    <span class="st">"btNHcMGYBFcnzNqW3cS/dZFCoHCQIyf3MhkXa6Qp9cT59a5HLHvh16TsbezoNHrjpYHWkP3AUkdGPe4SXtwQgff6ogZ9MBoiDccv"</span></span>
+<span id="cb11-110"><a href="#cb11-110" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hKuLhPijTnZEHY0KpZTxycnUZkcOtyJecxxrRtaFXic1H9sINFpF5WT8m3ylJ+za9WtDAGFOKUs3WU6Y+Banwg/a14MYduajvlvM"</span></span>
+<span id="cb11-111"><a href="#cb11-111" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Hl9cwrGGHld+JFNtAZdHhjGfqfigGnZvnXJuD20+BHHyqJv14R9piKMMgkbCIVQAqHVQXuiJ4y0hSJosEZMVUGrZJdgX3WxOOCGf"</span></span>
+<span id="cb11-112"><a href="#cb11-112" aria-hidden="true" tabindex="-1"></a>    <span class="st">"8jrZgKjU3MTbs6rr1Elm3RMmvnRsePV0ISsowtmZw3u1DgLf7ZPtnDa/p1lcMBW4fHZ4PNKMdgeNKznRqOcTC1982wXpJM6apEk0"</span></span>
+<span id="cb11-113"><a href="#cb11-113" aria-hidden="true" tabindex="-1"></a>    <span class="st">"aZ92QWLU8ZROYa8eSRHTjxOHW7K9SSLQIKh+1KXh+7RnXD3DJwu+OGUSv1FJeybIKJGMrUWjnicsfOvVSrA4HRoVYD9i2BtU6WKw"</span></span>
+<span id="cb11-114"><a href="#cb11-114" aria-hidden="true" tabindex="-1"></a>    <span class="st">"H9xfR5Z4qa5RWVNLgKW3xIN+OHHKqGW/noIHqHSIICNWLkjP/BisyyQ3UU2Q0ImzmnbkcCtApYiJSUzPtF6Gnspt1jNfggEoqSgG"</span></span>
+<span id="cb11-115"><a href="#cb11-115" aria-hidden="true" tabindex="-1"></a>    <span class="st">"WqaykaWsZzoojz1Q4Mksm3RlAetZ4/w/Fo+m6JFv+sarg/DgVM7VkVdfvFqGsFLmqpY/dEAoRd0yjQVtPFJwMmaztBZbSd0Hr84y"</span></span>
+<span id="cb11-116"><a href="#cb11-116" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2BldZVIKWKMM9JHFoDNFeRIUKyRSvGz5MLdJz/AQ5pikuCPFzxG7ttc2qbXY4NCTYOcjJr4M1uQMpFApSiqp45XKXdKzGD6peOVk"</span></span>
+<span id="cb11-117"><a href="#cb11-117" aria-hidden="true" tabindex="-1"></a>    <span class="st">"WrwtZAsxplz0aPpYAVFGcUcFK2Q2u/s1mfHCyQXcEAY+wUmzDHRGAkUfydd8lpF1Z7nYphi1DLkE72UN+9zGnFF3GgEbDk5pPjth"</span></span>
+<span id="cb11-118"><a href="#cb11-118" aria-hidden="true" tabindex="-1"></a>    <span class="st">"13YzfJFJdc5o2rB5wsTXtTVr0gXUamWiTanbu12LsXftubZrzwxX0BJ1qnba/EjDyXbGfngfq4F+c+x1/Nrw/K+H9dt+XUZ5plx3"</span></span>
+<span id="cb11-119"><a href="#cb11-119" aria-hidden="true" tabindex="-1"></a>    <span class="st">"X6rodfltNd9Za9xS55wB6UxZKrnNd9aciseC95vNzhNm7VfW1qimiosY7icsfJuDW8ygnuXwmPPI2b1xaucoS1SEs/64kp2xOOaG"</span></span>
+<span id="cb11-120"><a href="#cb11-120" aria-hidden="true" tabindex="-1"></a>    <span class="st">"nMbDp3PB0EjMT9W9Zx981UBOWa/hn2CkWcZ2hvwHLtMIlUr1PHG6JbX1FNQIomTjK9s6zH2VTUf54rgAfIzLhAKyl/IiKcV9R4+e"</span></span>
+<span id="cb11-121"><a href="#cb11-121" aria-hidden="true" tabindex="-1"></a>    <span class="st">"UUYVlwUqm10Rvjq1FqwOp5e7WDMqpzaKzMCotGvLjFN2lDLItXt7KGMTxsI7imyoy9OxAz+6aJZ6a/5JjC/LsGYTJQMeqMVfkWUU"</span></span>
+<span id="cb11-122"><a href="#cb11-122" aria-hidden="true" tabindex="-1"></a>    <span class="st">"m1mMNUtUsZOz9YFDLZuG5DbWLJGsqRtcm0WinrBrGyDOtyeD+GWJMpheFuhs4ot6y7mWHX0e+ajv9jWHtcVvRLWzy1ZXkn10duVc"</span></span>
+<span id="cb11-123"><a href="#cb11-123" aria-hidden="true" tabindex="-1"></a>    <span class="st">"xh95OKfa6px0yvet8itDKW4tOXbwu/2EIs0yrFnvyc1TvJ+GaufIh69IxZVcz1R4gr1lE/bcBZuRNpdCd5JTWx3GOSsJzyY5NGzI"</span></span>
+<span id="cb11-124"><a href="#cb11-124" aria-hidden="true" tabindex="-1"></a>    <span class="st">"UBR64idMfMt4ptzrIigBL/Y8Y9mbCptoFDKOLtGmSzbeqJRjFM1GjL63zubAq2nWCRCYj5i9Fv4amS5E+ke1gCxjPBPqAoanUai4"</span></span>
+<span id="cb11-125"><a href="#cb11-125" aria-hidden="true" tabindex="-1"></a>    <span class="st">"H7mbFYvYqUlMEsycUrafktt4M6oqso6Ch6vMPGHXdjYu3PsnsdSIhXaqN/FtzBami4Pa3bNOATRzE5bSPJsz6Z7fy6YssBmBuEO5"</span></span>
+<span id="cb11-126"><a href="#cb11-126" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2BF3UqRJXXQ8UOs1eKj7NGSbfFVRSuYY+dGts8ytg2Jt5iYL/HPibCsCNgNiZE/yEJWtEuc23Rn3FfDQiJj0Xuczo5Q6BZGajzcr"</span></span>
+<span id="cb11-127"><a href="#cb11-127" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2roiuwRtxm9JhVLFd80jlr0K2NYWPo8DrGvAJprduL6pbW2pXAO2DKTtKc2pBvMTilI8q2bCou1jjV0GN2tIHiJJdR+HbmZF84yQ"</span></span>
+<span id="cb11-128"><a href="#cb11-128" aria-hidden="true" tabindex="-1"></a>    <span class="st">"nk76c0OILLNym+2M+ZfmyMZJV5myc1aynSGOoAJEqsOJZl0XYBZ0xVcca12IEbYzlr3xa2JMUL8Iahe5siskRwsU/kG5fF/74LU0"</span></span>
+<span id="cb11-129"><a href="#cb11-129" aria-hidden="true" tabindex="-1"></a>    <span class="st">"6h1S0kJ/QmLYjMykJEzqHyvsMp3NGZMQyI4iQaNstzmLEWdcSEJOQ6VVCsEWWTm2IWccKBDVQ/mHUdaYGrVcZ2SkkDXRDDli4kvH"</span></span>
+<span id="cb11-130"><a href="#cb11-130" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5layT2padi9jkx4FOpsorE0suTf9o9o93yDa25JrKvdEXBIn64bwCE+6d86QzyFmIvpPamP7JyDpqBPa5GA98ZbPPHK2FTKb3Lwe"</span></span>
+<span id="cb11-131"><a href="#cb11-131" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lDdUtTJKrLGPOOOOoS/uT61jMByViLMvAxeMMUYZ4mxIBTw8SeVLFYhWN4Ubu4izHN64loViOSyvPGfceCSBQnzN5q6QM9RiU6gu"</span></span>
+<span id="cb11-132"><a href="#cb11-132" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gAz9SayQhucgkIcn6Us+jbGHlFXYeJ3I/0oqvjqyqVGMOeP4mjnbULykZYvOY5/nDDFwIhGPwG2oexhrec4mDs6UA5oyxOYogJxR"</span></span>
+<span id="cb11-133"><a href="#cb11-133" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Qp68fhwumR/5pq/gKRMxBOVV5/+6bX50rmtN8hguvd8bPgVZ+CAtPxxJHqsf3A1D1PSJEJof9zRHGc/ZapU2NktTxI98+YpFTQLZ"</span></span>
+<span id="cb11-134"><a href="#cb11-134" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ibJQ4s7KPGib54ws8J6cfpD1Lk7YtevZTB4FFWBj3zaPHN1LNiRy2Juyg4ansYw2dWwizwY7eQPO6DJkfD/mWEGbYn2SidT7e2rh"</span></span>
+<span id="cb11-135"><a href="#cb11-135" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7xnFbQ3ISKCDP40HoziuiBOBYQPO9pFRfFTxnA2SOXBlLly6H/nwJYTiaVzsQxpUx8U2tlnOshF4NpeCS5tH7NrNxnE7cRXDWu+a"</span></span>
+<span id="cb11-136"><a href="#cb11-136" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dd+3F9TYyr7tIM9e4f766JtFdqdWB6p+cknbZQU7BFW2U7LCo92LbCcYjSy/5LGM8SiycUmQAwTFtsU+JuO9rMjG44QXiAIHSCeP"</span></span>
+<span id="cb11-137"><a href="#cb11-137" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3M0KQT6cqvC0WZeV3QHfXsIWZDqkc8HnriM5G6XAswgj1JH6Yl4XsQuAZ44Yx41CxLOuLkcse7PYRYlcirDDE39QVvgiTYlOPjvU"</span></span>
+<span id="cb11-138"><a href="#cb11-138" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NN0fbXGSrPCBWiRK/bnZNai2rZ26iP2jZ3tZX9yl8UWxprBNT5xvRTJOXflG4jjK6JYlvbGPFleeX+CDRpTxK4xK5BkLWWosWGjW"</span></span>
+<span id="cb11-139"><a href="#cb11-139" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PT5RIRQwkSlSGJlp75Fv+gqeEh0FDFLy6W1e59gkLOBGRRB/dhfR5RYD6p1svAcPSKm0RpaDQABY1NSfPLsOeRbDmyg8h+9OP3G+"</span></span>
+<span id="cb11-140"><a href="#cb11-140" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FRAVQYnSyE+LUlHKPCi3J14cZes0d7UsAzyPrJx4BcWHGu4qe6V6wsS3mNLF+OdUJ8koo8MZub0Iwmb9kszNjKuMLuoGpurrJx4N"</span></span>
+<span id="cb11-141"><a href="#cb11-141" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NLwG1NBpwZXrB+dwkA1/zm5rFeeTZ5cRnU1BviZcwe/R4sjxVuyBUEcJWRKLbanLKUcBz4IruTY4OSxDgIxK8JkheTTugKBE1HHk"</span></span>
+<span id="cb11-142"><a href="#cb11-142" aria-hidden="true" tabindex="-1"></a>    <span class="st">"6N5OvVZzgmDM6GW7hWMbeza+tPiUI4XL4qZOaoylwmJ5Eg7DfXAP2MZ4QsUD1QbCf0dKLGu199tuXcd0Fmu+bp2K3mWbzqMYe0aO"</span></span>
+<span id="cb11-143"><a href="#cb11-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gHCFqVQdLwuM29izbFRv41SWvHZ5wq7tvjghICYIN20Wes8+9ixHktLAUlHMjEOWvaIcbk68Uaxly8swu3MNifSj5Ay/U5Pixylr"</span></span>
+<span id="cb11-144"><a href="#cb11-144" aria-hidden="true" tabindex="-1"></a>    <span class="st">"yVU6UX1odnVjIo7fKdP0T5pdowx8pskMvAvTCymD9o1aoU2qrXTyti6tyDJU6dwW2kQmjqJsDm6LS9k8drZKDV0GCgm+ighBdsLE"</span></span>
+<span id="cb11-145"><a href="#cb11-145" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tyvZrg5fgCsY5TaOWPbCs7l57emOy4bc8CK0SfVmgog55rb+8OxOLvEk/WjMxzC7ETdJzCmqyfFRtGu2smG2+BIHdW5QlVEjzVac"</span></span>
+<span id="cb11-146"><a href="#cb11-146" aria-hidden="true" tabindex="-1"></a>    <span class="st">"iyt7i8jIqS5WNh6Zsg9TIV8liv/EE1+GK52VSpsTNZ45JdkSF2ueMPEt55kFUh2kPBHe4oxlL1x7dZQNodmjXTvjVBgbZMzpc/id"</span></span>
+<span id="cb11-147"><a href="#cb11-147" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dpgdshnKLnS2B2Ccou74BfFIcFfoEzXSLMOf6cr+qT/ec7FD1J9uBf4MLyinDWylWhmd+NzFnzn3UmwKISqiZifs2p55kRxAyR6g"</span></span>
+<span id="cb11-148"><a href="#cb11-148" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1Mg+YeJbx0aKKrkI2ceIM5a9Ij2DB8Im8oDfhH2ogj5ZUassKp8rtHTMvqQinBjJ8SQ94+I+aWKn9jk+uXYZ6xkqfKQKZkF5wXHE"</span></span>
+<span id="cb11-149"><a href="#cb11-149" aria-hidden="true" tabindex="-1"></a>    <span class="st">"aUroDOckMxvXBrKsHTBtf3mTvMirg4aPNk/YtU1nOAY1fjmuYe/2hImvlzeRMaJKcETsOvLZabtDL8RrR7xuZAG4yvEJzPSgVuZs"</span></span>
+<span id="cb11-150"><a href="#cb11-150" aria-hidden="true" tabindex="-1"></a>    <span class="st">"egeqqE7u7za8npqPbJzDPW6JjCBT4qcW2izjPkMN1lEIGLIIqXvSrRozHo28zqt9kWW3cxeAFvBpQdaDuB3kqjhh1zYAjRKGuFvD"</span></span>
+<span id="cb11-151"><a href="#cb11-151" aria-hidden="true" tabindex="-1"></a>    <span class="st">"GE5OWPgSf+bekd2iABSCAcYRy174daZwguDU1bO8AEuTjbVkp6ytLZGLX1NxyoPUjHir+gOAFrMLX1dHzbYaHd927DIA2lRKfDt1"</span></span>
+<span id="cb11-152"><a href="#cb11-152" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sb2ORmUWA9AGsQNCniwvm3rObeIziqAvmLCOUQfem6UimxRod2K8Rq8Dtc99/Fnm7INEFUh1pE4GZO7iz/AIwh5qU5BX6Mf+ma/1"</span></span>
+<span id="cb11-153"><a href="#cb11-153" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Lip3IauWOz2SaQTlpwxZd+Zjlm3ceklDxYuq99Moe5bBzzIGqV/aHFk46ZzF8DPSbCLeILsYOsugNHNfZZN0YtJl8SOXrYvPSpnN"</span></span>
+<span id="cb11-154"><a href="#cb11-154" aria-hidden="true" tabindex="-1"></a>    <span class="st">"JLJUG4pEmFqG3JsF+DOEOXLpk4+NzHZHLHuDLMVhIQljc48ECpeQzQ1MdZLmxKMz/oVDyUB93qf9RDOA0Z7bbKPNj43xqKM0dAKe"</span></span>
+<span id="cb11-155"><a href="#cb11-155" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ORkxzROnW6Ge2/mMssw27plWWbnNeza1Wws819pHYTpZynu2xH3nqhXqJM9mFuTiobzz5OSu022eu+AzChmMSfUZ5N3tMstWimXD"</span></span>
+<span id="cb11-156"><a href="#cb11-156" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fXERTR59cVyDngjyuJ9PolK+Wigkx0Rk+riWPcuIz5ikjTUmprannjjdik2QxBkj5dUenmUSynPsj7I5qkElZmKFnd1C7FnX3kRR"</span></span>
+<span id="cb11-157"><a href="#cb11-157" aria-hidden="true" tabindex="-1"></a>    <span class="st">"xnY8iNnnCRNfBmyNqSSW5hhI/IxlLxxbjUsdzj3rrte2ePQ5bYn5kHvomYoj4UXZ06XnU+RH8LaiWhuB5H58rrFHVS6Oc03jbySm"</span></span>
+<span id="cb11-158"><a href="#cb11-158" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HHKaEnpxvHocMKqOpZ1UY+Uu/ixEyFYxjLzSo65DUSm1ydYOSeQ1A+94P2Hiy5BtrRPUbBwizTOGveieOdn9k2kESoXrvAu+rp0W"</span></span>
+<span id="cb11-159"><a href="#cb11-159" aria-hidden="true" tabindex="-1"></a>    <span class="st">"U+fnFrHDyW3W+D6l55MiqXN5VvHv6bN92gSZZVqbZJ8m7Ro8x+pq7GLqs06QUiOHt4WW+bW0be4zZF+C799QPsHJ84hh29rYFJjT"</span></span>
+<span id="cb11-160"><a href="#cb11-160" aria-hidden="true" tabindex="-1"></a>    <span class="st">"oJ4T8RJHbHxbZhtJuamqQzSnnzHtDZ0K0malto8QQXFJx7lSQzk0drrlUWZ33AFuXuDnnlEboVwpqo0oQMDQB+e+278Vtp15kZMn"</span></span>
+<span id="cb11-161"><a href="#cb11-161" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ld2BceSAK1Y43Wcno9NkmtHLzNxmQbNEBocqQdhCm3nEsO0lTpTZ8J8cZjPLFA7uNr5lGV+NW8qgobQpvH7bMDTcNGts3XIz4Mfo"</span></span>
+<span id="cb11-162"><a href="#cb11-162" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7SS7C/bICdu0hzQIdT+4xYkE2POxx0kmYm5pE5Ah/aODlyHRbNEa4LVioTH8yAkXBHAyR1JniWzto+6KbkPRJnl+Kb+BDy8pRwzb"</span></span>
+<span id="cb11-163"><a href="#cb11-163" aria-hidden="true" tabindex="-1"></a>    <span class="st">"nmtT0QvPj7KImPOIjS9Tc9KH4eGmE7Xs/YxpL5JzjsC4c09qzTauVbcLXkn6/vcg8WXk4vZG1djYt3TiWu7uzcGjGHEZHc/th9WQ"</span></span>
+<span id="cb11-164"><a href="#cb11-164" aria-hidden="true" tabindex="-1"></a>    <span class="st">"u/k73i2Gh90p50UaziOnu+/boihY3BZtP6XnyszcBqNR5KIn8t6ROT2PGLYdvEnFGQNFjZDL5IiNL4N3i2Gcbw9htDxj2atFbSr1"</span></span>
+<span id="cb11-165"><a href="#cb11-165" aria-hidden="true" tabindex="-1"></a>    <span class="st">"6exk4/cLHI2a90iuk6760M1GWs7hbHIX26M/FftQXeKPzmv8OTe3svE2OwRBwcCwjCPnW5GaU02CJHQEplmdd29TonVrJNgR7l/o"</span></span>
+<span id="cb11-166"><a href="#cb11-166" aria-hidden="true" tabindex="-1"></a>    <span class="st">"OGLXNgnD8IkPjBccb2RheCxQ45RJMQa2+rjUd8ayN9AV8uXCSZdCdh9X7WwXitXg51vehUK45dDxSiExd/eHdrZyYxt/H+O7f87L"</span></span>
+<span id="cb11-167"><a href="#cb11-167" aria-hidden="true" tabindex="-1"></a>    <span class="st">"yzBp8JWGF3QR90nYkQOuaJg76bMRIwNRss65fX/3y+HgqSK9zZZHDNv2bkviI0kP0uq2J+82vm2Z60I5IweGE8WZ7/puS2R+sfGT"</span></span>
+<span id="cb11-168"><a href="#cb11-168" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Jkmv47DRB4lBkQaZjQcBOVnPdAhVd56bnSTP61wbw18kfXz0b6+T7iPx3ISbGyFWR064Yk8k5iAkd+k3zrooGduNNWqkyUDhOPAC"</span></span>
+<span id="cb11-169"><a href="#cb11-169" aria-hidden="true" tabindex="-1"></a>    <span class="st">"9SOGbTOt4N6h+p6oCycizBEb3+oBwY08OZVF4upnLHuzKiJfonLcdrZ2yc0zEb25PfKjTN9lvxNpPFJgWWuhDwk/pE1Ofj8Zn5Gn"</span></span>
+<span id="cb11-170"><a href="#cb11-170" aria-hidden="true" tabindex="-1"></a>    <span class="st">"d/v33Jt6u8gmBlmUzY4ccMVcLBpCEIOkUtShzMxthjR2hriHwTGJFc7FCkFqqyYMdoIRvK3wbcyKkXcyoCk5EHrTM6a98O9oKz9v"</span></span>
+<span id="cb11-171"><a href="#cb11-171" aria-hidden="true" tabindex="-1"></a>    <span class="st">"BKz1K0zNpzllYoQT7pt7J/eGBgXfCcy572/zN4fkvE/RkJgf3bsKqCZrUAf3hkFqdsZvCjpruKDSJkMk2791z/w2TRo+pzSyVBPA"</span></span>
+<span id="cb11-172"><a href="#cb11-172" aria-hidden="true" tabindex="-1"></a>    <span class="st">"W9g2LxXpDG0iFsgoSUl2xMbXstpC9CmS3Sluh0x7k56nsY1v+Lzt3lpzzvDYBRr61NVuXFadyfm9/0TPz4lVQ/75Hbjkg3/XCXVS"</span></span>
+<span id="cb11-173"><a href="#cb11-173" aria-hidden="true" tabindex="-1"></a>    <span class="st">"QJCr8g3P0pnzrSi+B5VZyHASQ62uAzi3SckJcyCfDj58nbDW3bBtiDm5ar4CURZ+4lng3RGDOy3ko1Y7c3qvht7C8TYq1xEzrqgW"</span></span>
+<span id="cb11-174"><a href="#cb11-174" aria-hidden="true" tabindex="-1"></a>    <span class="st">"JzZICHXpdl8eISS9kwhh2iQ847HI3SZCnkgQePBxkfv+G9jLzpGxiaM6WwtpZz5+BRviXCj8qYnXtIykQWQbtdYXWwcpn5ppmerk"</span></span>
+<span id="cb11-175"><a href="#cb11-175" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3bD94pv6VGaD26llFDt3G1+HbyfrEHwceUXdSER2UWt4dnLRJQUqh4u8H4nUnDjz4ET0Phgj0DyDoluyRFtu4XtyjwTvhgX36j/5"</span></span>
+<span id="cb11-176"><a href="#cb11-176" aria-hidden="true" tabindex="-1"></a>    <span class="st">"t5Sh1nCoSkbEETAgztzPgvg9Vw3RVQZ5nsus3CdOQ1IOp8kpeJzLdAfvhm0TLKGmaaFf7OR1yDDZB61ldCTC3P1EAtQkzpj2Qghs"</span></span>
+<span id="cb11-177"><a href="#cb11-177" aria-hidden="true" tabindex="-1"></a>    <span class="st">"kAyJ+gPIt/tFlRdJBtlsjAC1vA++qVXvZFSjdmf0eWc8DSOgzfr4bhv8m6AWkSodMBLcLnj8oFDRmU9f4N2NCsgczfvihC0zc1u+"</span></span>
+<span id="cb11-178"><a href="#cb11-178" aria-hidden="true" tabindex="-1"></a>    <span class="st">"E+c2ghuDCfcpPL9K/rTO9SYPacgco660kQICNVx60YiGiKdtnvmu71gbNOHIeHWUlEuX4jvYJVNU0CjC7+GbXA0cbiPik/P4Ofpe"</span></span>
+<span id="cb11-179"><a href="#cb11-179" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NNxChbHhH9NzKdPwXDRWbqjNIueZ+1lRfZNEH49fkK9+1Jm5L+LJDSx82cFd/rrhrZSSqKF6IJ3WJGWIn7HxZfgmbRGp3rmqmIXZ"</span></span>
+<span id="cb11-180"><a href="#cb11-180" aria-hidden="true" tabindex="-1"></a>    <span class="st">"z66O53JuMuR7mHzPFbugLUlFYXpqLHsv4Zt8x83GkvLoty3vpflrSE+U13hO/RzArY6xXCnH01Ca4Z9+xnMKHNyo6BI22YsZhVXE"</span></span>
+<span id="cb11-181"><a href="#cb11-181" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NnINr2JYo8CEskV9xLDt7vnUgcwHASf7ED1i49tVbx2DvsLkrNUNv2UXuzbWmpAzGMtNg5v1c0cxjQL9Xn5z/9sGc3MjwPvZPR99"</span></span>
+<span id="cb11-182"><a href="#cb11-182" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KGW68Hf6RwbUu/17RIl4WVg3BAL5mS9f0VwLDx04dC7WlTVZZVvQcxC0lkIt9j57HDFs17lzkMlhqgvuVZw5vLeTb+JtSBOOqqtO"</span></span>
+<span id="cb11-183"><a href="#cb11-183" aria-hidden="true" tabindex="-1"></a>    <span class="st">"p/Vh2pvJN5wYCY8gSiPmXZEtk/yJy4PnXfgPLxTRIxzfujwG3+7GZdAV+Ncu2bdduwy2tuhFCPXEI6qHjrfAuZMUDo0DCyIK6p74"</span></span>
+<span id="cb11-184"><a href="#cb11-184" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fdhaF18Dnky8keOIYfuoc8pcq3JZvg46KwWsaoQhTjw9ivphyJnTe7VS0hMZxaBmnrpccC2GOkeS87GYfged4/Vs5CdfdYY8Nkoa"</span></span>
+<span id="cb11-185"><a href="#cb11-185" aria-hidden="true" tabindex="-1"></a>    <span class="st">"J+V9UObQPsPWJMrWvfFPZrJAaqjW9cgBV+yUJKUTkRgl1Y/qzNyGrXHRsi1uNflaFzhg2K5742EkVety8xh5xMbX696k4VXNxaBv"</span></span>
+<span id="cb11-186"><a href="#cb11-186" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Z0x7xWA+o5M9Zv6w47tEew0vpLlQCPdJrkb31sH25U9QawQd4L1AZcT5WP+4MSZ1/GqcNA3uHLCDEEfOt0S2l1rxgbKGOk51z/w+"</span></span>
+<span id="cb11-187"><a href="#cb11-187" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bK3htXE8PoNP+jxi2LZ7N5J7DkXOmFkHOpdRADpn2B44RU5G2pnv+sa9xQbK52ihs/lVL0zZu4hYjRa/V95cHkzu/XeSSz8G3zOD"</span></span>
+<span id="cb11-188"><a href="#cb11-188" aria-hidden="true" tabindex="-1"></a>    <span class="st">"USA5KFD57OB1Kp8JY6lWtuR7z5xwhYMb9aVJOiuVsHPZ1/mMTm0mKlV44V6EzFJpoWxIfQhwgbl2xMbXdEymvTnyC+NY6Yxpr9bG"</span></span>
+<span id="cb11-189"><a href="#cb11-189" aria-hidden="true" tabindex="-1"></a>    <span class="st">"kI8RTkclhbi0zqnN5MjSOcR+8DElic67+ZyoIe25NjYnebvIEKErkH5w8DKxz5yyyMxo3RhnLmgFsoUcruSvk+CKVpWZ2vYpHQJ1"</span></span>
+<span id="cb11-190"><a href="#cb11-190" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mhjZcMsIw+927WsCSioDJKn16sCJWgBc8yW5PtKsaR+HTHtTf89B0S2UhBw59CutOZJ25YM52l0WkKRc1P3wCedOeSBTUbWv2n22"</span></span>
+<span id="cb11-191"><a href="#cb11-191" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NVX6tndrGW4NGRJriW4shOomt9qqVboH4iQee+G6TtkjpNtsazIXQR7Vpgv1NO6G7bOt9YWo0IVwOWPj2/wcdQMJCLnNNvoh094A"</span></span>
+<span id="cb11-192"><a href="#cb11-192" aria-hidden="true" tabindex="-1"></a>    <span class="st">"z9diZ6RzheSqH+Z4wxkNZawO8iU9F3Uj2ZWMEcMfhC2UBjYcPimeRnz270LZT3K0IqFAaZB1qActJltbKXBHcm7DovAZ2kau4Yai"</span></span>
+<span id="cb11-193"><a href="#cb11-193" aria-hidden="true" tabindex="-1"></a>    <span class="st">"euQ3693mEbv2SR3wCCnZUrPXSVPcbXzp3kjIKJlHWIMX8mzpLtma8LaR15qkqHZpnlNxuxNpl23c10oUERJ/PXdc2xqV36pv7o4j"</span></span>
+<span id="cb11-194"><a href="#cb11-194" aria-hidden="true" tabindex="-1"></a>    <span class="st">"U6Ee1Zfowbfdu0z60w2pGykcCfzMM9++gksxMsmDjBA+W+E9sG1ciy06h45yTX2eMWybTDG5983dDdaUcsTGt9IkDZkuH5+Fu+ln"</span></span>
+<span id="cb11-195"><a href="#cb11-195" aria-hidden="true" tabindex="-1"></a>    <span class="st">"THuDa0HZQPg4N/rbdStUkZUTripKZbB7/9zw1y81b0R27U9gi5HMkhKD3cfH6lvrFEBnmAQSJA/cgDhywhUaoENIvYeLENyDKTNz"</span></span>
+<span id="cb11-196"><a href="#cb11-196" aria-hidden="true" tabindex="-1"></a>    <span class="st">"G7imlI9Tw0cnDsKPGLYdwHErp+lMvJKtjlZPKzjXKNdEnUXpusAiJ0x74+DNSXaOEG55I13rscRegl2yPh5syNxsRJFtRPg//Dsn"</span></span>
+<span id="cb11-197"><a href="#cb11-197" aria-hidden="true" tabindex="-1"></a>    <span class="st">"nll8AnNiXD76dx3pWrQmyHgRvzkDP3LAJfW3JbXbPbVO5nlxzm8213Q6mbbw6ozCzrRWQteQa6JmZEEp7QcUdbGNrzmZGlwBXxVl"</span></span>
+<span id="cb11-198"><a href="#cb11-198" aria-hidden="true" tabindex="-1"></a>    <span class="st">"qY5+xrQ35bebUCpOqEEgF/dmM9WMRjd5cJ1P45yCS4RD4zn+FuVv0bLHnJ/T8zLsmlFbBV9/4FkfdWIRWoxd484GUf6Te/aFvfNt"</span></span>
+<span id="cb11-199"><a href="#cb11-199" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7Boec3LTT6aYhahPrcSuoXbgcqP4DDyQecTGl+69cBfZCewiOv6MaS/Kb+JlKVfQSdMwL83zVcY6orFLjpt/z+5fc3HpSzPgikwl"</span></span>
+<span id="cb11-200"><a href="#cb11-200" aria-hidden="true" tabindex="-1"></a>    <span class="st">"XVcQCEVey48731rGuJauhLrL6DNn4WinmHHNZdFP85HH81n3yG9D11g9Bgs0+Har40PWSugaXkYElKFq3vqZs3u5NIaYks2mtLEG"</span></span>
+<span id="cb11-201"><a href="#cb11-201" aria-hidden="true" tabindex="-1"></a>    <span class="st">"x2dMezP5Zie8IwlXi8XP8L1zIxByY0Qbya0ehKkLmYY6oy0wxLN3TjZF4l44Q/2cm2fVbAwZ5SRmJKUXYoe0GLrWGmkL1Qd7k2VG"</span></span>
+<span id="cb11-202"><a href="#cb11-202" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bkuDDmpRoTbrSCxnnf6ZVgLXNDmIRennhP+dsfFl6FZHgMSLI0YtlTPf9VXoboghwwb7UdEvjA4uzHCpKq85761zYlaXGxFfHg8R"</span></span>
+<span id="cb11-203"><a href="#cb11-203" aria-hidden="true" tabindex="-1"></a>    <span class="st">"QVTkKClbMx1q+nHlW8uAa5lfFK7T+TLJkRMuaZ333pMjPB2F2eU+4RrebB14fJC0DTlj2HblPaYjTkYPSWtyxMb3uDVOHnQGwWt+"</span></span>
+<span id="cb11-204"><a href="#cb11-204" aria-hidden="true" tabindex="-1"></a>    <span class="st">"xrRXMoKBVAfZdCOj66VzTkXGGV+kS97vjEzckaFMOYJ3xAO3hl9IcsmPUZrlc/Quw62NhiMmSeEgaWEcOeGKxRJWOszNU7RQj8q2"</span></span>
+<span id="cb11-205"><a href="#cb11-205" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cWuJEMT80jgja/OIYdvANfJzI+BI45Qkjtj4duW7sTnd4BqIcCFnTHvD2SJqnIqRIzGuozGTOUjinGMucZorZwv+wknJPkE+Mh+t"</span></span>
+<span id="cb11-206"><a href="#cb11-206" aria-hidden="true" tabindex="-1"></a>    <span class="st">"c3FiJOAXxtT/o4NbnVAoEg6iaafhMa3rblgx5Vp2FjbkL5RZyOlg+9A1JL6zs1lKKdM8Ytg+pSKl76iWQTc/c3hvsS2Kh1F5+XJV"</span></span>
+<span id="cb11-207"><a href="#cb11-207" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pScsewNtoWAJVe3WPs6lc87h9kS2y93Pe2sNJTnSdkF5LvKUGhM4NlvxfMnwET4ullgZci2QF+GfqgyLfubLV7TOW+OZUesJ/lT3"</span></span>
+<span id="cb11-208"><a href="#cb11-208" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zG8D15hspQXZrOcszCtKKdfweZGit2Ah3s7Y+DJ8M6VYs28uRseZ7/purySo+LkI4v0iA8z6m8Sek2SLd8a1EXBv0rEJCvafMLZQ"</span></span>
+<span id="cb11-209"><a href="#cb11-209" aria-hidden="true" tabindex="-1"></a>    <span class="st">"JBRXGHc41uLjB/fWOmCqUUfHk7VtnPn2FWpEKIJIMc8ZXuEEyraRa0YVW5RcXC3pPo8Ytg1s6WS0Jxtv80K5MStArimt0tWumu5n"</span></span>
+<span id="cb11-210"><a href="#cb11-210" aria-hidden="true" tabindex="-1"></a>    <span class="st">"vuurve8lQEMgClxDr+l57zhLFGM6nnJEMibFETv3n/SJbCHsBamKKzUn5bODlyHXOgGppG9fo/kjB1whR5Ssd0hk2VrhM7+LWyPl"</span></span>
+<span id="cb11-211"><a href="#cb11-211" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Hl5F8nY34g6PGLYbvtnsIeaPkbLVEVrZPm4tOa+zJEKMshB5xrQXjIrIxZCP6UDJoDIv7XP6d4xBEnT7zoW/Z1RM4taoV9CTCyh3"</span></span>
+<span id="cb11-212"><a href="#cb11-212" aria-hidden="true" tabindex="-1"></a>    <span class="st">"RsVOgnTu3ZO9NOMTo6L1KkrkyJmwqk8mcNOPnPB+9T2o4Ia3cfhosw54btuca7AHX4yvduA+5BHDtpEtSH9R9iE/jF6ISzWvWCwx"</span></span>
+<span id="cb11-213"><a href="#cb11-213" aria-hidden="true" tabindex="-1"></a>    <span class="st">"4iW5TFC5WGK7nGtIFMdM+HYb7a4maIocCCUi+ZXuvA6ycjjOIfGg9vEYj7VFt6iUZZmfF8fM64DnVJlz5OeGGvLMCVfwOlCviQs7"</span></span>
+<span id="cb11-214"><a href="#cb11-214" aria-hidden="true" tabindex="-1"></a>    <span class="st">"OKZC2ViL7fqbE9ylY7pkIY4Yth3AO4k8e7CSmHWaaLYPXUM8Q/h2JeMRiQ/OmPZm7xuVtCByR2O9fOFdI8zXOAJ3+yJYuux9Gxxc"</span></span>
+<span id="cb11-215"><a href="#cb11-215" aria-hidden="true" tabindex="-1"></a>    <span class="st">"k2NwjdZ/Srwm7B0hzPtnZiYrI14LHi2e9iS45ZDnFLTPYw78a52RLZ3lIjO30Wvkxua+C8pHmXXYaStFrxG1RkVBi+aFGXpWSI5x"</span></span>
+<span id="cb11-216"><a href="#cb11-216" aria-hidden="true" tabindex="-1"></a>    <span class="st">"eINImdQ0PXN8L4nXuIFMuiCfVwcf4sSwCRE5Hg/qNQ8ucaDWJnfqk3rNBBXcmpxN/+zgZdRreNmFbLl4QFsd85oVw9c04D0juF7E"</span></span>
+<span id="cb11-217"><a href="#cb11-217" aria-hidden="true" tabindex="-1"></a>    <span class="st">"VeEyM7cBbBzrTGqpGPFBccSw7QZ6UA7HSaCQhbJeViAYSjYy7fAJDmfnPGPaiwAO/2W/Av56wVusDH35fHOkbRn33RIqBPvsggIc"</span></span>
+<span id="cb11-218"><a href="#cb11-218" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ofzh3+xj5yLoY4P9o3uPqvhNLN2kYiMXL9sZxymI35zdsqXJxbs6iKVt49cmtSCSCALJQsZHq8SvcXlDAi8QM6DCFGMW9M8balxU"</span></span>
+<span id="cb11-219"><a href="#cb11-219" aria-hidden="true" tabindex="-1"></a>    <span class="st">"puxYzTOf9RU8lSqHRuM6Mgy7wteMKDUdiWLnPv42gtqmI8CTnS2e42/ytPG9mNo/bo5ZmV6otzS4tbMBk3WCG1asF9qp+IDEnGNS"</span></span>
+<span id="cb11-220"><a href="#cb11-220" aria-hidden="true" tabindex="-1"></a>    <span class="st">"qVMk6vvotUZhSVRrqnOOOGLYbvT2iYBBQaLWyIx8xMaX5TcV24TYSTKc2RnLXrTPY4knS1KGz66CRMivY5JlOrk+dhckaq1px1sq"</span></span>
+<span id="cb11-221"><a href="#cb11-221" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5t//3EWQiKMCMiraVP8oSNTLwGtGzlxc0dmskjChF4PXUARpKkGWuKF1onh9G7yGcpZkKJTrG4tL8oBh2+Fbg00CFLkedd21LgXo"</span></span>
+<span id="cb11-222"><a href="#cb11-222" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FiVNGb7qItyyM6a9oXWYzjdbFgb1qmrQ1/h6UCF2jAdvC1e7uYfJOdmTmCn5XKBojxb5Gd3SpY7WYRCpw+HycD/jNxW7Y5bpntRt"</span></span>
+<span id="cb11-223"><a href="#cb11-223" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ktxu7NvgtRxBltycbOzX0Vr1SvAaIkcEFYuNDHFnDu8taaqwWDW826bjzOm92i1xQyljSMA5srl6N9ykG+JzINXWh9q3B4FtzXjI"</span></span>
+<span id="cb11-224"><a href="#cb11-224" aria-hidden="true" tabindex="-1"></a>    <span class="st">"D+/uZGMT7UjeVT97d5la6OBDNajGit/PoU9fsVqCZIlsGQ0vZ92IuW9D1zSQmfPFQeo76nZWeyV0zVBBorQNsZa9TpamW0HnnAjP"</span></span>
+<span id="cb11-225"><a href="#cb11-225" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ZLNZrGucMe2Fe4cIm5GjM6G+ahogQi/REip4uT4WvyVZ6bI/3mc+V8fI+DuMaVT77N5W1zgXTkUHCv6m7cwBl8gJsrxNGRZZKGnQ"</span></span>
+<span id="cb11-226"><a href="#cb11-226" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tznXCFEcXL1MpdrMEcO2sS1Okk8a2MUPHd5bzjW2m1CwKmlF61qmfZdzjU82MnBLeMaNVLEJH0rY2721++YY1bwZ9/n3jUf0VooK"</span></span>
+<span id="cb11-227"><a href="#cb11-227" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cNo2mMN/3PzuvUzRIIa5TrKP4B8vRw64YnFszqUGg1qNHHxlZm5j19iORmXVSXhUJ0nUvVRQ0EifQOXLrKOF6wXINZSjgpeH2LqQ"</span></span>
+<span id="cb11-228"><a href="#cb11-228" aria-hidden="true" tabindex="-1"></a>    <span class="st">"upFd30auMX7TXYWU4de5WEcloSS6j3EXNJiceetEBYm4vjBiN+SaBtHsZOijtM1H9y5DrnXEbS6wKw2uo0zo1cg1cQ5ucUYoi3oZ"</span></span>
+<span id="cb11-229"><a href="#cb11-229" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gLZvk661yVkJym72VOs2G3uUMjt4aEt83yGF0btAMLSTziRRGDa2J8cZ097sfcMbCYonO+q88jq0QCBEeP5ONuyy9Y04iQpbp8H7"</span></span>
+<span id="cb11-230"><a href="#cb11-230" aria-hidden="true" tabindex="-1"></a>    <span class="st">"+2OtRPEoECqDUrhnfkS19DLY2gy3ide9xYKNHDnfCtiaL8Gk5jlbZXdoXy+U8pBqnTDGXjgYq4StkQEwcLXI5Bl6xsa3jOfalxQX"</span></span>
+<span id="cb11-231"><a href="#cb11-231" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HMkr64Zd2BqyMbyFxgJc57W3NikNiDKiN8tH5zyoRI/og2wEsegRvqlijfIo3aIbpxcfHLwKtkaWBOQZDfkb6w09csIF4XtSdoH7"</span></span>
+<span id="cb11-232"><a href="#cb11-232" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dhxEFjr4Nm4N77iwpd+apEQeMWy3d448E9kh9TTwR2HuU4Bb+4LUpTcJuIyeMe1F/FbqiwgVvxsqmmsAj6Cp3ChbAsaXCM4GIUkq"</span></span>
+<span id="cb11-233"><a href="#cb11-233" aria-hidden="true" tabindex="-1"></a>    <span class="st">"iGL8CSeycKeM9BWUGm6f8/My4JoxvyQ5E1UV4sgBV+DWSDuC5Jy8yIXw2b4NXHNZApFO+rBIO2LYdveckrD4zjrbsDpW+14AXBMn"</span></span>
+<span id="cb11-234"><a href="#cb11-234" aria-hidden="true" tabindex="-1"></a>    <span class="st">"80AuJYBCwNLcZjxnNcNcEYmjXmdj0VY3Gg9A5p1XsXHxyQIePqjP+tj7VvZnyFwqX1Pxb3v3rGuet5Z4bJBzkA/yyAFX8DqwMTQa"</span></span>
+<span id="cb11-235"><a href="#cb11-235" aria-hidden="true" tabindex="-1"></a>    <span class="st">"BZe1TlPHt3FrkzyPeMgHO395xrDt4tu5/eukEFOtY13zAta1aW2SVFrHEvc6Y9obYAsVf/nw9Oh5pW2hoje1iAglaI+tkuYcnwzS"</span></span>
+<span id="cb11-236"><a href="#cb11-236" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f7YcT0EilS/JEFQi4+NwzFsZsmXIYF270Kl25oQrgKnMy0ncjXewLEa6FLTOUX53xEfXrOsOuZSytohRiRZxI/oZE99696TK3ewo"</span></span>
+<span id="cb11-237"><a href="#cb11-237" aria-hidden="true" tabindex="-1"></a>    <span class="st">"uLKOM9X3UWsBT/QkHe64crZ0IQkXYZ6SbT7UxgSRvjM4z7Vbf0etCd+DzgzK82Nq7lLH2TJhKJ8pZ/p25IQrdsZweCNgKiJRnVyJ"</span></span>
+<span id="cb11-238"><a href="#cb11-238" aria-hidden="true" tabindex="-1"></a>    <span class="st">"67Z3k2PCyElAVQM/Ytj24JsyRMjJw5SrJUdsfEuZiu/qA4eHXLiOMd63YWvKHWlC1tjqucTuJTZG9nCC5eU+93Ynppz9Xzi/PFa+"</span></span>
+<span id="cb11-239"><a href="#cb11-239" aria-hidden="true" tabindex="-1"></a>    <span class="st">"yatBGhhSsP413FsrxcZYNBiKx3bGbypSc+6jU5g1CAesyzC2cWuCnEIJTEa1NupW0b0St7Z0lA1eTtqOuuGdF+DWppP5yLM5Rbj8"</span></span>
+<span id="cb11-240"><a href="#cb11-240" aria-hidden="true" tabindex="-1"></a>    <span class="st">"jGlvSm+SPMKBB5EqehUsSdY4zTrDtz1ycwoHcHHHl6TbbeHbk+hbsixPjY96RG51amPkeiPXnoTWgc69GLeGk6Hou5Lhow5Z6duU"</span></span>
+<span id="cb11-241"><a href="#cb11-241" aria-hidden="true" tabindex="-1"></a>    <span class="st">"a66iyiGKs7CRI4btNs7Z6PFEwsmisdCHekly3kknooYMqLD03oWtTfIqsZ7Bdcvr5BtxkJK/lLScd8YWEpqzfSaULGiqP2FU1EQU"</span></span>
+<span id="cb11-242"><a href="#cb11-242" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DQLf4qMWsJdphS4Gdu/sGFifRw64hNBhtvVgspYo7A7tw9YMXm1BH8dnzSOG7Ydv4lHh5eEy8szhvV0qQbqL4gGhrZO0+Yxpb2Dn"</span></span>
+<span id="cb11-243"><a href="#cb11-243" aria-hidden="true" tabindex="-1"></a>    <span class="st">"g5BUahe0vM7F2iD5FgtzYlbvqPPhkwvdeOdRnPsDdU49NWJZ1xbSR8Y19zJki4QRcT5RnBVWtV47F5ujBQ/Q2YEsMzL2+RT5JlOJ"</span></span>
+<span id="cb11-244"><a href="#cb11-244" aria-hidden="true" tabindex="-1"></a>    <span class="st">"M5rVwVq8VimU1S07ksLe7REb38JaFta8ObLZXihS4btKoY2SvzrxC7WY+YNzo4J2fOwp8NJx3xibhGQ0NsaNa2PPfdDxtXT9JR3y"</span></span>
+<span id="cb11-245"><a href="#cb11-245" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2bnLtEI7m/kUKlEbdaAWL5YK7U5SHCVjSysUDfB9qdCg7KvDw2NEHR2gF6PWkFskkdDkujli49vYTTAq/Hsm2ZgOmfbCvQkPb+RF"</span></span>
+<span id="cb11-246"><a href="#cb11-246" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tKWScwG1kE+RimI2I28rJZOqjRQ3MY5K/UGXSqkqZQsx3T8Pxcqo1kKpm91R+cOBhh053xKdb5La4byFQqp17j22N0KTOAY85wje"</span></span>
+<span id="cb11-247"><a href="#cb11-247" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rTCtqBQLbbhYBOovyps6ThTfx6xxmTo4s6FUetZhlXwXs9ZT4Bg5OMoa/erebE/CU0mdeYes+bDZEu8CwlCLR2puPji28Mjun7mQ"</span></span>
+<span id="cb11-248"><a href="#cb11-248" aria-hidden="true" tabindex="-1"></a>    <span class="st">"vQyx5srUbQ5KnUk/8+krIGtJzomlFpp1yHjflwpti6dOWjAMzSOGbSPWGB5FkDEShKVHbHzbWCNVC5vJlEAr7AnsQtZGTDJMcBEE"</span></span>
+<span id="cb11-249"><a href="#cb11-249" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3jGuUmPJldBc++l390Ymb2ubjNQUT0wLBYC5WEKtvM9t8zLEGu7mmtmK4rGSI8db0TXHgSZbV+Yx625B7CPWSNshJDFrbOsfMWy3"</span></span>
+<span id="cb11-250"><a href="#cb11-250" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bZ5ku8YH9tW2HUdsfBm7XanYZ9zjJ2fQGdNe8aR2nUu3iaiQi3crdV/SqRoWDyFg0oxQsk+5Meb9TrU2VwVHQrnBbvwnqrUoo1rr"</span></span>
+<span id="cb11-251"><a href="#cb11-251" aria-hidden="true" tabindex="-1"></a>    <span class="st">"RBSkCtHcpz5+QfS2BdIX1DyUYi2LQCHbc7HAN+ttPeqFiN6QSgcfa1GZsj8y/czhvQzfcO0+BfWNGlIzP2PaGwcnzVpH1cVlWr84"</span></span>
+<span id="cb11-252"><a href="#cb11-252" aria-hidden="true" tabindex="-1"></a>    <span class="st">"uOicQfIot/nw76lcQQlk6G3Y07+F72sPStro+OzfUiZkgLiDrC3WQE/iyAFX0DkgKef2ILLMLGwBxjbZGjLLwU9HTqtCzHRUkq05"</span></span>
+<span id="cb11-253"><a href="#cb11-253" aria-hidden="true" tabindex="-1"></a>    <span class="st">"/ccl2bcYddCl2Eet5eCSfFsZutqZ03vj3kSuNEp6Ctz1JiQYrHJy2pAFVr3ynE+V3hcEr0V/UKWi9CURMq4xvLz1j/5dx7bG1VYz"</span></span>
+<span id="cb11-254"><a href="#cb11-254" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rluS7e3ICVdU3+rNA7cThU8vfIZsW8igkZmrOUuySt+xyoVQXD0lG6kTkmFHbHzLlWokrlfKOTUtfLd3YWvdlkPMxd0Q1wSdq+lE"</span></span>
+<span id="cb11-255"><a href="#cb11-255" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MxEGdi+/48v9cSFIgvTormnwqowkOc1noe+wsvgN6+E2iipoFrKQhhWzKTZL5jaiKMQL78E2bs1IE+VkYB/d63BrUYlbCyTnCEOT"</span></span>
+<span id="cb11-256"><a href="#cb11-256" aria-hidden="true" tabindex="-1"></a>    <span class="st">"E7whZ2x8S3WOBzvwSam1YHWj79iVCv1C6E+CT0P6hes8KAXsiOwj1ij0wnUOvx/sE3mSd0nvAdzyO542/AKtfZQKjTKp0EFIAa4n"</span></span>
+<span id="cb11-257"><a href="#cb11-257" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rgDi9xnPqZAKRXEb3HxJbhDWFWr7wLWcOsTw8KCAaGcM2x5+C/unwrIwCpOfAsK1JPt/4o9JybZxxrQXs+/8ooKb80vi7ipV0pXM"</span></span>
+<span id="cb11-258"><a href="#cb11-258" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3H3M1Du2ZRJxSlYcPKZrSnFjbBlr3zvpZ/kZ2xJVhGuoHRU5Bafx3Po/c8L7HXTkwEzjuMhDTdW6O7qNXeuC55oUW2Nx+x4xbBu7"</span></span>
+<span id="cb11-259"><a href="#cb11-259" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1pL68aST1pA8YuPLBH2w/UNdAO5v1CmNxS52DeWyoGrVNfQalwqclDfCETf+GfYAryGVF3apuUb4UBIUEqST83c6ibM/Z+h14DXl"</span></span>
+<span id="cb11-260"><a href="#cb11-260" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2AQGjy51SqFRDV5DuoQSHPlRaiusIXfBazg91reGCoKwBT1i2G6CjmKSfEdMK7MQIRZZgW6heg/R3dzLmGdMe8PIREkcQgYm/iPX"</span></span>
+<span id="cb11-261"><a href="#cb11-261" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DltLD/U0BOt+77AhqsO5B34jXNF6CAky4V8V/SQf+kf3zjol4IaaViZVOKMw/mRtAd5TB2eIQeboOi8a+4RMYdz2db71dcCwqASv"</span></span>
+<span id="cb11-262"><a href="#cb11-262" aria-hidden="true" tabindex="-1"></a>    <span class="st">"9S7cdXAxJSrriI0v83PK6VojBJAI9HHGtBfhGydliN/U9DX9nqNurYXC78m4hkDc5p1R0VigEcxKehS9Y89JpMoQ1fgpWnzkO49R"</span></span>
+<span id="cb11-263"><a href="#cb11-263" aria-hidden="true" tabindex="-1"></a>    <span class="st">"piWIaiHY7/NuhZQtMYrRqVwdnEuPk9iCMjPnvpZgtNRFijLqyMxiVooRcecYTkSswyicfxfA15DJLpR3IEz2M6f3itUBtbQyDlMr"</span></span>
+<span id="cb11-264"><a href="#cb11-264" aria-hidden="true" tabindex="-1"></a>    <span class="st">"6QpeY9o+BKk7Wy737jnSt/yqwVFj2z16kxAWlbku4rXPzl2GXoN3j0lUMg64uR053wpShzEDB8cma446dEu27eit7KYgAOH50SFH"</span></span>
+<span id="cb11-265"><a href="#cb11-265" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DNturrFJ1BCH+P7UVTbZCugUSRDuhIpw6WKcMe1N8U2YOFe4yTZxozvHfxY34jSLR+3NBho8WyTbQwa4ke2FrXV8iPFZzCDL6NZi"</span></span>
+<span id="cb11-266"><a href="#cb11-266" aria-hidden="true" tabindex="-1"></a>    <span class="st">"RCPuXKhke+Z4K0pvGXgQp/TkAmadd+/zrU24DRmxcy0/HTFsm9NhJC6X4R1vsYrCAza+ba2xtkXWY4uMcpwx7UXwzuwkS03qX90W"</span></span>
+<span id="cb11-267"><a href="#cb11-267" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SyLGRH5ubFX5Xc4AfwMH5SmLero/6RSXFB1uL9nTP4bvLGNcYz+VCkhOUcEzjlMSvX3JL5IVY9bNSLNAKNTJ0kEKn/QeRwzbxq4R"</span></span>
+<span id="cb11-268"><a href="#cb11-268" aria-hidden="true" tabindex="-1"></a>    <span class="st">"L8nlbxQ1Vvg4VmDXBlypIbdAiVgIPs9N8BrlpeCLuGk95apFZMEfRYB2bmzcRt/TBdnRSMpBi+R99B2xiNDDKe33cfKdZdA1rlom"</span></span>
+<span id="cb11-269"><a href="#cb11-269" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mSm4CmNnrmdBZ42S6m7I+aVUsya3Gdc6CXBDcTcnPp8dMWybsoXd045EGMlm1tHypBW01nonuxnKB8TLuoln2i6rA8HGeHcY+SLi"</span></span>
+<span id="cb11-270"><a href="#cb11-270" aria-hidden="true" tabindex="-1"></a>    <span class="st">"QuuwKKWNTCgqd60x5ezJiKNv48mXOmz9FDyf/HKfo3cd4xrllIhtUurQHznfCqHQFg2u7TCSSNoyM/cZ18KQTqzlYK+bOWUlcC1b"</span></span>
+<span id="cb11-271"><a href="#cb11-271" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ItnsjcVfr+NsyQLCta/eNBJdinDFGcvejMUI8CPXGtmT7LpXMlBzN7Ynv8bhV6kxvKCJMo1V0IPSgSohSTFU/ppLiOODc5fJhJKC"</span></span>
+<span id="cb11-272"><a href="#cb11-272" aria-hidden="true" tabindex="-1"></a>    <span class="st">"QswW+6vHmQOuwJ2z9xLUb+PmfN0j5Nu5ORcJGneBovc6NuT0ytp7sqMb7oPsPHHExtd9czZUOnKz1mYdDW7u8q0tLB2FDCzth1HD"</span></span>
+<span id="cb11-273"><a href="#cb11-273" aria-hidden="true" tabindex="-1"></a>    <span class="st">"IlxDhrYI0N0fwRvVOCUEB1UQUF4/au91c3Ugiuf40jn4toPXEa4RVkAGCjXU/Wc8pyJ8L6buTioNPB51FyG2N7/JZTW4yE9AnR4x"</span></span>
+<span id="cb11-274"><a href="#cb11-274" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bFvMQBYX95wm3m0esfFldk7y+sZCdhI3eeb4XhEqGnVHAil6517BpfrmiN6TLbQm8+7gyaVupODcF39ICXJiHnw1JnP0/tnB67RC"</span></span>
+<span id="cb11-275"><a href="#cb11-275" aria-hidden="true" tabindex="-1"></a>    <span class="st">"24hEScD1sSwMjcXANVUhRS05o6dH3R3dZl1rSHu0kWwH1VoesWtf6Bu1Q7IkpKRcHLHxbX6+Vjfg37E4T86Y9mZxjCTXghpc1sbL"</span></span>
+<span id="cb11-276"><a href="#cb11-276" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rekb3tnSiUzzO/B8IBXm7i1rjvETOYM+CHI1lubyOT8vg61lD+q4DV+KY/3I+Vbsfcsk/XRXYn/qcGu5LRTKRSLHE49XUkcdpDtL"</span></span>
+<span id="cb11-277"><a href="#cb11-277" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hUKlKacPpniK4oyNL927DSG0O5qznXXGshet84mrZsQCwVGbyUWtxBZhEwXTw+/AFnJ9OvezkJDIfPA6DE7EUczHWBQ1H5vnow6W"</span></span>
+<span id="cb11-278"><a href="#cb11-278" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ilQDn14m+wlnHKeCtwUVBLkTuP0Shc/83J99E5+sk6vzcKMjhu1zphqzn0Hyx1Ho3wW4tbWLY+FL5GfaGdPezL7ZPSMfbuoP0qrf"</span></span>
+<span id="cb11-279"><a href="#cb11-279" aria-hidden="true" tabindex="-1"></a>    <span class="st">"CYUixqR1ZLr37hqnJ/iZsfj4H1tj7M8wbW+SuC/9c/guA66RU1FMY3C9pPABndXNc81Fhoy0aNSB48c27xp7VrgIeOlRQNTxro1K"</span></span>
+<span id="cb11-280"><a href="#cb11-280" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3jUu9k9uLKGEGOFHbHzbXkPU4zbbGE3rdhbHNu2achcd4W7OiGvxTfotVdKeN3uEbxWWjoSrcxr1wKVyLUoFdTyB1R+XSkYZ6xqK"</span></span>
+<span id="cb11-281"><a href="#cb11-281" aria-hidden="true" tabindex="-1"></a>    <span class="st">"CSXi15JbqXrkgAuid/T1MhKUT1WQMjO3kWuijUJ9jVrAUceYMCqRa3BtScIulOEoj9j40r2Fuh8sbpAAFW6VjF3kGlWIhFR1Y16l"</span></span>
+<span id="cb11-282"><a href="#cb11-282" aria-hidden="true" tabindex="-1"></a>    <span class="st">"BB1lhNPz8ce4985tDcVCgt04y7t3E35LtJuxgx2f3buMdM0meZ1JJ75U8Y6cb8VwrOEamKHG7YUjvLHPucZZyBcfJlLMccSw7eA9"</span></span>
+<span id="cb11-283"><a href="#cb11-283" aria-hidden="true" tabindex="-1"></a>    <span class="st">"+0gSgXHl7szZvZUzwJPIngr12yvTil3OtT6d/NvCXtnsl+BNVYjgJE85x7l31thR4+SL3MfyHI3hvaDQugtr4Y/eXUe5Br8xaZk+"</span></span>
+<span id="cb11-284"><a href="#cb11-284" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ycx/5IBLKJkQIhtJH4Oj+jIz95VCcy2N9YYbuoioDhi2zXjeWxAnzbLG6vSmRgHl2mpgITGbZCkrfLZ3KddMOe1sXORH1TWuvbXl"</span></span>
+<span id="cb11-285"><a href="#cb11-285" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pah3UE/fwzc3lsdULnJQsegRvifB/3OQd9E/R+8yyjWkE9ZQ1jrVQvuR861wb2a/YxgeVSvc+B59ey4W7IiibKDAXB1T1KgErs3s"</span></span>
+<span id="cb11-286"><a href="#cb11-286" aria-hidden="true" tabindex="-1"></a>    <span class="st">"aqhpuL+RdeCGUQBc05WSpXOsmHHmu74bjFETEKdmPme7ZOcZnbUEgoyu5fmre49BSBtiEHK5eMqVUA9oWhLn+HnuPcqQa55kqpxk"</span></span>
+<span id="cb11-287"><a href="#cb11-287" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ip11hL6jGLj2tX2QbGPqLCwhtvnWltocqikJSa2TWhiVfGskSkXdTRCJFGqRjwLg2kCqysSHcqFWB7kZu4RriCGdyJbWNNq1+B4q"</span></span>
+<span id="cb11-288"><a href="#cb11-288" aria-hidden="true" tabindex="-1"></a>    <span class="st">"JBDnWsn32JXvUecoqi0RLJ0F+nxojcni8w7SGvr87N5VfGtIzUngKiLGpYh+5IALOueEpOKQGpK4XkdJMLbp1nAx6eHi1KCKI3Zt"</span></span>
+<span id="cb11-289"><a href="#cb11-289" aria-hidden="true" tabindex="-1"></a>    <span class="st">"B28jZB9vENtYdsbGl95NIU7EbqLEhhfWXLuoNc5pOIRNUix9vyP/tTPWuWYykjt49+AtVAZmI84JP5+PubezsU5FZkb+j3PvUYZa"</span></span>
+<span id="cb11-290"><a href="#cb11-290" aria-hidden="true" tabindex="-1"></a>    <span class="st">"oyYDXiRLFYpaHDnhCjqmziNFjt5byzp88timW4toifKMz3q3OrrUUUm35l9syM4/TO2IjW9ha96QWchc+gF65vjeOPhMKhCwcKDC"</span></span>
+<span id="cb11-291"><a href="#cb11-291" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y3XwjYhOqCJ8vM3bzjdiJC7D6NQjQoR/bo116RRjDkT/+VFvbGTd0pgQsDgn9/PyjONUCI5NEufyLpCYvy7D3MatTcfhycIraD9k"</span></span>
+<span id="cb11-292"><a href="#cb11-292" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2PbaWEdSToRlDqucfhbwreHeIz/vS3e3kG5/7IqFLhYZcsHxbZRL8xzx1+mmSN+/3x35wb8NhWNrJG8Y1h/+TRp0Z6cGKWj8NUbf"</span></span>
+<span id="cb11-293"><a href="#cb11-293" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ZXxrvXN7FQ9PTEGJduSECxx8nfbg5iz55euSzG3gGicl5oROD2q4HzFst/5G6be2cvAQjSZnbHxLyUSyKIVvIObV4dbG3F36FunI"</span></span>
+<span id="cb11-294"><a href="#cb11-294" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ZykQ2MKvqHMKFsBVYLPdd77bYExfikNjPFrnCJ6ibL7xUWgfd75HGW6NqUYzDr6HnzndCkKmGWJkzjVfiUGNlXNfLFRXSoaUbbRC"</span></span>
+<span id="cb11-295"><a href="#cb11-295" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LpRZybbWpnIq0yiMN+p2QmcBaG2gXMB3RQKEJ1IOmfZmMDbJfMgtT66FXkDn8F7BW5mUHnkofRPzwsybGsFd5nOnZOkYkSEdEf5j"</span></span>
+<span id="cb11-296"><a href="#cb11-296" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cj7L+NaQeyDkRCyu6SPnW5GaC0puagZ0NjXKrNxWCk2494xJzF/zPGLXdmdNGq5UEJiID61HbHy9L8ZNEqSxuHnjlGlvOmuBlJyN"</span></span>
+<span id="cb11-297"><a href="#cb11-297" aria-hidden="true" tabindex="-1"></a>    <span class="st">"XEVGdkWkhipRBMqumz8aaxPlGfkfImfKQ0iQAnk6+SaM9nmhZJZh1nxyJoG0V/DnuoR3VguFNvZ/4dxw8sLm79Ttxnkmt7F0rQvU"</span></span>
+<span id="cb11-298"><a href="#cb11-298" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EfFPrQze1lBJcuNFYuYRE9/qCJJUOBQXj61JPWPam3VvGIQoHHTnH3gmlo6gD+TXzUgPJw8uxRANJEn4HxQqejIhN2JavNtwnx9R"</span></span>
+<span id="cb11-299"><a href="#cb11-299" aria-hidden="true" tabindex="-1"></a>    <span class="st">"a1OrYjfhdfyN4LehUddUnVq8UdLdOUQRgsPqGufT9v2bjCNjvd7qccSwbf+mLrXydjVKJh2x8S0qtTOuGXfuVMXPmPYG1vKlRgK7"</span></span>
+<span id="cb11-300"><a href="#cb11-300" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fuR4XH1zPOQr2Eyq+j50QombR+TujdpFz9ycGyXsGVHy4qMM0SxDrQ1DMkGF3c5h/Zn7WRC/kWUoSkjkTI7zrTOz7wt9N1VDFsQ7"</span></span>
+<span id="cb11-301"><a href="#cb11-301" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mkfs2u6bU4CajAI52UQ9YuNbrlQEQbZKJ96gVpie9+3BNyuadXBDrvm5heawOSlP/vBvQQiK3igH+kXIcpt7o1x3UjsRm/VR53uW"</span></span>
+<span id="cb11-302"><a href="#cb11-302" aria-hidden="true" tabindex="-1"></a>    <span class="st">"odbwrqx1fyMhQd1gYhbD1uA6OoYS2KJWaOY235roSL7ynWQTdsSubZUx5hZIghuKxlbH+Di9YuxNVb7JzmkdZm3ukq0hAMfiOmcE"</span></span>
+<span id="cb11-303"><a href="#cb11-303" aria-hidden="true" tabindex="-1"></a>    <span class="st">"j5sGEXLdlpTMlvu2t+TCjyCpD9dn15x0uijW2bxGhvxxJjbLuNYyu3VmFYqwWAdHnl68Dur074SLh1gdrHJug9bIENaRlilVbOcR"</span></span>
+<span id="cb11-304"><a href="#cb11-304" aria-hidden="true" tabindex="-1"></a>    <span class="st">"u7YhqWtixzjkOD49YuPrZW8cHhlOgjoacsa0N1yKKAAJZsjBaubi33AT794a4nfv99o70sYibSdJcnsujCl1BFDHsc311+ib11Gt"</span></span>
+<span id="cb11-305"><a href="#cb11-305" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ETpPLHLgHvQzH79ipQSve7alBdFbHeZ85r7GmDcSXBtnPOOMYdvJ+WRKibqGYMrpR2x86eB8HLnIBud2Lxw97ILW4ApNjdOvpf13"</span></span>
+<span id="cb11-306"><a href="#cb11-306" aria-hidden="true" tabindex="-1"></a>    <span class="st">"AbXMtbXNtps8hEom06NOVWgE/ieXItN2VW5OcHfs49h71qHWklvoFHMjs5QdOeESLsWvGtdG08Le2jZoDYkvaRwQhwibnkcM2yZD"</span></span>
+<span id="cb11-307"><a href="#cb11-307" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5j1NEnSLLhL6Aza+JVsz0oC1PkiK3M4c36v8PMnXgtcnF4v9bWVMqHhHX34MvnW98Vwi1MV3cM/Poy+lN/lS4v3g3WVca8KuVXOS"</span></span>
+<span id="cb11-308"><a href="#cb11-308" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DGshKHAWc60hq0H50iJIZJV1EWgbsqbkmOWcBMncGOOIYdvuHbh3A94zTaUOGDYrNEKV3OFdTPvoeeb4XrXO8eDgk7LT7XFprelc"</span></span>
+<span id="cb11-309"><a href="#cb11-309" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tLiI6bl+/NY6z5aU8aYi1XzQtSBDIXObM4mPv0brfBZuhLqpIvLgfYkj51tRfWfTjNXkT31NxvTv/3+vjJyH"</span></span>
+<span id="cb11-310"><a href="#cb11-310" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-311"><a href="#cb11-311" aria-hidden="true" tabindex="-1"></a>EMBEDDED_SHA256 <span class="op">=</span> <span class="st">'e87784e89b252dd1b362a43460690ef03aafcf821b1fb5d42adbee6056f32ed2'</span></span>
+<span id="cb11-312"><a href="#cb11-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-313"><a href="#cb11-313" aria-hidden="true" tabindex="-1"></a>raw_results <span class="op">=</span> zlib.decompress(base64.b64decode(EMBEDDED_B64))</span>
+<span id="cb11-314"><a href="#cb11-314" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hashlib.sha256(raw_results).hexdigest() <span class="op">==</span> EMBEDDED_SHA256</span>
+<span id="cb11-315"><a href="#cb11-315" aria-hidden="true" tabindex="-1"></a>mc_results <span class="op">=</span> pd.DataFrame(json.loads(raw_results.decode(<span class="st">"utf-8"</span>)))</span>
+<span id="cb11-316"><a href="#cb11-316" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(mc_results) <span class="op">==</span> B <span class="op">*</span> <span class="bu">len</span>(METHOD_NAMES)</span>
+<span id="cb11-317"><a href="#cb11-317" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> mc_results.duplicated([<span class="st">"replication"</span>, <span class="st">"method"</span>]).<span class="bu">any</span>()</span>
+<span id="cb11-318"><a href="#cb11-318" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> mc_results.groupby(<span class="st">"method"</span>).size().eq(B).<span class="bu">all</span>()</span>
+<span id="cb11-319"><a href="#cb11-319" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"已读取内嵌结果：</span><span class="sc">{</span>mc_results<span class="sc">.</span>replication<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss"> 次重复，</span><span class="sc">{</span><span class="bu">len</span>(mc_results)<span class="sc">}</span><span class="ss"> 行估计。"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>已读取内嵌结果：200 次重复，1200 行估计。</code></pre>
+</div>
+</div>
+<p>重复实验中的偏差是平均估计与真值之差，经验标准差描述估计值随样本变化的幅度，RMSE 综合两者。这里估计对象的 RMSE 与前面预测任务中的房价 RMSE 不同：比较的是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat{\theta}</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\theta_{0}</annotation></semantics></math>，不是预测值与观察到的结果变量。</p>
+<div id="ml01-ddml-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:04.288088Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:04.287980Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:04.296462Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:04.295799Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> summarize_mc(results):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''从逐次估计重建比较表，不读取预先汇总的表格。'''</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> method, label <span class="kw">in</span> METHOD_NAMES.items():</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        values <span class="op">=</span> results.loc[results.method <span class="op">==</span> method, <span class="st">"estimate"</span>].to_numpy()</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        errors <span class="op">=</span> values <span class="op">-</span> THETA0</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        rows.append({</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">"方法"</span>: label,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">"平均估计"</span>: <span class="bu">float</span>(np.mean(values)),</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"偏差"</span>: <span class="bu">float</span>(np.mean(errors)),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"经验标准差"</span>: <span class="bu">float</span>(np.std(values, ddof<span class="op">=</span><span class="dv">1</span>)),</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">"RMSE"</span>: <span class="bu">float</span>(np.sqrt(np.mean(errors<span class="op">**</span><span class="dv">2</span>))),</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">"均值的MCSE"</span>: <span class="bu">float</span>(np.std(values, ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(<span class="bu">len</span>(values))),</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(rows)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>mc_summary <span class="op">=</span> summarize_mc(mc_results)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mc_summary.<span class="bu">round</span>(<span class="dv">6</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                方法  平均估计      偏差  经验标准差     RMSE  均值的MCSE
+          无控制 OLS  0.503794 -0.496206    0.043031 0.498059    0.003043
+       只对 Y 残差化  0.503968 -0.496032    0.038274 0.497499    0.002706
+          直接 Lasso  0.857482 -0.142518    0.055296 0.152819    0.003910
+       交叉拟合 DDML  0.963665 -0.036335    0.047421 0.059647    0.003353
+    全部控制变量 OLS  1.000518  0.000518    0.047624 0.047507    0.003367
+已知条件均值残差回归  1.000683  0.000683    0.045212 0.045104    0.003197</code></pre>
+</div>
+</div>
+<p>无控制与只对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 残差化的平均估计均接近 0.5，与总体推导一致。直接 Lasso 的平均系数约为 0.857，说明按结果预测选择惩罚参数，会收缩关注的培训系数。DDML 的平均估计约为 0.964，偏差有所减小，但仍未消失。</p>
+<p>全部控制变量 OLS 的 RMSE 约为 0.048，低于 DDML 的 0.060。这与本例真实关系线性、候选变量数小于样本量的条件一致。本例用于理解 DDML 的构造，不能据此断言它优于所有可行的回归程序。</p>
+</section>
+<section id="置信区间的实际覆盖" class="level2">
+<h2 class="anchored" data-anchor-id="置信区间的实际覆盖">6. 置信区间的实际覆盖</h2>
+<p>以下代码检查 DDML 每次构造的名义 95% 区间是否包含真值。覆盖率的 Monte Carlo 标准误反映 200 次重复的计算不确定性，不是某一次 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat{\theta}</annotation></semantics></math> 的标准误。</p>
+<div id="ml01-ddml-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:04.297908Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:04.297799Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:04.302293Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:04.301716Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ddml_repetitions <span class="op">=</span> mc_results.loc[mc_results.method <span class="op">==</span> <span class="st">"ddml"</span>].copy()</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>covered_again <span class="op">=</span> (</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    (ddml_repetitions.ci_low <span class="op">&lt;=</span> THETA0)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> (ddml_repetitions.ci_high <span class="op">&gt;=</span> THETA0)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(covered_again.astype(<span class="bu">int</span>), ddml_repetitions.covered.astype(<span class="bu">int</span>))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>coverage <span class="op">=</span> <span class="bu">float</span>(covered_again.mean())</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>coverage_mcse <span class="op">=</span> np.sqrt(coverage <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> coverage) <span class="op">/</span> B)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"包含真值的次数：</span><span class="sc">{</span><span class="bu">int</span>(covered_again.<span class="bu">sum</span>())<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>B<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"名义95%区间的覆盖率：</span><span class="sc">{</span>coverage<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"覆盖率的 Monte Carlo 标准误：</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> coverage_mcse<span class="sc">:.2f}</span><span class="ss"> 个百分点"</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"DDML 平均稳健标准误：</span><span class="sc">{</span>ddml_repetitions<span class="sc">.</span>se<span class="sc">.</span>mean()<span class="sc">:.6f}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>包含真值的次数：175/200
+名义95%区间的覆盖率：87.5%
+覆盖率的 Monte Carlo 标准误：2.34 个百分点
+DDML 平均稳健标准误：0.045337</code></pre>
+</div>
+</div>
+<p>实际覆盖率为 87.5%，低于名义的 95%。正交性降低辅助估计误差的一阶影响，但没有保证剩余项在 500 个观察值时已经足够小。当前结果中，DDML 仍存在有限样本偏差，区间的宽度也依赖相应方差近似，不能把欠覆盖完全归因于某一个原因。</p>
+<p>作为补充诊断，可以使用已知的真实条件均值构造参照区间。下面只按原种子重建 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> 并计算参照，不重新拟合 200 次 Lasso。它不能作为实际应用中的估计方法，也不能用于校正主结果。</p>
+<div id="ml01-ddml-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:04.303799Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:04.303693Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:04.406016Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:04.405596Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>oracle_rows <span class="op">=</span> []</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>oracle_reference <span class="op">=</span> (</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    mc_results.loc[mc_results.method <span class="op">==</span> <span class="st">"oracle"</span>]</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    .set_index(<span class="st">"replication"</span>)[<span class="st">"estimate"</span>]</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> b, child_seed <span class="kw">in</span> <span class="bu">enumerate</span>(np.random.SeedSequence(MC_SEED).spawn(B)):</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    _, d_b, y_b, truth_b <span class="op">=</span> generate_data(child_seed)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    d_o <span class="op">=</span> d_b <span class="op">-</span> truth_b[<span class="st">"m0"</span>]</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    y_o <span class="op">=</span> y_b <span class="op">-</span> truth_b[<span class="st">"ell0"</span>]</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    theta_o <span class="op">=</span> <span class="bu">float</span>(d_o <span class="op">@</span> y_o <span class="op">/</span> (d_o <span class="op">@</span> d_o))</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    error_o <span class="op">=</span> y_o <span class="op">-</span> theta_o <span class="op">*</span> d_o</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    se_o <span class="op">=</span> <span class="bu">float</span>(np.sqrt(np.<span class="bu">sum</span>(d_o<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> error_o<span class="op">**</span><span class="dv">2</span>)) <span class="op">/</span> np.<span class="bu">sum</span>(d_o<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">abs</span>(theta_o <span class="op">-</span> <span class="bu">float</span>(oracle_reference.loc[b])) <span class="op">&lt;</span> <span class="fl">1e-10</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    oracle_rows.append({</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"replication"</span>: b, <span class="st">"estimate"</span>: theta_o,</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"covered"</span>: <span class="bu">int</span>(theta_o <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> se_o <span class="op">&lt;=</span> THETA0 <span class="op">&lt;=</span> theta_o <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> se_o),</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>oracle_diagnostic <span class="op">=</span> pd.DataFrame(oracle_rows)</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>oracle_coverage <span class="op">=</span> <span class="bu">float</span>(oracle_diagnostic.covered.mean())</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"已知条件均值参照的覆盖率：</span><span class="sc">{</span><span class="bu">int</span>(oracle_diagnostic.covered.<span class="bu">sum</span>())<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>B<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>oracle_coverage<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"这些真值只用于诊断，没有进入主 DDML 的训练、选参或区间。"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>已知条件均值参照的覆盖率：189/200 = 94.5%
+这些真值只用于诊断，没有进入主 DDML 的训练、选参或区间。</code></pre>
+</div>
+</div>
+<p>已知条件均值参照的覆盖率为 94.5%。这个对照提示，辅助函数的估计质量会影响当前有限样本推断；它并不证明一个样本量适用于所有数据与学习器。</p>
+</section>
+<section id="可选的完整重新计算" class="level2">
+<h2 class="anchored" data-anchor-id="可选的完整重新计算">7. 可选的完整重新计算</h2>
+<p>把下方 <code>RUN_MONTE_CARLO</code> 改为 <code>True</code>，即可重新生成全部 200 份样本，并对每份样本执行完整的内外 CV。为了兼容 Notebook 与 Windows 环境，这里采用顺序运行，耗时会明显长于默认单次演示。</p>
+<p>主设计、种子、参数网格保持不变。重算完成后，代码比较新估计与内嵌结果；在已记录的软件环境中，差异应只来自浮点舍入。若有意修改样本量、机制或方法，应保留原结果并另存实验版本，同时重新解释比较对象。</p>
+<div id="ml01-ddml-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T04:30:04.407764Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T04:30:04.407650Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T04:30:04.412110Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T04:30:04.411555Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>RUN_MONTE_CARLO <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> RUN_MONTE_CARLO:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    started <span class="op">=</span> time.perf_counter()</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    frames <span class="op">=</span> []</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    children <span class="op">=</span> np.random.SeedSequence(MC_SEED).spawn(B)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> b, child_seed <span class="kw">in</span> <span class="bu">enumerate</span>(children):</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>        result_b, _, _ <span class="op">=</span> fit_all_methods(child_seed, replication<span class="op">=</span>b)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        frames.append(result_b)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (b <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">20</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"已完成 </span><span class="sc">{</span>b<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>B<span class="sc">}</span><span class="ss"> 次重复"</span>)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    recomputed <span class="op">=</span> pd.concat(frames, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    comparison <span class="op">=</span> recomputed.merge(</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>        mc_results[[<span class="st">"replication"</span>, <span class="st">"method"</span>, <span class="st">"estimate"</span>]],</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>        on<span class="op">=</span>[<span class="st">"replication"</span>, <span class="st">"method"</span>], suffixes<span class="op">=</span>(<span class="st">"_new"</span>, <span class="st">"_stored"</span>),</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        validate<span class="op">=</span><span class="st">"one_to_one"</span>,</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    max_error <span class="op">=</span> <span class="bu">float</span>(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>        comparison.estimate_new <span class="op">-</span> comparison.estimate_stored</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>    )))</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"重算耗时：</span><span class="sc">{</span>time<span class="sc">.</span>perf_counter() <span class="op">-</span> started<span class="sc">:.1f}</span><span class="ss"> 秒"</span>)</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"新旧逐次系数的最大差异：</span><span class="sc">{</span>max_error<span class="sc">:.3e}</span><span class="ss">"</span>)</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(summarize_mc(recomputed).<span class="bu">round</span>(<span class="dv">6</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"未重新拟合200次；上文汇总来自内嵌的正式逐次结果。"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>未重新拟合200次；上文汇总来自内嵌的正式逐次结果。</code></pre>
+</div>
+</div>
+</section>
+<section id="正交性与适用条件" class="level2">
+<h2 class="anchored" data-anchor-id="正交性与适用条件">8. 正交性与适用条件</h2>
+<p>对固定的候选函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，定义误差：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>ℓ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e_{\ell}(X)=\ell(X)-\ell_{0}(X),\qquad
+e_{m}(X)=m(X)-m_{0}(X).
+</annotation></semantics></math></p>
+<p>本例采用的正交得分为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo>;</mo><mi>θ</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>Y</mi><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>θ</mi><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\psi(W;\theta,\ell,m)
+=(D-m(X))\left[Y-\ell(X)-\theta\{D-m(X)\}\right].
+</annotation></semantics></math></p>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>D</mi><mo>−</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V=D-m_{0}(X)</annotation></semantics></math>。在真实参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\theta_{0}</annotation></semantics></math> 处，两组残差可以写成：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>V</mi><mo>−</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+D-m(X)=V-e_{m}(X),
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>θ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mi>U</mi><mo>−</mo><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>θ</mi><mn>0</mn></msub><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Y-\ell(X)-\theta_{0}\{D-m(X)\}
+=U-e_{\ell}(X)+\theta_{0}e_{m}(X).
+</annotation></semantics></math></p>
+<p>将两式相乘，逐项展开：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo>;</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>−</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>−</mo><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>θ</mi><mn>0</mn></msub><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>V</mi><mi>U</mi><mo>−</mo><mi>V</mi><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>θ</mi><mn>0</mn></msub><mi>V</mi><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mspace width="1.0em"></mspace><mo>−</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>U</mi><mo>+</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>θ</mi><mn>0</mn></msub><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\psi(W;\theta_{0},\ell,m)
+&amp;=(V-e_{m}(X))(U-e_{\ell}(X)+\theta_{0}e_{m}(X))\\
+&amp;=VU-Ve_{\ell}(X)+\theta_{0}Ve_{m}(X)\\
+&amp;\quad-e_{m}(X)U+e_{m}(X)e_{\ell}(X)-\theta_{0}e_{m}(X)^{2}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>V</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[V\mid X]=0</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_{\ell}(X)</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_{m}(X)</annotation></semantics></math> 只依赖于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>，可得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>V</mi><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>V</mi><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[Ve_{\ell}(X)]=E[Ve_{m}(X)]=0</annotation></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>U</mi><mo>∣</mo><mi>D</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[U\mid D,X]=0</annotation></semantics></math> 可得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>U</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[U\mid X]=0</annotation></semantics></math>，因而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>U</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[e_{m}(X)U]=0</annotation></semantics></math>；同时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>D</mi><mo>−</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V=D-m_{0}(X)</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 的函数，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>V</mi><mi>U</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[VU]=0</annotation></semantics></math>。这使展开式中的前三项及第四项在取期望后消失，剩下的总体矩条件为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo>;</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>e</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>−</mo><msub><mi>θ</mi><mn>0</mn></msub><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E[\psi(W;\theta_{0},\ell,m)]
+=E[e_{m}(X)e_{\ell}(X)]-\theta_{0}E[e_{m}(X)^{2}].
+</annotation></semantics></math></p>
+<p>右侧没有单独的一阶误差项，但误差乘积和平方仍然可能不小。这是总体期望关系；有限样本中还存在随机项，不能把上式直接当作每次样本估计误差的精确表达。</p>
+<p>该 score 的正交性也不等于“两个预测模型任意一个正确就足够”。例如，仅有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>ℓ</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_{\ell}=0</annotation></semantics></math> 时，第二项一般仍不为零。对于实际研究，外生性、控制变量测量时点、残余处理变异及辅助估计的收敛条件，都需要结合具体数据判断。交叉拟合不自动解决未观测混杂。</p>
+<p>本例采用独立横截面。企业面板或地区聚类数据需要另行安排分折与方差估计，不能机械套用这里的随机分折。</p>
+</section>
+<section id="参考资料" class="level2">
+<h2 class="anchored" data-anchor-id="参考资料">参考资料</h2>
+<ul>
+<li>Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., &amp; Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. <em>The Econometrics Journal</em>, 21(1), C1–C68. <a href="https://doi.org/10.1111/ectj.12097">DOI</a>, <a href="https://arxiv.org/abs/1608.00060">开放稿</a>.</li>
+<li>DoubleML. <a href="https://docs.doubleml.org/stable/guide/scores.html">Score functions</a>.</li>
+<li>scikit-learn. <a href="https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.GridSearchCV.html">GridSearchCV</a>.</li>
+<li>连玉君. <a href="https://lianxhcn.github.io/ci-policy/lectures/07_ddml.html">双重机器学习：DDML</a>。</li>
+</ul>
+</section>
+<section id="执行记录" class="level2">
+<h2 class="anchored" data-anchor-id="执行记录">执行记录</h2>
+<p>此文件的默认代码单元已在同一个 Python 命名空间中按顺序实际执行，保存了标准输出，并核对单次估计、内嵌数据完整性、重复实验汇总与参照覆盖率。执行环境未安装 Jupyter kernel，本次执行采用标准 Python，不将这一检查表述为 Jupyter kernel 执行验证。可在 VS Code 或 Jupyter 中选用满足上述依赖的 Python 环境继续运行。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lianxhcn\.github\.io\/FinEco\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-foundations.html" class="pagination-link" aria-label="正则化与交叉验证">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">正则化与交叉验证</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-roa.html" class="pagination-link" aria-label="ROA 预测">
+        <span class="nav-page-text">ROA 预测</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>LN429 · 中山大学岭南学院</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/machine-learning/dsed-ml01-ddml.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://www.lianxh.cn">连享会</a> · Quarto Book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

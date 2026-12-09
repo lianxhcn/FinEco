@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Logit 保存的运行结果 – 金融计量经济学</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../lectures/dsed-book/tree-model.html" rel="next">
+<link href="../../../notebooks/dsed-book/logit/dsed-logit-csmar.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-3e842a449a7375cea0a826a050188065.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<link rel="icon" type="image/png" sizes="40x40" href="https://fig-lianxh.oss-cn-shenzhen.aliyuncs.com/fineco-fig02-icon-40-20260909-150949.png">
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/logit/saved-dsed-logit-csmar.html">Logit 保存的运行结果</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../../index.html" class="sidebar-logo-link">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../../figs/raw/fineco-fig02-icon-40-20260909-150949.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">金融计量经济学</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lianxhcn/FinEco" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📚 课程资料</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📌 课件使用</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📅 课程安排</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../homework.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">作业</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">hw-01</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第二次作业：金融数据分析</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第三次作业：线性回归分析 (OLS)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../exercises/hw-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第四次作业：Bootstrap 推断</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">🛠️ 环境配置</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../settings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">软件配置</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">同步与发布</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">研究基础</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">研究流程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/portfolio-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">组合实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/intro/policy-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">政策实操</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">数据流程与获取</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">数据管理</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/financial-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">数据清洗与审计</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/financial-data/financial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">CSMAR：Agent 实战</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">条件期望与 OLS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/ols/ols-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">OLS：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">线性回归：解释与设定</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/linear-regression/linear-regression-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">线性回归：Stata 实验</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Python 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/bootstrap/bootstrap-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap：Stata 实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Monte Carlo 模拟</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/monte-carlo/monte-carlo-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo：案例与代码</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">因果推断与机器学习</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/causal-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 9 章 因果推断基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-abtest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A/B 随机实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">断点回归选读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-controls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">回归调整</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/causal-basics/dsed-causal-foundations-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ATT 的收益换算</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/panel-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 10 章 双重差分与合成控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/did-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重差分实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成与回归控制</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/panel-causal/dsed-causal-foundations-scm-replenish-portable-v1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">合成控制适配版</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 11 章 机器学习基础</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">正则化与交叉验证</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-ddml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">双重机器学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/machine-learning/dsed-ml01-roa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ROA 预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/machine-learning-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">机器学习配套详解</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/logit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 12 章 Logit 回归</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/dsed-logit-csmar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">上市公司亏损预测</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/logit/saved-dsed-logit-csmar.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Logit 保存的运行结果</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/dsed-book/tree-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第 13 章 树模型与集成学习</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">案例与代码</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/tree_chapter_v5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型综合实验</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-data-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">树模型数据导读</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-loss-scale-split.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">损失尺度与切点</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/dsed-book/tree-model/dsed-tree-xgboost-demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XGBoost 四点示例</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">收益与风险</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../lectures/capm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">资本资产定价模型</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/capm/capm-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CAPM：Stata 完整实验</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">公共书目</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#上市公司下一年度亏损预测" id="toc-上市公司下一年度亏损预测" class="nav-link active" data-scroll-target="#上市公司下一年度亏损预测">上市公司下一年度亏损预测</a>
+  <ul class="collapse">
+  <li><a href="#数据与运行方法" id="toc-数据与运行方法" class="nav-link" data-scroll-target="#数据与运行方法">1. 数据与运行方法</a></li>
+  <li><a href="#按目标年度划分样本" id="toc-按目标年度划分样本" class="nav-link" data-scroll-target="#按目标年度划分样本">2. 按目标年度划分样本</a></li>
+  <li><a href="#估计固定的-logit-设定" id="toc-估计固定的-logit-设定" class="nav-link" data-scroll-target="#估计固定的-logit-设定">3. 估计固定的 Logit 设定</a>
+  <ul class="collapse">
+  <li><a href="#从财务组合计算概率" id="toc-从财务组合计算概率" class="nav-link" data-scroll-target="#从财务组合计算概率">3.1 从财务组合计算概率</a></li>
+  </ul></li>
+  <li><a href="#验证期的年度跟踪名单" id="toc-验证期的年度跟踪名单" class="nav-link" data-scroll-target="#验证期的年度跟踪名单">4. 验证期的年度跟踪名单</a>
+  <ul class="collapse">
+  <li><a href="#复核正文的前-20-名单" id="toc-复核正文的前-20-名单" class="nav-link" data-scroll-target="#复核正文的前-20-名单">4.1 复核正文的前 20% 名单</a></li>
+  <li><a href="#新增特征如何改变跟踪名单" id="toc-新增特征如何改变跟踪名单" class="nav-link" data-scroll-target="#新增特征如何改变跟踪名单">4.2 新增特征如何改变跟踪名单</a></li>
+  </ul></li>
+  <li><a href="#在后续年份评价固定方案" id="toc-在后续年份评价固定方案" class="nav-link" data-scroll-target="#在后续年份评价固定方案">5. 在后续年份评价固定方案</a>
+  <ul class="collapse">
+  <li><a href="#排序表现与概率损失" id="toc-排序表现与概率损失" class="nav-link" data-scroll-target="#排序表现与概率损失">5.1 排序表现与概率损失</a></li>
+  <li><a href="#概率分组检查" id="toc-概率分组检查" class="nav-link" data-scroll-target="#概率分组检查">5.2 概率分组检查</a></li>
+  </ul></li>
+  <li><a href="#复现正文图表并核对共同来源" id="toc-复现正文图表并核对共同来源" class="nav-link" data-scroll-target="#复现正文图表并核对共同来源">6. 复现正文图表并核对共同来源</a></li>
+  <li><a href="#本次运行环境" id="toc-本次运行环境" class="nav-link" data-scroll-target="#本次运行环境">7. 本次运行环境</a></li>
+  <li><a href="#课后练习年度与行业信息" id="toc-课后练习年度与行业信息" class="nav-link" data-scroll-target="#课后练习年度与行业信息">9. 课后练习：年度与行业信息</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/logit/saved-dsed-logit-csmar.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../lectures/dsed-book/causal-basics.html">因果推断与机器学习</a></li><li class="breadcrumb-item"><a href="../../../notebooks/dsed-book/logit/saved-dsed-logit-csmar.html">Logit 保存的运行结果</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Logit 保存的运行结果</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../dsed-companion/logit/historical-output/dsed-logit-csmar.ipynb" download="">下载 Notebook 原件</a></p>
+<section id="上市公司下一年度亏损预测" class="level1">
+<h1>上市公司下一年度亏损预测</h1>
+<p>配套章节：第 12 章，12.8“上市公司亏损预测”。</p>
+<p>研究团队需要跟踪许多上市公司，但分析时间有限。本实验利用企业本年的财务特征，预测下一年度是否亏损，再比较不同跟踪范围能够覆盖多少后来亏损的企业。</p>
+<p>这里的一行对应一家企业在某一年的财务状况。输入为当前 ROA、经营现金流比率、资产负债率、规模与所有制；结果为严格下一日历年的 <code>loss_next</code>。当前 ROA 可以作为特征，构造标签的下一年 ROA 不能作为特征。</p>
+<p>本实验依次比较常数概率、ROA 单变量 Logit 和五特征 Logit。模型设定已经固定，不依据后续年份的结果更换特征或寻找最佳阈值。实际结果将用于回答：新增特征是否使同样规模的跟踪名单更有效，以及模型给出的概率是否与实际比例相符。</p>
+<section id="数据与运行方法" class="level2">
+<h2 class="anchored" data-anchor-id="数据与运行方法">1. 数据与运行方法</h2>
+<p>在本 Notebook 所在的复现包根目录，从头依次运行全部单元。需要 <code>data/csmar_loss.csv</code>、<code>author/csmar-protocol.json</code>、<code>scripts/analyze_csmar.py</code> 以及包内固定输出；共同计算函数已在脚本中提供，不依赖另一本 Notebook 的内核状态。依赖见 <code>requirements.txt</code>，本次实际环境见文末运行记录。</p>
+<p>数据来自项目既有 CSMAR 财务资料，完整字段与筛选说明见 <code>data/README-csmar.md</code>。<code>soe</code> 仅将纯国有记为 1、纯民营记为 0。本样本沿用非金融、特征年度非 ST 等条件。资料是事后整理的报表快照，尚未逐条还原当时的披露版本，因此这里评价历史跨年度预测。</p>
+<div id="5b716252" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> runpy</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display, Image</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scripts.analyze_csmar <span class="im">import</span> (</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    FEATURES, DTYPES, MODEL_COLUMNS, MODEL_NAMES,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    fit_models, predict_saved, prediction_frame,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    make_metrics, make_lists, make_calibration</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> Path.cwd()</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (ROOT <span class="op">/</span> <span class="st">"data/csmar_loss.csv"</span>).exists(), <span class="st">"请在复现包根目录运行。"</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>protocol <span class="op">=</span> json.loads((ROOT <span class="op">/</span> <span class="st">"author/csmar-protocol.json"</span>).read_text())</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.read_csv(ROOT <span class="op">/</span> <span class="st">"data/csmar_loss.csv"</span>, dtype<span class="op">=</span>DTYPES,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                   float_precision<span class="op">=</span><span class="st">"round_trip"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hashlib.sha256((ROOT <span class="op">/</span> <span class="st">"data/csmar_loss.csv"</span>).read_bytes()).hexdigest() <span class="op">==</span> protocol[<span class="st">"source"</span>][<span class="st">"analysis_csv_sha256"</span>]</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> data[FEATURES <span class="op">+</span> [<span class="st">"loss_next"</span>]].notna().<span class="bu">all</span>().<span class="bu">all</span>()</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> data[<span class="st">"target_year"</span>].eq(data[<span class="st">"year"</span>] <span class="op">+</span> <span class="dv">1</span>).<span class="bu">all</span>()</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> data[<span class="st">"loss_next"</span>].eq(data[<span class="st">"roa_next"</span>].lt(<span class="dv">0</span>).astype(<span class="bu">int</span>)).<span class="bu">all</span>()</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>display(data.head(<span class="dv">3</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">firm_id</th>
+<th data-quarto-table-cell-role="th">company_id</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">target_year</th>
+<th data-quarto-table-cell-role="th">target_security_code</th>
+<th data-quarto-table-cell-role="th">roa</th>
+<th data-quarto-table-cell-role="th">cfo_ta</th>
+<th data-quarto-table-cell-role="th">lev</th>
+<th data-quarto-table-cell-role="th">size</th>
+<th data-quarto-table-cell-role="th">soe</th>
+<th data-quarto-table-cell-role="th">roa_next</th>
+<th data-quarto-table-cell-role="th">loss_next</th>
+<th data-quarto-table-cell-role="th">split</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>600859</td>
+<td>101</td>
+<td>2010</td>
+<td>2011</td>
+<td>600859</td>
+<td>0.055740</td>
+<td>0.191493</td>
+<td>0.551460</td>
+<td>22.841149</td>
+<td>1</td>
+<td>0.064864</td>
+<td>0</td>
+<td>train</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>600873</td>
+<td>10115</td>
+<td>2010</td>
+<td>2011</td>
+<td>600873</td>
+<td>0.151417</td>
+<td>0.052544</td>
+<td>0.475776</td>
+<td>22.964216</td>
+<td>0</td>
+<td>0.061911</td>
+<td>0</td>
+<td>train</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>600877</td>
+<td>10116</td>
+<td>2010</td>
+<td>2011</td>
+<td>600877</td>
+<td>-0.087741</td>
+<td>0.018213</td>
+<td>0.789942</td>
+<td>21.866724</td>
+<td>1</td>
+<td>-0.084537</td>
+<td>1</td>
+<td>train</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>第一行证券代码为 600859，特征年度为 2010，目标年度为 2011。2011 年 ROA 约为 6.49%，因此标签为 0。代码中的 <code>company_id</code> 用于识别公司，证券代码用于识别证券；二者都不作为模型特征。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">变量</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>roa</code></td>
+<td style="text-align: left;">合并报表净利润 / 本年末与严格上年末总资产平均值</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cfo_ta</code></td>
+<td style="text-align: left;">经营活动现金流量净额 / 本年末总资产</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>lev</code></td>
+<td style="text-align: left;">本年末总负债 / 本年末总资产</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>size</code></td>
+<td style="text-align: left;">以元计的本年末总资产的自然对数</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>soe</code></td>
+<td style="text-align: left;">纯国有为 1，纯民营为 0</td>
+</tr>
+</tbody>
+</table>
+<p>前三项比率用小数存储，例如 5% 写成 0.05。目标 <code>loss_next</code> 由未缩尾的下一年 ROA 构造；下一年缺失的结果没有被当成 0。</p>
+</section>
+<section id="按目标年度划分样本" class="level2">
+<h2 class="anchored" data-anchor-id="按目标年度划分样本">2. 按目标年度划分样本</h2>
+<p>按目标年度保留三段时间。训练期为 2011–2019 年，验证期为 2020–2022 年，历史评价期为 2023–2025 年。五特征模型与简单基准使用完全相同的记录，这样模型差异不会混入样本差异。</p>
+<div id="927457b5" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>train <span class="op">=</span> data.loc[data[<span class="st">"target_year"</span>].between(<span class="dv">2011</span>, <span class="dv">2019</span>)].copy()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>valid <span class="op">=</span> data.loc[data[<span class="st">"target_year"</span>].between(<span class="dv">2020</span>, <span class="dv">2022</span>)].copy()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>history <span class="op">=</span> data.loc[data[<span class="st">"target_year"</span>].between(<span class="dv">2023</span>, <span class="dv">2025</span>)].copy()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> pd.DataFrame([</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"用途"</span>: name, <span class="st">"记录数"</span>: <span class="bu">len</span>(frame),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>     <span class="st">"亏损数"</span>: <span class="bu">int</span>(frame[<span class="st">"loss_next"</span>].<span class="bu">sum</span>()),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>     <span class="st">"亏损比例"</span>: frame[<span class="st">"loss_next"</span>].mean()}</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, frame <span class="kw">in</span> [(<span class="st">"训练"</span>, train), (<span class="st">"验证"</span>, valid), (<span class="st">"历史评价"</span>, history)]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>display(summary)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [<span class="bu">len</span>(train), <span class="bu">len</span>(valid), <span class="bu">len</span>(history)] <span class="op">==</span> [<span class="dv">15651</span>, <span class="dv">6630</span>, <span class="dv">7280</span>]</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">用途</th>
+<th data-quarto-table-cell-role="th">记录数</th>
+<th data-quarto-table-cell-role="th">亏损数</th>
+<th data-quarto-table-cell-role="th">亏损比例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>训练</td>
+<td>15651</td>
+<td>1808</td>
+<td>0.115520</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>验证</td>
+<td>6630</td>
+<td>1185</td>
+<td>0.178733</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>历史评价</td>
+<td>7280</td>
+<td>1765</td>
+<td>0.242445</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>三段数据的亏损比例依次约为 11.55%、17.87% 和 24.24%。这个差异是后面解释概率偏差的一项背景信息。现在只用第一段记录估计参数。</p>
+</section>
+<section id="估计固定的-logit-设定" class="level2">
+<h2 class="anchored" data-anchor-id="估计固定的-logit-设定">3. 估计固定的 Logit 设定</h2>
+<p>五特征模型设定为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi></mrow><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>3</mn></msub><msub><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>4</mn></msub><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">z</mi><mi mathvariant="normal">e</mi></mrow><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>5</mn></msub><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">e</mi></mrow><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{i,t+1}=\Lambda(\beta_{0}+\beta_{1}\mathrm{roa}_{it}+\beta_{2}\mathrm{cfo\_ta}_{it}+\beta_{3}\mathrm{lev}_{it}+\beta_{4}\mathrm{size}_{it}+\beta_{5}\mathrm{soe}_{it}).
+</annotation></semantics></math></p>
+<p><code>fit_models</code> 完成以下操作：按本次拟合记录的 1% 和 99% 分位数缩尾 <code>roa</code>、<code>cfo_ta</code>、<code>lev</code>；用本次拟合记录的均值和标准差变换四个连续特征；增加截距列；用 <code>statsmodels.Logit</code> 进行无惩罚极大似然估计。所有变换参数与系数一起保存，新记录沿用这些参数。</p>
+<p>核心估计调用为 <code>Logit(y, design).fit(method="newton", ...)</code>。函数还保存按公司聚类的标准误以便审查；本节的模型比较使用预测结果。ROA 单变量模型只保留截距与 <code>roa</code>，常数概率则直接取拟合记录的亏损比例。</p>
+<div id="bc8de562" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 相同记录、相同预处理规则，依次估计三个预定模型</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>early_models, early_coefficients <span class="op">=</span> fit_models(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    train, <span class="st">"train_2011_2019"</span>, protocol</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>coef <span class="op">=</span> pd.DataFrame(early_coefficients)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>display(coef.loc[coef[<span class="st">"model"</span>] <span class="op">==</span> <span class="st">"five_logit"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                 [<span class="st">"term"</span>, <span class="st">"beta_raw_clipped_scale"</span>]])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>train_2011_2019/constant: n=15651, converged=True, iterations=0
+train_2011_2019/roa_logit: n=15651, converged=True, iterations=7
+train_2011_2019/five_logit: n=15651, converged=True, iterations=7</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">term</th>
+<th data-quarto-table-cell-role="th">beta_raw_clipped_scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>intercept</td>
+<td>0.782488</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">4</th>
+<td>roa</td>
+<td>-11.938257</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>cfo_ta</td>
+<td>-3.713102</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">6</th>
+<td>lev</td>
+<td>1.086538</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">7</th>
+<td>size</td>
+<td>-0.131109</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">8</th>
+<td>soe</td>
+<td>-0.124002</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>上表把标准化系数还原到缩尾后输入变量的原尺度。以 <code>roa</code> 为例，其系数约为 −11.94；在缩尾界限以内，ROA 增加 0.01 对应线性指标约减少 0.1194，概率变化还要经过 Logistic 函数，不能把 0.1194 直接当作概率变化。</p>
+<section id="从财务组合计算概率" class="level3">
+<h3 class="anchored" data-anchor-id="从财务组合计算概率">3.1 从财务组合计算概率</h3>
+<p>固定现金流比率、负债率和规模为初始训练样本的中位数。三个组合依次只改变 ROA 和所有制，便于将概率差异对应到具体输入。</p>
+<div id="4cad91b5" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>reference <span class="op">=</span> train[[<span class="st">"cfo_ta"</span>, <span class="st">"lev"</span>, <span class="st">"size"</span>]].median()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>profiles <span class="op">=</span> pd.DataFrame({<span class="st">"roa"</span>: [<span class="fl">0.0</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span>], <span class="st">"soe"</span>: [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>]},</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                        index<span class="op">=</span>[<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> feature <span class="kw">in</span> [<span class="st">"cfo_ta"</span>, <span class="st">"lev"</span>, <span class="st">"size"</span>]:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    profiles[feature] <span class="op">=</span> reference[feature]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>profiles[<span class="st">"linear_index"</span>] <span class="op">=</span> predict_saved(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    profiles, early_models[<span class="st">"five_logit"</span>], return_score<span class="op">=</span><span class="va">True</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>profiles[<span class="st">"loss_probability"</span>] <span class="op">=</span> predict_saved(</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    profiles, early_models[<span class="st">"five_logit"</span>]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>display(profiles[[<span class="st">"roa"</span>, <span class="st">"soe"</span>, <span class="st">"linear_index"</span>, <span class="st">"loss_probability"</span>]])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">roa</th>
+<th data-quarto-table-cell-role="th">soe</th>
+<th data-quarto-table-cell-role="th">linear_index</th>
+<th data-quarto-table-cell-role="th">loss_probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">A</th>
+<td>0.00</td>
+<td>0</td>
+<td>-1.767971</td>
+<td>0.145795</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">B</th>
+<td>0.05</td>
+<td>0</td>
+<td>-2.364884</td>
+<td>0.085890</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">C</th>
+<td>0.05</td>
+<td>1</td>
+<td>-2.488885</td>
+<td>0.076641</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>三个概率分别约为 14.58%、8.59% 和 7.66%。从 A 到 B，ROA 从 0% 变为 5%，概率下降约 5.99 个百分点；从 B 到 C，只改变所有制编码，概率下降约 0.9 个百分点。这些是指定组合的条件预测差异，并非三家企业的真实结果，也不表示改变所有制的因果作用。</p>
+</section>
+</section>
+<section id="验证期的年度跟踪名单" class="level2">
+<h2 class="anchored" data-anchor-id="验证期的年度跟踪名单">4. 验证期的年度跟踪名单</h2>
+<p>现在预测未参与初始估计的 2020–2022 年记录。每年单独按概率排序，名单规模为当年记录数的某个比例，家数向上取整。按年度形成名单，是因为跟踪工作也是按年度安排的，不能把三年的企业混在一起只取一个总名单。</p>
+<div id="21785e2b" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>valid_pred <span class="op">=</span> prediction_frame(valid, early_models, <span class="st">"validation"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>valid_metrics, valid_annual_metrics, _ <span class="op">=</span> make_metrics({<span class="st">"validation"</span>: valid_pred})</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>display(valid_metrics[[<span class="st">"model"</span>, <span class="st">"auc_pooled"</span>, <span class="st">"log_loss"</span>, <span class="st">"mean_prediction"</span>]])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>shares <span class="op">=</span> protocol[<span class="st">"ranking_lists"</span>][<span class="st">"shares"</span>]</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>main_shares <span class="op">=</span> protocol[<span class="st">"ranking_lists"</span>][<span class="st">"main_shares"</span>]</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>valid_lists, valid_changes, _, valid_expansion <span class="op">=</span> make_lists(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"validation"</span>: valid_pred}, shares, main_shares</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>display(valid_lists.loc[</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    valid_lists[<span class="st">"target_year"</span>].eq(<span class="st">"2022"</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> valid_lists[<span class="st">"nominal_share"</span>].isin(main_shares)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> valid_lists[<span class="st">"model"</span>].ne(<span class="st">"random_reference"</span>),</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"model"</span>, <span class="st">"nominal_share"</span>, <span class="st">"selected_n"</span>, <span class="st">"covered_losses"</span>, <span class="st">"coverage"</span>]</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">auc_pooled</th>
+<th data-quarto-table-cell-role="th">log_loss</th>
+<th data-quarto-table-cell-role="th">mean_prediction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>constant</td>
+<td>0.500000</td>
+<td>0.486577</td>
+<td>0.115520</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>roa_logit</td>
+<td>0.818762</td>
+<td>0.406898</td>
+<td>0.125545</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>five_logit</td>
+<td>0.813452</td>
+<td>0.406807</td>
+<td>0.115103</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">nominal_share</th>
+<th data-quarto-table-cell-role="th">selected_n</th>
+<th data-quarto-table-cell-role="th">covered_losses</th>
+<th data-quarto-table-cell-role="th">coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">63</th>
+<td>roa_logit</td>
+<td>0.1</td>
+<td>233</td>
+<td>171.0</td>
+<td>0.332039</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">64</th>
+<td>five_logit</td>
+<td>0.1</td>
+<td>233</td>
+<td>165.0</td>
+<td>0.320388</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">69</th>
+<td>roa_logit</td>
+<td>0.2</td>
+<td>466</td>
+<td>314.0</td>
+<td>0.609709</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">70</th>
+<td>five_logit</td>
+<td>0.2</td>
+<td>466</td>
+<td>284.0</td>
+<td>0.551456</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75</th>
+<td>roa_logit</td>
+<td>0.3</td>
+<td>699</td>
+<td>387.0</td>
+<td>0.751456</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">76</th>
+<td>five_logit</td>
+<td>0.3</td>
+<td>699</td>
+<td>364.0</td>
+<td>0.706796</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="复核正文的前-20-名单" class="level3">
+<h3 class="anchored" data-anchor-id="复核正文的前-20-名单">4.1 复核正文的前 20% 名单</h3>
+<p>2022 年共有 2,327 家企业，其中 515 家实际亏损。以下直接对预测记录排序，展示覆盖率的分子和分母。<code>tie_key</code> 是由公司编号和目标年度形成的固定哈希，只用于边界同分的先后安排，没有使用亏损标签。</p>
+<div id="f919213f" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>annual <span class="op">=</span> valid_pred.loc[valid_pred[<span class="st">"target_year"</span>] <span class="op">==</span> <span class="dv">2022</span>].copy()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> math.ceil(<span class="fl">0.20</span> <span class="op">*</span> <span class="bu">len</span>(annual))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>ranked <span class="op">=</span> annual.sort_values(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"p_five"</span>, <span class="st">"tie_key"</span>], ascending<span class="op">=</span>[<span class="va">False</span>, <span class="va">True</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>selected <span class="op">=</span> ranked.head(k)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>covered <span class="op">=</span> <span class="bu">int</span>(selected[<span class="st">"loss_next"</span>].<span class="bu">sum</span>())</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>coverage <span class="op">=</span> covered <span class="op">/</span> annual[<span class="st">"loss_next"</span>].<span class="bu">sum</span>()</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(k, covered, <span class="ss">f"</span><span class="sc">{</span>coverage<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>466 284 55.1%</code></pre>
+</div>
+</div>
+<p>五特征模型的前 20% 名单包含 466 家企业，其中 284 家后来亏损。覆盖率的分母是全部 515 家亏损企业，因而为 55.1%；精确率的分母则是名单中的 466 家，为 60.9%。两者回答的问题不同。</p>
+<p>从前 10% 扩到前 20%，多跟踪 233 家、多覆盖 119 家亏损企业。再扩到前 30%，同样多跟踪 233 家，只多覆盖 80 家。名单越长，覆盖的亏损越多，但新增工作覆盖的亏损比例可以下降。</p>
+</section>
+<section id="新增特征如何改变跟踪名单" class="level3">
+<h3 class="anchored" data-anchor-id="新增特征如何改变跟踪名单">4.2 新增特征如何改变跟踪名单</h3>
+<p>相同的 466 家跟踪规模下，ROA 单变量模型覆盖 314 家亏损企业，比五特征模型多 30 家。下面查看名单交集和被替换的部分，直接核对这个差异怎样形成。</p>
+<div id="7b04160a" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>display(valid_changes.loc[</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    valid_changes[<span class="st">"target_year"</span>].eq(<span class="st">"2022"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> np.isclose(valid_changes[<span class="st">"nominal_share"</span>], <span class="fl">0.20</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">evaluation_stage</th>
+<th data-quarto-table-cell-role="th">target_year</th>
+<th data-quarto-table-cell-role="th">nominal_share</th>
+<th data-quarto-table-cell-role="th">selected_n_each</th>
+<th data-quarto-table-cell-role="th">overlap_n</th>
+<th data-quarto-table-cell-role="th">overlap_losses</th>
+<th data-quarto-table-cell-role="th">added_to_five_n</th>
+<th data-quarto-table-cell-role="th">added_to_five_losses</th>
+<th data-quarto-table-cell-role="th">removed_from_roa_n</th>
+<th data-quarto-table-cell-role="th">removed_from_roa_losses</th>
+<th data-quarto-table-cell-role="th">net_extra_losses_covered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">7</th>
+<td>validation</td>
+<td>2022</td>
+<td>0.2</td>
+<td>466</td>
+<td>362</td>
+<td>253</td>
+<td>104</td>
+<td>31</td>
+<td>104</td>
+<td>61</td>
+<td>-30</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>两份名单共同选中 362 家，其中 253 家后来亏损。五特征名单新纳入 104 家，其中 31 家亏损；被它替换出去的 104 家中却有 61 家亏损，因此净少覆盖 30 家。这个结果表明，解释变量更多并不必然形成更好的跟踪名单。</p>
+</section>
+</section>
+<section id="在后续年份评价固定方案" class="level2">
+<h2 class="anchored" data-anchor-id="在后续年份评价固定方案">5. 在后续年份评价固定方案</h2>
+<p>保留相同的模型设定，将训练与验证记录合并后重新估计，再评价 2023–2025 年。重新拟合仅使用目标年度不晚于 2022 年的记录，预处理参数也在这些记录内更新。常数基准相应变为 2,993 / 22,281，约为 13.43%。</p>
+<div id="6cdc01c1" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>development <span class="op">=</span> pd.concat([train, valid], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>later_models, later_coefficients <span class="op">=</span> fit_models(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    development, <span class="st">"development_2011_2022"</span>, protocol</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>history_pred <span class="op">=</span> prediction_frame(history, later_models, <span class="st">"history_2023_2025"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>evaluations <span class="op">=</span> {<span class="st">"validation"</span>: valid_pred, <span class="st">"history_2023_2025"</span>: history_pred}</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>metrics, annual_metrics, subgroup_metrics <span class="op">=</span> make_metrics(evaluations)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>lists, changes, changed_records, expansion <span class="op">=</span> make_lists(</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    evaluations, shares, main_shares</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>calibration <span class="op">=</span> make_calibration(evaluations)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>display(lists.loc[</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    lists[<span class="st">"evaluation_stage"</span>].eq(<span class="st">"history_2023_2025"</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> lists[<span class="st">"target_year"</span>].eq(<span class="st">"pooled_annual_lists"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> lists[<span class="st">"nominal_share"</span>].isin(main_shares),</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"model"</span>, <span class="st">"nominal_share"</span>, <span class="st">"selected_n"</span>, <span class="st">"covered_losses"</span>, <span class="st">"coverage"</span>]</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>development_2011_2022/constant: n=22281, converged=True, iterations=0
+development_2011_2022/roa_logit: n=22281, converged=True, iterations=7
+development_2011_2022/five_logit: n=22281, converged=True, iterations=7</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">nominal_share</th>
+<th data-quarto-table-cell-role="th">selected_n</th>
+<th data-quarto-table-cell-role="th">covered_losses</th>
+<th data-quarto-table-cell-role="th">coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">181</th>
+<td>five_logit</td>
+<td>0.1</td>
+<td>730</td>
+<td>578.000000</td>
+<td>0.327479</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">183</th>
+<td>five_logit</td>
+<td>0.2</td>
+<td>1458</td>
+<td>1012.000000</td>
+<td>0.573371</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">185</th>
+<td>five_logit</td>
+<td>0.3</td>
+<td>2185</td>
+<td>1278.000000</td>
+<td>0.724079</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">191</th>
+<td>random_reference</td>
+<td>0.1</td>
+<td>730</td>
+<td>176.982349</td>
+<td>0.100273</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">193</th>
+<td>random_reference</td>
+<td>0.2</td>
+<td>1458</td>
+<td>353.485530</td>
+<td>0.200275</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">195</th>
+<td>random_reference</td>
+<td>0.3</td>
+<td>2185</td>
+<td>529.741174</td>
+<td>0.300137</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">201</th>
+<td>roa_logit</td>
+<td>0.1</td>
+<td>730</td>
+<td>570.000000</td>
+<td>0.322946</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">203</th>
+<td>roa_logit</td>
+<td>0.2</td>
+<td>1458</td>
+<td>1024.000000</td>
+<td>0.580170</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">205</th>
+<td>roa_logit</td>
+<td>0.3</td>
+<td>2185</td>
+<td>1301.000000</td>
+<td>0.737110</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>各年前 20% 名单合计包含 1,458 条企业年度记录。五特征模型覆盖 1,012 条亏损记录，单变量模型覆盖 1,024 条。这里汇总的是三个年度名单，不能把 1,458 称为互不重复的公司家数。</p>
+<p>随机参照计算同等规模随机抽取的期望覆盖。约 20% 的随机范围在平均意义上覆盖约 20% 的亏损；两个 Logit 的覆盖率均接近 58%。</p>
+<section id="排序表现与概率损失" class="level3">
+<h3 class="anchored" data-anchor-id="排序表现与概率损失">5.1 排序表现与概率损失</h3>
+<p>分别列出各年度 AUC，可避免把跨年份亏损比例差异也算作年度内排序能力。对数损失则对整个历史评价期的记录求平均。</p>
+<div id="97ad8ca2" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>history_auc <span class="op">=</span> annual_metrics.loc[</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    annual_metrics[<span class="st">"evaluation_stage"</span>].eq(<span class="st">"history_2023_2025"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>].pivot(index<span class="op">=</span><span class="st">"model"</span>, columns<span class="op">=</span><span class="st">"target_year"</span>, values<span class="op">=</span><span class="st">"auc"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>history_scores <span class="op">=</span> metrics.loc[</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    metrics[<span class="st">"evaluation_stage"</span>].eq(<span class="st">"history_2023_2025"</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>].set_index(<span class="st">"model"</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>result_table <span class="op">=</span> history_auc.join(history_scores[[<span class="st">"log_loss"</span>, <span class="st">"mean_prediction"</span>, <span class="st">"observed_rate"</span>]])</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>display(result_table.loc[[<span class="st">"constant"</span>, <span class="st">"roa_logit"</span>, <span class="st">"five_logit"</span>]])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">2023</th>
+<th data-quarto-table-cell-role="th">2024</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">log_loss</th>
+<th data-quarto-table-cell-role="th">mean_prediction</th>
+<th data-quarto-table-cell-role="th">observed_rate</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">constant</th>
+<td>0.500000</td>
+<td>0.500000</td>
+<td>0.500000</td>
+<td>0.595976</td>
+<td>0.134330</td>
+<td>0.242445</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">roa_logit</th>
+<td>0.834671</td>
+<td>0.865539</td>
+<td>0.889913</td>
+<td>0.452993</td>
+<td>0.158473</td>
+<td>0.242445</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">five_logit</th>
+<td>0.844189</td>
+<td>0.869928</td>
+<td>0.877886</td>
+<td>0.446132</td>
+<td>0.151572</td>
+<td>0.242445</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>两个 Logit 的年度 AUC 都高于 0.83。五特征模型在前两年略高、第三年略低，未形成一致的排序优势。其对数损失由单变量模型的约 0.453 降至 0.446，概率预测有小幅改善，但仍须检查概率具体偏在什么位置。</p>
+</section>
+<section id="概率分组检查" class="level3">
+<h3 class="anchored" data-anchor-id="概率分组检查">5.2 概率分组检查</h3>
+<p>将预测概率从低到高分成五组。分组边界由预测概率确定，相同概率不拆开；若存在重复分位点，实际组数可以少于五组。这里五特征模型恰好得到五组，每组 1,456 条记录。</p>
+<div id="838ad8b7" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>history_groups <span class="op">=</span> calibration.loc[</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    calibration[<span class="st">"evaluation_stage"</span>].eq(<span class="st">"history_2023_2025"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> calibration[<span class="st">"target_year"</span>].eq(<span class="st">"pooled"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> calibration[<span class="st">"model"</span>].eq(<span class="st">"five_logit"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>display(history_groups[[<span class="st">"group"</span>, <span class="st">"n"</span>, <span class="st">"losses"</span>, <span class="st">"mean_prediction"</span>, <span class="st">"observed_rate"</span>]])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">group</th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">losses</th>
+<th data-quarto-table-cell-role="th">mean_prediction</th>
+<th data-quarto-table-cell-role="th">observed_rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50</th>
+<td>1</td>
+<td>1456</td>
+<td>25</td>
+<td>0.037343</td>
+<td>0.017170</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">51</th>
+<td>2</td>
+<td>1456</td>
+<td>82</td>
+<td>0.077471</td>
+<td>0.056319</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">52</th>
+<td>3</td>
+<td>1456</td>
+<td>200</td>
+<td>0.112602</td>
+<td>0.137363</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">53</th>
+<td>4</td>
+<td>1456</td>
+<td>449</td>
+<td>0.160599</td>
+<td>0.308379</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">54</th>
+<td>5</td>
+<td>1456</td>
+<td>1009</td>
+<td>0.369843</td>
+<td>0.692995</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>最高概率组的平均预测为 37.0%，实际却有 1,009 / 1,456，约 69.3% 的记录亏损。第四组也由预测的 16.1% 对应到实际的 30.8%。模型把较多亏损记录排到了前面，但对这些组的风险水平估计偏低。</p>
+</section>
+</section>
+<section id="复现正文图表并核对共同来源" class="level2">
+<h2 class="anchored" data-anchor-id="复现正文图表并核对共同来源">6. 复现正文图表并核对共同来源</h2>
+<p>下面把本 Notebook 重新估计的概率与正文固定输出逐条比较，再核对名单和概率组。只有这些内容一致，才调用同一个绘图脚本生成正文图件。</p>
+<div id="093b3050" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 逐条核对概率，而不是只核对舍入后的几个统计量</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>saved_predictions <span class="op">=</span> pd.read_csv(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    ROOT <span class="op">/</span> <span class="st">"outputs/csmar_predictions.csv"</span>, dtype<span class="op">=</span>DTYPES,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    float_precision<span class="op">=</span><span class="st">"round_trip"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>saved_predictions <span class="op">=</span> saved_predictions.loc[</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    saved_predictions[<span class="st">"evaluation_stage"</span>].isin(evaluations)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>computed_predictions <span class="op">=</span> pd.concat([valid_pred, history_pred], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> [<span class="st">"company_id"</span>, <span class="st">"year"</span>]</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>saved_sorted <span class="op">=</span> saved_predictions.sort_values(key).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>computed_sorted <span class="op">=</span> computed_predictions.sort_values(key).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>pd.testing.assert_frame_equal(saved_sorted[key], computed_sorted[key])</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    saved_sorted[<span class="bu">list</span>(MODEL_COLUMNS.values())],</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    computed_sorted[<span class="bu">list</span>(MODEL_COLUMNS.values())], rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-12</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> filename, calculated, keys, values <span class="kw">in</span> [</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"csmar_coverage.csv"</span>, lists,</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>     [<span class="st">"evaluation_stage"</span>, <span class="st">"target_year"</span>, <span class="st">"model"</span>, <span class="st">"nominal_share"</span>],</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>     [<span class="st">"selected_n"</span>, <span class="st">"covered_losses"</span>, <span class="st">"coverage"</span>]),</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"csmar_calibration.csv"</span>, calibration,</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>     [<span class="st">"evaluation_stage"</span>, <span class="st">"target_year"</span>, <span class="st">"model"</span>, <span class="st">"group"</span>],</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>     [<span class="st">"n"</span>, <span class="st">"losses"</span>, <span class="st">"mean_prediction"</span>, <span class="st">"observed_rate"</span>]),</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    saved <span class="op">=</span> pd.read_csv(ROOT <span class="op">/</span> <span class="st">"outputs"</span> <span class="op">/</span> filename, float_precision<span class="op">=</span><span class="st">"round_trip"</span>)</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> saved.sort_values(keys).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> calculated.sort_values(keys).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    pd.testing.assert_frame_equal(a[keys], b[keys], check_dtype<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    np.testing.assert_allclose(a[values], b[values], rtol<span class="op">=</span><span class="dv">0</span>, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"概率、年度名单、概率分组均与正文固定输出一致。"</span>)</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>runpy.run_path(<span class="bu">str</span>(ROOT <span class="op">/</span> <span class="st">"scripts/plot_csmar.py"</span>), run_name<span class="op">=</span><span class="st">"__main__"</span>)</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="bu">str</span>(ROOT <span class="op">/</span> <span class="st">"figures/logit-csmar-history.png"</span>)))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>概率、年度名单、概率分组均与正文固定输出一致。
+已生成 logit-csmar-history.pdf / .svg / .png</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="saved-dsed-logit-csmar_files/figure-html/cell-12-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>左图比较跟踪规模与亏损覆盖。两条 Logit 曲线十分接近，均高于随机抽取参照。右图检查五特征模型的概率：第四组和第五组明显位于对角线上方，表示实际亏损比例高于预测。</p>
+<p>对跟踪工作而言，本例支持用预测结果安排分析次序；同时，ROA 单变量基准应保留，新增财务变量的价值须由同等工作量下的结果判断。若决策还依赖概率的具体大小，就需要进一步检查和更新概率模型。</p>
+</section>
+<section id="本次运行环境" class="level2">
+<h2 class="anchored" data-anchor-id="本次运行环境">7. 本次运行环境</h2>
+<p>以下版本信息由实际执行产生。完整数据字典、源数据身份、原尺度参数和固定设定分别在 <code>data/README-csmar.md</code>、<code>outputs/csmar_models.json</code> 与 <code>author/csmar-protocol.json</code> 中。</p>
+<div id="468ad43b" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sklearn</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>display(pd.Series({</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Python"</span>: platform.python_version(), <span class="st">"NumPy"</span>: np.__version__,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pandas"</span>: pd.__version__, <span class="st">"SciPy"</span>: scipy.__version__,</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"scikit-learn"</span>: sklearn.__version__, <span class="st">"statsmodels"</span>: statsmodels.__version__,</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Matplotlib"</span>: matplotlib.__version__,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>}, name<span class="op">=</span><span class="st">"version"</span>))</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>Python          3.12.14
+NumPy             2.3.5
+pandas            2.2.3
+SciPy            1.17.0
+scikit-learn      1.8.0
+statsmodels      0.15.0
+Matplotlib       3.10.8
+Name: version, dtype: object</code></pre>
+</div>
+</div>
+</section>
+<section id="课后练习年度与行业信息" class="level2">
+<h2 class="anchored" data-anchor-id="课后练习年度与行业信息">9. 课后练习：年度与行业信息</h2>
+<p>正文课后练习使用独立的 <code>data/csmar_loss_exercise.csv</code>。其五项特征与结果变量沿用本案例，另含行业编码与固定企业划分 <code>exercise_split</code>。题目比较五特征基准、年度、行业、年度与行业主项，以及进一步加入交互项的设定。</p>
+<p>练习仅取统一行业标准下的特征年度 2012–2021 年，考察已有年份内的留出企业；它使用单独的划分，不能直接引用前面的跨年度指标。数据来源、字段与划分见 <a href="../../../dsed-companion/logit/data/README-group-exercise.md">习题数据说明</a>，完整题干见章稿“课后练习”。交互部分需检查分组数量与估计是否存在有限解。</p>
+<p>本单元只提供练习入口；扩展模型尚未估计，不含答案。前面的 12 个代码单元及其真实输出保持 v7 原样。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lianxhcn\.github\.io\/FinEco\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../notebooks/dsed-book/logit/dsed-logit-csmar.html" class="pagination-link" aria-label="上市公司亏损预测">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">上市公司亏损预测</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../lectures/dsed-book/tree-model.html" class="pagination-link" aria-label="第 13 章 树模型与集成学习">
+        <span class="nav-page-text">第 13 章 树模型与集成学习</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>LN429 · 中山大学岭南学院</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/lianxhcn/FinEco/blob/main/notebooks/dsed-book/logit/saved-dsed-logit-csmar.ipynb" class="toc-action"><i class="bi bi-github"></i>编辑该页面</a></li><li><a href="https://github.com/lianxhcn/FinEco/issues/new" class="toc-action"><i class="bi empty"></i>反馈问题</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://www.lianxh.cn">连享会</a> · Quarto Book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,13 @@
+---
+title: "# 双重差分与合成控制：案例与代码 {.unnumbered}"
+number-sections: false
+toc: false
+---
+
+[返回本章正文](../../../lectures/dsed-book/panel-causal.html)
+
+::: {.dsed-case-index}
+- [双重差分实验](did-replenish.html)
+- [合成与回归控制](dsed-causal-foundations-scm-replenish.html)
+- [合成控制适配版](dsed-causal-foundations-scm-replenish-portable-v1.html)
+:::

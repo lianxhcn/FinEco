@@ -1,0 +1,12 @@
+---
+title: "# Logit 回归：案例与代码 {.unnumbered}"
+number-sections: false
+toc: false
+---
+
+[返回本章正文](../../../lectures/dsed-book/logit.html)
+
+::: {.dsed-case-index}
+- [上市公司亏损预测](dsed-logit-csmar.html)
+- [Logit 保存的运行结果](saved-dsed-logit-csmar.html)
+:::
