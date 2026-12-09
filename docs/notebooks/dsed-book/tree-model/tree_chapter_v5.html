@@ -4297,7 +4297,7 @@ validation         2020           2164
 <li>在同一评价批上比较 RMSE 与 MAE，分别报告记录平均和小区平均，核查一个小区的记录数及误差。例如按楼龄分层查看各组误差，并同时报告每组记录数。说明哪种安排更接近对新小区估价，以及在什么小区仍缺少证据。</li>
 </ol>
 <p>交入样和划分清单、共同误差表、可复查代码以及一页给业务方的建议。说明一个会改变采用建议的检查。实做时可先用较少小区试通流程，再固定正式分析口径。</p>
-<div id="ex12-housing-input" class="cell">
+<div id="ex12-housing-input" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -4349,6 +4349,12 @@ validation         2020           2164
 <span id="cb37-49"><a href="#cb37-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"输入身份："</span>, HOUSING_INPUT)</span>
 <span id="cb37-50"><a href="#cb37-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"输入行数："</span>, <span class="bu">len</span>(housing))</span>
 <span id="cb37-51"><a href="#cb37-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(housing[<span class="st">"object_type"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>).to_string())</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>输入身份： constructed
+输入行数： 1200
+object_type
+数字室厅格式    1200</code></pre>
+</div>
 </div>
 </section>
 <section id="第-13-题-从-roa-点预测到亏损风险" class="level3">
@@ -4373,18 +4379,18 @@ validation         2020           2164
 </ol>
 <p>各题可独立完成。下一年预测键由下一个输入单元读取。下方已有单元仅核对材料和冻结基线，拓展估计应另存至自己的工作副本。</p>
 <div id="1ea39439" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T08:32:00.294808Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T08:32:00.294808Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T08:32:00.427331Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T08:32:00.427331Z&quot;}}" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>keys_next <span class="op">=</span> pd.read_csv(RESULTS <span class="op">/</span> <span class="st">"benchmark_keys.csv"</span>, dtype<span class="op">=</span>{<span class="st">"firm_id"</span>: <span class="st">"string"</span>})</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>task_data <span class="op">=</span> keys_next.merge(data, on<span class="op">=</span>ids, how<span class="op">=</span><span class="st">"left"</span>, validate<span class="op">=</span><span class="st">"one_to_one"</span>)</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(task_data) <span class="op">==</span> <span class="dv">29561</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> task_data[FEATURES <span class="op">+</span> [<span class="st">"roa_next"</span>, <span class="st">"loss_next"</span>]].notna().<span class="bu">all</span>().<span class="bu">all</span>()</span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> task_data[<span class="st">"loss_next"</span>].eq(task_data[<span class="st">"roa_next"</span>].lt(<span class="dv">0</span>)).<span class="bu">all</span>()</span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"第 9–10 题共同键和样本量"</span>)</span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(task_data.groupby(<span class="st">"split"</span>)[<span class="st">"target_year"</span>].agg([<span class="st">"min"</span>, <span class="st">"max"</span>, <span class="st">"size"</span>]))</span>
-<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> task_name <span class="kw">in</span> (<span class="st">"regression"</span>, <span class="st">"classification"</span>):</span>
-<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    baseline <span class="op">=</span> history.query(<span class="st">"task == @task_name and model == 'forest'"</span>)</span>
-<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">len</span>(baseline) <span class="op">==</span> <span class="dv">7280</span></span>
-<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>    expected_keys <span class="op">=</span> task_data.loc[task_data[<span class="st">"target_year"</span>].between(<span class="dv">2023</span>, <span class="dv">2025</span>), ids]</span>
-<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">len</span>(expected_keys.merge(baseline[ids], on<span class="op">=</span>ids, validate<span class="op">=</span><span class="st">"one_to_one"</span>)) <span class="op">==</span> <span class="dv">7280</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>keys_next <span class="op">=</span> pd.read_csv(RESULTS <span class="op">/</span> <span class="st">"benchmark_keys.csv"</span>, dtype<span class="op">=</span>{<span class="st">"firm_id"</span>: <span class="st">"string"</span>})</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>task_data <span class="op">=</span> keys_next.merge(data, on<span class="op">=</span>ids, how<span class="op">=</span><span class="st">"left"</span>, validate<span class="op">=</span><span class="st">"one_to_one"</span>)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(task_data) <span class="op">==</span> <span class="dv">29561</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> task_data[FEATURES <span class="op">+</span> [<span class="st">"roa_next"</span>, <span class="st">"loss_next"</span>]].notna().<span class="bu">all</span>().<span class="bu">all</span>()</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> task_data[<span class="st">"loss_next"</span>].eq(task_data[<span class="st">"roa_next"</span>].lt(<span class="dv">0</span>)).<span class="bu">all</span>()</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"第 9–10 题共同键和样本量"</span>)</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(task_data.groupby(<span class="st">"split"</span>)[<span class="st">"target_year"</span>].agg([<span class="st">"min"</span>, <span class="st">"max"</span>, <span class="st">"size"</span>]))</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> task_name <span class="kw">in</span> (<span class="st">"regression"</span>, <span class="st">"classification"</span>):</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>    baseline <span class="op">=</span> history.query(<span class="st">"task == @task_name and model == 'forest'"</span>)</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">len</span>(baseline) <span class="op">==</span> <span class="dv">7280</span></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>    expected_keys <span class="op">=</span> task_data.loc[task_data[<span class="st">"target_year"</span>].between(<span class="dv">2023</span>, <span class="dv">2025</span>), ids]</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">len</span>(expected_keys.merge(baseline[ids], on<span class="op">=</span>ids, validate<span class="op">=</span><span class="st">"one_to_one"</span>)) <span class="op">==</span> <span class="dv">7280</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>第 9–10 题共同键和样本量
                     min   max   size

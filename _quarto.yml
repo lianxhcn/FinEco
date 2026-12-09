@@ -2,6 +2,9 @@ project:
   type: book
   output-dir: docs
   resources:
+    - "notebooks/dsed-book/causal-basics/dsed-causal-foundations-controls.ipynb"
+    - "notebooks/dsed-book/causal-basics/dsed-causal-foundations-rdd-optional.ipynb"
+    - "notebooks/dsed-book/logit/dsed-logit-csmar.ipynb"
     - "dsed-companion/causal-basics/notebooks/abtest/dsed-causal-foundations-abtest.ipynb"
     - "dsed-companion/causal-basics/notebooks/controls/dsed-causal-foundations-controls.ipynb"
     - "dsed-companion/causal-basics/notebooks/decision/dsed-causal-foundations-decision.ipynb"

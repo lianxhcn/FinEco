@@ -14,6 +14,28 @@ table { font-size:.92rem; }
 .callout { margin:1.5rem 0; }
 @media print { .course-actions { display:none; } }
 
+/* Prompt floats contain prose and lists. */
+main .co-prompt,
+main figure.quarto-float-prm,
+main figure.quarto-float-prm > :is(figcaption, div, p) {
+  text-align: left;
+}
+
+/* Center figures, tables and captions within the reading column. */
+main table {
+  margin-inline: auto;
+}
+main .quarto-figure > figure:not(.quarto-float-prm, .quarto-float-tbl),
+main figure:not(.quarto-float-prm) > figcaption,
+main table > caption {
+  text-align: center;
+}
+main .cell-output-display > img,
+main .cell-output-display p > img:only-child {
+  display: block;
+  margin-inline: auto;
+}
+
 /* Part headings remain distinct from ordinary chapter links. */
 #quarto-sidebar .sidebar-item-section > .sidebar-item-container > .sidebar-item-text {
   font-weight: 700;
