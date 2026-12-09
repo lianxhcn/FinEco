@@ -56,6 +56,29 @@ main .cell-output-display p > img:only-child {
 }
 
 /* Keep long formulas inside their own horizontal scroll area. */
+.book-equation {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr) 4em;
+  align-items: center;
+}
+.book-equation-body {
+  grid-column: 2;
+  overflow-x: auto;
+  padding-block: .15em;
+}
+.book-equation-body > math {
+  min-inline-size: max-content;
+}
+.book-equation-number {
+  grid-column: 3;
+  justify-self: end;
+  font-family: math, serif;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .book-equation { grid-template-columns: 0 minmax(0, 1fr) 4em; }
+}
+
 .math.display {
   display: block;
   max-width: 100%;
