@@ -1,0 +1,874 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX in this directory.
+% FinEco, 10.3-10.7, classroom version 2026-12-16. Book snapshot c3ebea5.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\usepackage{booktabs,tabularx}
+
+\newcommand{\deckCJKfont}[2][]{%
+  \setCJKsansfont[#1]{#2}%
+  \setCJKmonofont[#1]{#2}%
+}
+\IfFontExistsTF{Microsoft YaHei}{
+  \deckCJKfont{Microsoft YaHei}
+}{
+  \IfFontExistsTF{Noto Sans CJK SC}{
+    \deckCJKfont{Noto Sans CJK SC}
+  }{
+    \deckCJKfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  }
+}
+
+\definecolor{FinNavy}{HTML}{172C49}
+\definecolor{FinInk}{HTML}{172536}
+\definecolor{FinMuted}{HTML}{465A6E}
+\definecolor{FinLink}{HTML}{164476}
+\definecolor{FinOchre}{HTML}{DBAB2D}
+\definecolor{FinTeal}{HTML}{056960}
+\definecolor{FinMint}{HTML}{E6F3EF}
+\definecolor{FinCoverAccent}{HTML}{8BDBC9}
+
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamercolor{normal text}{fg=FinInk,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=FinNavy}
+\setbeamercolor{footline}{fg=FinMuted,bg=white}
+\setbeamercolor{structure}{fg=FinTeal}
+\setbeamercolor{block title}{fg=FinTeal,bg=FinMint}
+\setbeamercolor{block body}{fg=FinInk,bg=FinMint}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\small}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{navigation symbols}{}
+\graphicspath{{figures/}{../../lectures/dsed-book/figures/panel-causal/}}
+\linespread{1.12}
+
+\newcommand{\bookurl}{https://lianxhcn.github.io/FinEco/lectures/dsed-book/panel-causal.html}
+\newcommand{\booklink}[2]{%
+  \href{\bookurl\##1}{\textcolor{FinLink}{#2}}%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=8mm,rightskip=8mm,ht=8.2mm,dp=4.5mm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \vskip1.7mm%
+}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.7mm,dp=2.4mm]{footline}
+    \hbox to \paperwidth{\hfil\usebeamerfont{footline}%
+      \insertframenumber\;/\;\inserttotalframenumber\hskip8mm}%
+  \end{beamercolorbox}%
+}
+
+\newcommand{\slidetitle}{}
+\newcommand{\booksubsection}[2]{%
+  \subsection{#1 #2}%
+  \renewcommand{\slidetitle}{#1\enspace #2}%
+}
+\newcommand{\topic}[1]{{\large\bfseries\color{FinNavy}#1\par}\vspace{1.8mm}}
+\newcommand{\exhibit}[3]{\topic{\booklink{#1}{#2}\quad #3}}
+\newcommand{\linkedtopic}[2]{\topic{\booklink{#1}{#2}}}
+\newcommand{\contextline}[1]{\noindent\textcolor{FinMuted}{#1}\par\medskip}
+\newcommand{\valuetext}[1]{\textcolor{FinTeal}{\bfseries #1}}
+\newcommand{\tableformat}{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{6pt}}
+\newcommand{\tablecomment}[1]{\par\medskip{\small #1\par}}
+\newcommand{\counterfactualcell}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{1.5pt}%
+  \colorbox{FinOchre}{%
+    \makebox[\dimexpr\linewidth-2\fboxsep\relax][r]{\strut\color{FinInk}$#1$}%
+  }%
+  \endgroup
+}
+\newcommand{\readfigure}[2]{%
+  {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par}%
+}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% A linked label points to the book equation. The page footer is numeric only.
+\newcommand{\eqsource}[2]{{\small\mdseries\booklink{#1}{式 (#2)}}}
+\newcommand{\lab}[2]{\href{https://lianxhcn.github.io/FinEco/notebooks/dsed-book/panel-causal/#1.html}{\textcolor{FinLink}{#2}}}
+\newcommand{\markcf}[1]{\begingroup\setlength{\fboxsep}{2.1pt}\colorbox{FinOchre}{\strut\textcolor{FinInk}{#1}}\endgroup}
+\newcommand{\emphline}[1]{\par\medskip\noindent\textbf{\color{FinTeal}#1}\par}
+\newcommand{\tightmath}{\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\subhead}[1]{\par\noindent\textbf{\color{FinNavy}#1}\par\smallskip}
+\newcommand{\twopanes}[2]{%
+  \begin{columns}[T,onlytextwidth]%
+    \begin{column}{.48\textwidth}#1\end{column}%
+    \begin{column}{.48\textwidth}#2\end{column}%
+  \end{columns}}
+\newcommand{\withfigure}[3]{%
+  \begin{columns}[c,onlytextwidth]%
+    \begin{column}{#1\textwidth}%
+      \readfigure{55mm}{#2}%
+    \end{column}%
+    \begin{column}{\dimexpr .975\textwidth-#1\textwidth\relax}\small #3\end{column}%
+  \end{columns}}
+
+\title{第 10 章 合成控制法 (SCM)}
+\author{连玉君}
+\hypersetup{
+  pdfsubject={金融计量经济学，FinEco 第 10 章课堂幻灯片},
+  pdfborder={0 0 0},
+  bookmarksopen=true
+}
+
+\begin{document}
+
+{
+\setbeamercolor{background canvas}{bg=FinNavy}
+\begin{frame}[plain,t]
+  \vspace*{10mm}
+  {\large\color{FinCoverAccent} 金融计量经济学 \quad LN429\par}
+  \vspace{6mm}
+  {\Large\color{white} 第 10 章\quad 下篇\quad 10.3–10.7\par}
+  \vspace{1mm}
+  {\fontsize{30}{36}\selectfont\bfseries\color{white} 合成控制法 (SCM)\par}
+  \vspace{3mm}
+  {\color{FinCoverAccent}\rule{24mm}{1pt}\par}
+  \vspace{3mm}
+  {\normalsize\color{white} 单店反事实、回归控制与安慰剂检验\par}
+  \vfill
+  {\small\color{white} 连玉君 \quad 中山大学岭南学院\par}
+  \vspace{6mm}
+\end{frame}
+}
+
+\section{10.3 合成控制法 (SCM)}
+\booksubsection{10.3.1}{单店反事实}
+
+% 2
+\begin{frame}[t]{\slidetitle}
+  \topic{如果只关心 1 号店，该跟谁比？}
+  \contextline{在自动补货的模拟案例中，100 家店有 40 家于 2025 年 1 月上线。新系统还配套调整了订货规则并培训员工。其余 60 家店全年沿用旧方案。}
+  \textbf{1 号店是首批试点之一。} 它在 2025 年 1 月的缺货率是 10.81\%。如果当月仍按旧方案补货，缺货率会是多少？
+  \par\medskip
+  一家对照店的平均缺货率可能和它接近，另一家店的旺季波动却更像它。能否把这些店的同期结果组合起来？
+  \begin{block}{合成控制法 (Synthetic Control Method，SCM)}
+  先用上线前的记录确定各家对照店的权重，再把它们当月的缺货率加权平均，估计 1 号店当月未上线时的结果。
+  \end{block}
+\end{frame}
+
+% 3
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-common-task}{用哪些月份决定权重？}
+  \contextline{41 至 100 号店都未上线。这 60 家候选对照店构成供体库 (donor pool)。}
+  \tableformat\small
+  \begin{tabularx}{\textwidth}{@{}lccL@{}}
+  \toprule
+  时段 & 月份 & 月数 & 1 号店的实际记录用来做什么\\
+  \midrule
+  上线前 (Pre) & 2021-01 至 2024-12 & 48 & 确定供体权重，检查事前拟合\\
+  上线后 (Post) & 2025-01 至 2025-12 & 12 & 与同月合成缺货率相减，估计效果\\
+  \bottomrule
+  \end{tabularx}
+  \medskip
+  \subhead{把 1 号店 2025 年 1 月的记录先遮住}
+  此时仍能看到 60 家供体在 1 月的实际缺货率。只要权重已经确定，就能算出合成值。若看过试点店的事后结果再挑权重，估计差距就会受选取过程影响。
+\end{frame}
+\booksubsection{10.3.2}{模型与权重约束}
+
+% 4
+\begin{frame}[t]{\slidetitle}
+  \topic{48 个月要估多少套权重？\hfill \eqsource{eq-scm-pre-relations}{10.10}}
+  \contextline{用 $Y_{j,m}$ 表示门店 $j$ 在月份 $m$ 的缺货率。$m_{1}$ 到 $m_{48}$ 是连续 48 个上线前月份。}
+  \small\tightmath
+  \[
+   \begin{aligned}
+   Y^{\mathrm{Pre}}_{1,m_{1}}&=w_{41}Y^{\mathrm{Pre}}_{41,m_{1}}+\cdots+w_{100}Y^{\mathrm{Pre}}_{100,m_{1}}+e_{m_{1}},\\
+   Y^{\mathrm{Pre}}_{1,m_{2}}&=w_{41}Y^{\mathrm{Pre}}_{41,m_{2}}+\cdots+w_{100}Y^{\mathrm{Pre}}_{100,m_{2}}+e_{m_{2}},\\[-2pt]
+   &\ \vdots\\[-2pt]
+   Y^{\mathrm{Pre}}_{1,m_{48}}&=w_{41}Y^{\mathrm{Pre}}_{41,m_{48}}+\cdots+w_{100}Y^{\mathrm{Pre}}_{100,m_{48}}+e_{m_{48}}.
+   \end{aligned}
+  \]
+  \textbf{横着读。} 每行只用同一个月的记录。月度误差 $e_{m}$ 是实际值与加权值的差。\par\medskip
+  \textbf{竖着读。} 供体 $j$ 的权重 $w_{j}$ 跨月不变。48 个月共同决定一套 60 个权重。
+\end{frame}
+
+% 5
+\begin{frame}[t]{\slidetitle}
+  \topic{哪些组合可以作为合成对照？\hfill \eqsource{eq-scm-constraints}{10.11}}
+  \textcolor{FinMuted}{经典 SCM 把一家供体的权重解释为它在合成对照中所占的份额。}
+  \tightmath
+  \[
+   w_{j}\geq 0,\qquad
+   w_{41}+w_{42}+\cdots+w_{100}=1.
+  \]
+  若 44 号店的权重为 0.3，它就占 30\%。每月合成值都在供体的极值之间。
+  \[
+   \min_{j}Y_{j,m}\ \leq\
+   \sum_{j=41}^{100} w_{j}Y_{j,m}
+   \ \leq\ \max_{j}Y_{j,m}.
+  \]
+  \begin{block}{如果 1 号店在某月高于所有供体}
+  即使把全部权重给当月缺货率最高的店，合成值也达不到 1 号店的水平。
+  \end{block}
+\end{frame}
+
+% 6
+\begin{frame}[t]{\slidetitle}
+  \topic{如何从可行的组合中选出一组？\hfill \eqsource{eq-scm-fit}{10.12}}
+  \textcolor{FinMuted}{先算每月的实际值与加权值之差。在非负且权重之和为 1 的约束下，选择使 48 个月误差平方和最小的权重向量 $\widehat{\boldsymbol w}$。}
+  \tightmath
+  \[
+   \widehat{\boldsymbol w}
+   =\arg\min_{\boldsymbol w}\sum_{k=1}^{48}
+   \left(Y^{\mathrm{Pre}}_{1,m_{k}}-
+   \textcolor{FinTeal}{\sum_{j=41}^{100}w_{j}Y^{\mathrm{Pre}}_{j,m_{k}}}\right)^{2}.
+  \]
+  \twopanes{
+    \subhead{内层按供体求和}
+    固定月份 $m_{k}$。绿色部分把 60 家供体的同期结果加权合成一个预测值。
+  }{
+    \subhead{外层按月份求和}
+    固定一组候选权重。把每月的误差平方相加，每个月都按相同标准计入。
+  }
+  \tablecomment{48 个月要估 60 个权重。不同组合的拟合可能很接近，需用留出月份检查预测。}
+\end{frame}
+
+% 7
+\begin{frame}[t]{\slidetitle}
+  \topic{同一组权重，前后两种用途\hfill \eqsource{eq-scm-pre-fit}{10.13}\enspace \eqsource{eq-scm-counterfactual}{10.14}}
+  \contextline{用 $\widehat w_{j}$ 表示供体 $j$ 在上线前估得的权重。下标 1 表示 1 号店，括号中的 0 表示未上线。}
+  \twopanes{
+    \subhead{上线前，核对拟合结果}
+    \small\tightmath
+    \[
+     \widehat Y^{\mathrm{Pre}}_{1,m}(0)
+     =\sum_{j=41}^{100}\widehat w_{j}Y^{\mathrm{Pre}}_{j,m}.
+    \]
+    1 号店尚未上线，可以直接核对各月拟合值与实际缺货率相差多少。
+  }{
+    \subhead{上线后，预测反事实}
+    \small\tightmath
+    \[
+     \widehat Y^{\mathrm{Post}}_{1,m}(0)
+     =\sum_{j=41}^{100}\widehat w_{j}Y^{\mathrm{Post}}_{j,m}.
+    \]
+    1 号店已上线。若它仍按旧方案补货，缺货率会是多少？这个结果只能估计。
+  }
+  \emphline{从左式到右式，换成了供体在新月份的缺货率，权重保持不变。}
+\end{frame}
+
+% 8
+\begin{frame}[t]{\slidetitle}
+  \topic{什么时候能把差距解释为上线效果？\hfill \eqsource{eq-scm-effect}{10.15}}
+  \contextline{1 号店上线后，实际缺货率减去合成缺货率，得到月份 $m$ 的效果估计。}
+  \tightmath
+  \[
+   \widehat\tau^{\mathrm{Post}}_{1,m}
+   =Y^{\mathrm{Post}}_{1,m}-\widehat Y^{\mathrm{Post}}_{1,m}(0).
+  \]
+  \subhead{条件一　原有组合关系能够延续}
+  若各店共同遇到配送延迟，原来的组合仍应反映 1 号店在旧安排下会受到的影响。若只有 1 号店更换了供应商，差距也会包含这一变化。
+  \par\medskip
+  \subhead{条件二　供体不受试点影响}
+  若试点店优先获得配送车辆，供体店的缺货率可能被推高。用它们构造反事实，就可能高估试点店的改善。
+\end{frame}
+
+% 9
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-scm-donor-weights}{图 10.5}{从候选供体到加权合成}
+  \withfigure{.48}{fig-scm-donor-weights-v5.png}{
+    \subhead{上图看合成路径}
+    黑线是 1 号店，橙色虚线是合成结果。绿色线代表权重为正的供体，浅灰线代表其余候选店。\par\medskip
+    \subhead{下图看每家店占多少}
+    60 家店中有 11 家获得正权重。44 号店约占 35.5\%，76 号店占 15.0\%，61 号店占 12.8\%。\par\medskip
+    进入 2025 年的蓝色区域后，仍使用这组权重。
+  }
+\end{frame}
+
+% 10
+\begin{frame}[t]{\slidetitle}
+  \topic{同一场需求冲击，门店的反应会一样吗？\hfill \eqsource{eq-scm-factor-motivation}{10.16}}
+  \contextline{Abadie 等 (2010) 用因子模型解释为什么可以根据较长的历史寻找供体组合。以下 $Y^{N}_{it}$ 对应本章未处理结果 $Y_{it}(0)$。}
+  \tightmath
+  \[
+   Y^{N}_{it}=\delta_{t}+\theta_{t}Z_{i}
+    +\boldsymbol f_{t}^{\prime}\boldsymbol\mu_{i}+\varepsilon_{it}.
+  \]
+  \small
+  \textbf{共同的部分。} $\delta_{t}$ 表示各店共同的时间变化。$Z_{i}$ 表示门店特征，$\theta_{t}$ 允许这些特征的作用随时间改变。$\varepsilon_{it}$ 表示暂时冲击。
+  \par\medskip
+  \textbf{同一冲击，不同反应。} $\boldsymbol f_{t}$ 表示未观测的共同因子，$\boldsymbol\mu_{i}$ 表示各店的因子载荷。例如，节日需求上升，商圈店的反应可能比社区店更强。
+  \par\medskip
+  历史走势有助于找到对共同冲击反应相近的组合。本例直接估计供体权重，没有单独估计因子或载荷。
+\end{frame}
+\booksubsection{10.3.3}{权重估计}
+
+% 11
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-scm-wide-a}{表 10.7 (a)}{实际结果与前六家供体}
+  \contextline{将\booklink{tbl-did-records}{表 10.2} 按月份排成行，横向比较各店同月的缺货率。}
+  \tableformat\small\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}lrcRRRRRR@{}}
+  \toprule
+  月份 & 1 号实际 & 时段 & 44 号 & 76 号 & 61 号 & 57 号 & 58 号 & 77 号\\
+  \midrule
+  2024-11 & 11.77 & Pre & 13.08 & 10.91 & 8.82 & 10.96 & 11.97 & 13.55\\
+  2024-12 & 11.82 & Pre & 12.82 & 10.86 & 8.99 & 10.88 & 11.91 & 13.34\\
+  \textbf{2025-01} & \textbf{10.81} & \textbf{Post} & \textbf{12.32} & \textbf{11.38} & \textbf{8.97} & \textbf{10.81} & \textbf{11.77} & \textbf{13.76}\\
+  \textbf{2025-02} & \textbf{10.52} & \textbf{Post} & \textbf{12.79} & \textbf{11.66} & \textbf{9.37} & \textbf{10.79} & \textbf{12.59} & \textbf{14.55}\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{单位为百分比。粗体为上线后月份，供体按权重由大到小排列。}
+  \medskip
+  先读 2025 年 1 月。44 号店为 12.32\%，76 号店为 11.38\%。它们如何进入合成值？
+\end{frame}
+
+% 12
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-scm-wide-b}{表 10.7 (b)}{其余五家供体、合成值与差距}
+  \contextline{仍按月份横向读。\booklink{tbl-scm-wide}{表 10.7} 的两部分合在一起，列齐了 11 家正权重供体。}
+  \tableformat\small\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}lRRRRRrr@{}}
+  \toprule
+  月份 & 64 号 & 60 号 & 63 号 & 52 号 & 62 号 & 1 号合成 & 实际减合成\\
+  \midrule
+  2024-11 & 11.03 & 10.39 & 9.16 & 8.57 & 7.85 & 11.52 & $+0.26$\\
+  2024-12 & 10.42 & 10.82 & 9.44 & 8.43 & 8.36 & 11.41 & $+0.41$\\
+  \textbf{2025-01} & \textbf{10.88} & \textbf{10.89} & \textbf{8.93} & \textbf{8.05} & \textbf{8.33} & \markcf{\textbf{11.33}} & $\mathbf{-0.52}$\\
+  \textbf{2025-02} & \textbf{10.56} & \textbf{10.94} & \textbf{8.93} & \textbf{8.47} & \textbf{8.96} & \markcf{\textbf{11.69}} & $\mathbf{-1.16}$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{黄色格是上线后的反事实预测。其上两格是事前拟合值。缺货率用百分比表示，最后一列是按未舍入值计算的差距，单位为百分点。}
+  \medskip
+  12 月的实际值 11.82\% 参与了估权。次年 1 月的实际值 10.81\% 只用于计算最后一列。
+\end{frame}
+
+% 13
+\begin{frame}[t]{\slidetitle}
+  \topic{哪一步用到 1 号店上线后的实际值？}
+  \contextline{矩阵 \texttt{X} 有 60 行、60 列。行是月份，列是供体。\texttt{y} 是 1 号店这 60 个月的实际结果。下列三步对应\lab{dsed-causal-foundations-scm-replenish}{合成控制实验}。}
+  \subhead{1\quad 用 48 个事前月份估计权重}
+  {\ttfamily\small w\_scm = scm\_weights(Xpre, ypre)}\par
+  \small \texttt{Xpre} 有 48 行、60 列，\texttt{ypre} 只含这 48 个月的结果。\par\medskip
+  \subhead{2\quad 用同一组权重计算 60 个月的合成值}
+  {\ttfamily cf\_scm = X @ w\_scm}\par\medskip
+  \subhead{3\quad 各月实际值减去合成值}
+  {\ttfamily gap\_scm = y - cf\_scm}\par
+  到第三步，才用到 1 号店在 2025 年的实际值。
+\end{frame}
+\booksubsection{10.3.4}{反事实预测与效果估计}
+
+% 14
+\begin{frame}[t]{\slidetitle}
+  \topic{1 号店 1 月的缺货率降低了多少？\hfill \eqsource{eq-scm-january-cf}{10.17}\enspace \eqsource{eq-scm-january-effect}{10.18}}
+  \contextline{记 $m$ 为 2025 年 1 月。按\booklink{fig-scm-donor-weights}{图 10.5} 的顺序，代入\booklink{tbl-scm-wide}{表 10.7} 的当月缺货率。}
+  \tightmath
+  \[
+   \begin{aligned}
+   \widehat Y_{1,m}(0)&=\widehat w_{44}Y_{44,m}+\widehat w_{76}Y_{76,m}
+   +\cdots+\widehat w_{62}Y_{62,m}\\
+   &\approx 0.355\times12.32+0.150\times11.38+\cdots+0.012\times8.33\\
+   &\approx 11.33.
+   \end{aligned}
+  \]
+  \small 合成值按全部 11 家店的未舍入权重和缺货率计算。1 号店当月实际缺货率为 10.81\%，所以
+  \[
+   \widehat\tau_{1,m}=Y_{1,m}-\widehat Y_{1,m}(0)
+   \approx10.81-11.33=\textcolor{FinTeal}{\mathbf{-0.52}}.
+  \]
+  负号表示实际缺货率比估计的未上线结果低约 0.52 个百分点。
+\end{frame}
+
+% 15
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-scm-classic-result}{图 10.6}{1 号店的经典 SCM 结果}
+  \readfigure{44mm}{fig-scm-classic-result-times-v3.png}
+  \smallskip
+  \small 左图是缺货率，右图是实际值减去合成值。蓝色区域为 2025 年。1 号店全年实际均值为 9.94\%，合成均值为 11.65\%，12 个月的平均差距为 \valuetext{$-1.71$ 个百分点}。
+\end{frame}
+
+% 16
+\begin{frame}[t]{\slidetitle}
+  \topic{怎样概括 48 个月的拟合误差？\hfill \eqsource{eq-scm-rmse}{10.19}}
+  \contextline{均方根误差 (Root Mean Squared Error，RMSE) 先对各月误差平方，求平均，再开平方。正负误差不会相互抵消，单位仍是百分点。}
+  \tightmath
+  \[
+   \mathrm{RMSE}_{1,\mathrm{Pre}}=
+   \sqrt{\frac{1}{48}\sum_{k=1}^{48}
+   \left[Y^{\mathrm{Pre}}_{1,m_{k}}-\widehat Y^{\mathrm{Pre}}_{1,m_{k}}(0)\right]^{2}}.
+  \]
+  \small
+  \twopanes{
+    \subhead{上线前 48 个月，约 0.21}
+    未上线结果可以观测。RMSE 衡量模型对参与估权的历史数据拟合得怎样。
+  }{
+    \subhead{上线后 12 个月，约 1.78}
+    实际值与合成值的距离增大。上线效果、其他冲击或预测误差都可能使它增大。
+  }
+  \tablecomment{RMSE 不保留方向。要判断实际缺货率更高还是更低，回看\booklink{fig-scm-classic-result}{图 10.6} 右图的带符号差距。}
+\end{frame}
+
+\section{10.4 回归控制法 (RCM)}
+\booksubsection{10.4.1}{供体的支持范围}
+
+% 17
+\begin{frame}[t]{\slidetitle}
+  \topic{把 1 号店的缺货率整体提高，合成值能跟上吗？\hfill \eqsource{eq-scm-shift-demo}{10.20}}
+  \textcolor{FinMuted}{构造一家更容易缺货的示例店。把 1 号店每个月的缺货率都提高 5 个百分点，60 家供体的记录保持原样。星号表示新构造的序列。}
+  \tightmath
+  \[
+   Y^{*}_{1,m}=Y_{1,m}+5.
+  \]
+  \twopanes{
+    \subhead{先比较上线前的均值}
+    示例店为 \valuetext{14.99\%}。先对每家供体求均值，最高的一家也只有 12.98\%。
+  }{
+    \subhead{再逐月比较}
+    示例店连续 48 个月高于当月所有供体。经典 SCM 每月都会低估它。
+  }
+  \tablecomment{即使每个月都在供体范围内，也未必有同一套权重能匹配所有月份。这个教学构造不改动原数据，也不计入 40 家店的平均结果。}
+\end{frame}
+\booksubsection{10.4.2}{回归控制模型}
+
+% 18
+\begin{frame}[t]{\slidetitle}
+  \topic{允许有一个截距，会改变什么？\hfill \eqsource{eq-scm-regression}{10.21}}
+  \textcolor{FinMuted}{回到原始 1 号店。回归控制法 (Regression Control Method，RCM) 用其他门店的同期缺货率解释它的缺货率。先用上线前的月份估计}
+  \tightmath
+  \[
+   Y_{1,m}=a+b_{41}Y_{41,m}+b_{42}Y_{42,m}
+   +\cdots+b_{100}Y_{100,m}+u_{m}.
+  \]
+  \small $a$ 为截距，$b_{j}$ 为供体 $j$ 的系数，$u_{m}$ 为误差项。将 2025 年各供体同月的结果代入即可预测。
+  \par\medskip
+  \tableformat\renewcommand{\arraystretch}{1.11}
+  \begin{tabularx}{\textwidth}{@{}Lccc@{}}
+  \toprule
+  方法 & 单独估计截距 & 系数可为负 & 系数之和\\
+  \midrule
+  经典 SCM & 否 & 否 & 等于 1\\
+  回归控制 & 是 & 是 & 不限\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{第 9 章的回归调整用本店的面积、店龄等事前特征。这里用其他店的同期结果。}
+\end{frame}
+\booksubsection{10.4.3}{Lasso 回归简介}
+
+% 19
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-lasso-introduction}{只有 48 个月，怎样估计 61 个参数？}
+  \contextline{每个月提供一条观测。60 家供体对应 60 个系数，再加一个截距，普通最小二乘无法唯一确定这 61 个参数。}
+  \subhead{Lasso 回归如何限制模型的复杂度？}
+  \small Lasso (Least Absolute Shrinkage and Selection Operator) 在拟合误差之外，对供体系数的绝对值之和施加惩罚。惩罚越强，系数通常越接近零，有些会恰好等于零。
+  \par\medskip
+  \twopanes{
+    \subhead{惩罚加在哪里？}
+    参数 \texttt{alpha} 控制惩罚强度。只惩罚供体系数，保留一个不受惩罚的截距。
+  }{
+    \subhead{怎样让惩罚的尺度可比？}
+    用训练期均值和标准差将各供体序列标准化。预测时沿用这些数值，结果变量保留原单位。
+  }
+  \tablecomment{本章将这种带截距的回归控制称为 Lasso 合成控制。回归控制还可以用其他方法实现。}
+\end{frame}
+
+% 20
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-scm-alpha}{表 10.8}{1 号店的 Lasso 参数选择}
+  \contextline{用 2021—2022 年训练，用 2023 年验证。应该按哪一列选参数？}
+  \tableformat\small\renewcommand{\arraystretch}{1.13}
+  \begin{tabularx}{\textwidth}{@{}RRR@{}}
+  \toprule
+  \texttt{alpha} & 训练 RMSE & 验证 RMSE\\
+  \midrule
+  \textbf{0.0005} & $<0.01$ & \valuetext{0.41}\\
+  0.002 & 0.02 & 0.49\\
+  0.02 & 0.11 & 0.46\\
+  0.05 & 0.18 & 0.47\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{RMSE 的单位为百分点。表中只列出部分候选值。完整网格中，\texttt{alpha=0.0005} 的验证误差最小，恰好是候选范围的下界。}
+  \medskip
+  训练误差很小，验证误差却有 0.41。2024 年和 2025 年均未参与选参。
+\end{frame}
+\booksubsection{10.4.4}{反事实预测与效果估计}
+
+% 21
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-validation}{选好参数后，怎样预测原始 1 号店的缺货率？}
+  \contextline{固定 \texttt{alpha=0.0005}，用 48 个事前月份重新标准化并拟合。}
+  \small
+  \subhead{从程序看系数的含义}
+  \texttt{fit\_intercept=True} 允许截距，\texttt{positive=False} 允许负系数。估计得到 45 个非零系数，其中 20 个为负。这些系数不能解释成供体的份额。
+  \par\medskip
+  \subhead{从预测回到年均效果}
+  \texttt{lasso.predict(X)} 计算每月预测值。2025 年的平均差距等于两个年均值之差。
+  \tightmath
+  \[
+   \underbrace{9.94}_{\text{Actual}}-
+   \underbrace{11.58}_{\text{Predicted}}
+   =\textcolor{FinTeal}{\mathbf{-1.64}}.
+  \]
+  平均差距为 $-1.64$ 个百分点，接近经典 SCM 的 $-1.71$。换成高缺货率示例店，两种方法的估计还会接近吗？
+\end{frame}
+
+% 22
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-scm-support-limit}{图 10.7}{高缺货率示例店的反事实预测与效果估计}
+  \readfigure{44mm}{fig-scm-support-limit-v4.png}
+  \smallskip
+  \small 左图先看上线前。示例店高于全部灰色供体，经典 SCM 持续低估，带截距的 Lasso 能跟上原有水平。右图看实际减预测，经典 SCM 的正差距在上线前就已出现。
+\end{frame}
+
+% 23
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-scm-support-demo}{表 10.9}{高缺货率示例店的估计结果}
+  \contextline{用示例店 2025 年的实际均值 14.94\% 减去反事实均值，得到最后一列。}
+  \tableformat\small\setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}Lrrr@{}}
+  \toprule
+  方法 & 事前 RMSE & 2025 年反事实缺货率 & 2025 年平均差距\\
+  \midrule
+  经典 SCM & \textbf{2.13} & 14.92\% & $+0.02$\\
+  Lasso 合成控制 & 0.04 & 16.58\% & $-1.64$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{事前 RMSE 和平均差距的单位为百分点。示例店沿用原始 1 号店选定的惩罚强度。}
+  \begin{block}{能否根据 $+0.02$ 判断新方案没有效果？}
+  经典 SCM 在上线前就有 2.13 个百分点的拟合误差。到 2025 年，偏低的反事实预测可能抵消实际改善。两条线接近，仍不足以判断方案无效。
+  \end{block}
+\end{frame}
+
+% 24
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-validation}{为什么抬高 5 个百分点，Lasso 的估计差距不变？}
+  \contextline{两次估计使用相同的供体、训练月份和惩罚强度。记原始 1 号店的预测为 $\widehat Y_{1,m}(0)$。}
+  \tightmath
+  \subhead{截距补足固定的水平差异}
+  把截距从 $a$ 改为 $a+5$，保持供体系数不变。此时各月预测也提高 5 个百分点，逐月残差与惩罚都不变。
+  \[
+   (Y_{1,m}+5)-\big[\widehat Y_{1,m}(0)+5\big]
+   =Y_{1,m}-\widehat Y_{1,m}(0).
+  \]
+  因此，原店与示例店的平均差距都是 \valuetext{$-1.64$ 个百分点}。
+  \par\medskip
+  \subhead{惩罚限制供体系数的大小}
+  惩罚越强，系数通常收缩得越多。能否稳定预测还要看留出月份。
+  \tablecomment{第 11 章将进一步讨论 Lasso 的原理和惩罚参数的选择。}
+\end{frame}
+
+\section{10.5 多店平均处理效应}
+\booksubsection{10.5.1}{逐店估计}
+
+% 25
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-store-models}{2 号店能沿用 1 号店的权重吗？}
+  \contextline{1 号店和 2 号店的商品结构、旺季和配送条件都可能不同。即使候选供体相同，最贴近它们历史路径的组合也可能不同。}
+  \small\tableformat\renewcommand{\arraystretch}{1.14}
+  \begin{tabularx}{\textwidth}{@{}lLLL@{}}
+  \toprule
+  试点 & 候选供体 & 经典 SCM & Lasso 合成控制\\
+  \midrule
+  1 号店 & 41 至 100 号 & 用 1 号店历史估权 & 为 1 号店选参并拟合\\
+  2 号店 & 41 至 100 号 & 用 2 号店历史估权 & 为 2 号店选参并拟合\\
+  其余 38 家 & 41 至 100 号 & 逐店估计权重 & 逐店选参并拟合\\
+  \bottomrule
+  \end{tabularx}
+  \medskip
+  \subhead{为什么不把 1 号店也放入 2 号店的供体库？}
+  2025 年 1 月，1 号店也上线了。它此后的实际结果受新方案影响，不能用来代表旧方案下的同期变化。本例每次都从 60 家未上线门店中构造反事实。
+\end{frame}
+\booksubsection{10.5.2}{平均处理效应的计算}
+
+% 26
+\begin{frame}[t]{\slidetitle}
+  \topic{两套权重分别给了谁？\hfill \eqsource{eq-scm-weighted-average}{10.22}\enspace \eqsource{eq-scm-average}{10.23}}
+  \textcolor{FinMuted}{对试点店 $i$，先用供体权重 $w_{j}$ 构造它自己的反事实 $\widehat Y_{i,m}(0)$。再用试点权重 $q_{i}$ 汇总各店在月份 $m$ 的差距。}
+  \tightmath
+  \[
+   \widehat\tau_{m}=\sum_{i=1}^{40}q_{i}
+   \left[Y_{i,m}-\widehat Y_{i,m}(0)\right],
+   \qquad q_{i}\geq 0,\quad\sum_{i=1}^{40}q_{i}=1.
+  \]
+  \small
+  \textbf{本例每家试点权重相同。} 令 $q_{i}=1/40$，当月 40 家店的平均处理效应估计为
+  \[
+   \widehat\tau_{m}=\frac{1}{40}\sum_{i=1}^{40}
+   \left[Y_{i,m}-\widehat Y_{i,m}(0)\right].
+  \]
+  再把 2025 年 12 个月的 $\widehat\tau_{m}$ 等权平均，就得到年度结果。若改按事前销售额加权，大店对结果的影响更大，估计目标也随之改变。
+\end{frame}
+\booksubsection{10.5.3}{估计结果与单店差异}
+
+% 27
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-scm-effects}{表 10.10}{2025 年的平均效果}
+  \contextline{先固定方法，比较 1 号店和 40 家店。再固定研究对象，比较两种方法。}
+  \tableformat\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}lLrrr@{}}
+  \toprule
+  研究对象 & 方法 & 实际缺货率 & 反事实缺货率 & 平均效果\\
+  \midrule
+  1 号店 & 经典 SCM & 9.94\% & 11.65\% & $-1.71$\\
+  1 号店 & Lasso 合成控制 & 9.94\% & 11.58\% & $-1.64$\\
+  40 家店 & 经典 SCM & 10.52\% & 12.41\% & \valuetext{$-1.90$}\\
+  40 家店 & Lasso 合成控制 & 10.52\% & 12.34\% & $-1.82$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{平均效果为实际减反事实，单位为百分点。各列分别四舍五入。第三行用未舍入值计算，得到 $-1.90$，直接用表中两个百分数相减会相差 0.01。}
+  \medskip
+  \textbf{哪两行能与年度 DID 比较？} 后两行都对首批 40 家店和全年 12 个月等权平均。
+\end{frame}
+
+% 28
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-scm-paths}{图 10.8}{首批试点的实际结果、反事实与估计差距}
+  \withfigure{.50}{fig-scm-paths-times-v3.png}{
+    \subhead{从左往右看}
+    左列是 1 号店，右列是 40 家店的平均。上排比较缺货率，下排看实际值与预测值的差距。
+    \par\medskip
+    \subhead{平均路径更平滑，能说明什么？}
+    一家店预测偏高，另一家偏低，平均后可能互相抵消。各店共同的偏差却会保留下来。
+    \par\medskip
+    可以留出几个月，逐店核对预测值与当时已经观测到的结果。
+  }
+\end{frame}
+
+\section{10.6 安慰剂检验与结果审查}
+\booksubsection{10.6.1}{时间安慰剂检验}
+
+% 29
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-placebo}{如果把上线日期提前半年}
+  \contextline{真实上线时间是 2025 年 1 月。把 2024 年 7 月假设为上线时点，在还没有实施新方案的半年里，检验模型会估出多大的差距。这是时间安慰剂检验。}
+  \small\tableformat\renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}lLL@{}}
+  \toprule
+  用途 & 拟合期 & 用来计算差距的月份\\
+  \midrule
+  正式估计 & 2021-01 至 2024-12 (48 个月) & 2025 年全年 (12 个月)\\
+  时间安慰剂 & 2021-01 至 2024-06 (42 个月) & 2024 年下半年 (6 个月)\\
+  \bottomrule
+  \end{tabularx}\par\medskip
+  \subhead{哪些量必须重新估计？}
+  经典 SCM 只用前 42 个月重新配权。Lasso 沿用 2023 年验证选出的惩罚强度，但要用这 42 个月重新计算均值、标准差和回归系数。
+  \par\medskip
+  若仍用 48 个月拟合，下半年的实际值已参与建模，就无法检验样本外预测。
+\end{frame}
+
+% 30
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-scm-placebo}{图 10.9}{时间安慰剂与真实上线后的差距}
+  \readfigure{44mm}{fig-scm-placebo-times-v3.png}
+  \smallskip
+  \small 两条竖线之间是 2024 年下半年。若无提前反应，1 号店此时的负差距反映预测偏差。蓝色区域才真正上线。全图沿用截至 2024 年 6 月拟合的模型，和正式估计的拟合期不同。
+\end{frame}
+
+% 31
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-scm-placebo}{表 10.11}{2024 年下半年的安慰剂结果}
+  \tableformat\small\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}lLrrr@{}}
+  \toprule
+  研究对象 & 方法 & 拟合 RMSE & 安慰剂均值 & 安慰剂 RMSE\\
+  \midrule
+  1 号店 & 经典 SCM & 0.20 & $+0.23$ & 0.30\\
+  1 号店 & Lasso 合成控制 & \textbf{0.02} & $-0.46$ & \textbf{0.53}\\
+  \addlinespace[3pt]
+  40 家店平均 & 经典 SCM & 0.06 & $+0.01$ & 0.05\\
+  40 家店平均 & Lasso 合成控制 & 0.06 & $-0.01$ & 0.05\\
+  \addlinespace[3pt]
+  高缺货率示例店 & 经典 SCM & 2.00 & $+2.87$ & 2.89\\
+  高缺货率示例店 & Lasso 合成控制 & 0.02 & $-0.46$ & 0.53\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{单位为百分点。拟合期为前 42 个月。最后两列只用留出的 6 个月。}
+  \medskip
+  1 号店的 Lasso 拟合误差更小，留出期 RMSE 却更大，预测平均偏高 0.46 个百分点。
+\end{frame}
+
+% 32
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-placebo}{两种预测失误，分别从哪里查起？}
+  \contextline{对照\booklink{tbl-scm-placebo}{表 10.11} 的拟合期与留出期。下面两组数字都是均方根误差，单位为百分点。}
+  \twopanes{
+    \subhead{示例店的经典 SCM}
+    \valuetext{2.00\enspace $\longrightarrow$\enspace 2.89}\par\smallskip
+    估权时就持续低估。示例店高于所有供体，先查供体范围和权重约束。
+  }{
+    \subhead{原始 1 号店的 Lasso}
+    \valuetext{0.02\enspace $\longrightarrow$\enspace 0.53}\par\smallskip
+    原本几乎贴合，留出后明显偏离。要查过拟合、偶然冲击或关系变化。
+  }
+  \begin{block}{两种方法对 40 家店的留出 RMSE 都是 0.05，怎样理解？}
+  先对每月 40 家店的差距求平均，再对 6 个月的平均差距算 RMSE。正负偏差可以抵消。若逐店算 RMSE 后再平均，通常会得到更大的数。
+  \end{block}
+\end{frame}
+\booksubsection{10.6.2}{截面安慰剂检验}
+
+% 33
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-space-placebo}{未上线的门店，是否也出现过这么大的偏离？}
+  \contextline{截面安慰剂检验保留真实上线日期，轮流把一家未上线门店当作处理对象。下面沿用经典 SCM，比较 2025 年与此前 48 个月的偏离。}
+  \small
+  \subhead{先把 41 号店当作伪处理店}
+  用 42 至 100 号店的历史结果估计权重。再用这 59 家供体在 2025 年的同期缺货率，预测 41 号店各月的结果。
+  \par\medskip
+  \subhead{再换成 42 号店，直至 100 号店}
+  每次排除当次伪处理店并重新估权。真正上线的 1 至 40 号店始终不进入供体库。
+  \begin{block}{一共做多少次比较？}
+  1 号店用 60 家供体，60 家伪处理店各用 59 家供体，得到 61 组前后误差。
+  \end{block}
+\end{frame}
+
+% 34
+\begin{frame}[t]{\slidetitle}
+  \topic{偏离程度是事前的多少倍？\hfill \eqsource{eq-scm-rmse-ratio}{10.24}}
+  \contextline{各店在上线前的拟合程度不同。对每家店 $i$，把 2025 年的均方根差距除以上线前 48 个月的均方根误差，得到比值 $R_{i}$。}
+  \tightmath
+  \[
+   R_{i}=\frac{\mathrm{RMSE}_{i,\mathrm{Post}}}{\mathrm{RMSE}_{i,\mathrm{Pre}}},
+   \qquad
+   R_{1}\approx\frac{1.7764}{0.2077}\approx\textcolor{FinTeal}{\mathbf{8.55}}.
+  \]
+  \small 1 号店的比值按未舍入值计算。若把分子、分母先舍入为 1.78 与 0.21 再相除，会得到略有差异的数。
+  \par\medskip
+  \twopanes{
+    \subhead{比值能告诉我们方向吗？}
+    不能。这个比值没有单位，8.55 倍表示偏离程度增大。要判断升降，仍要看实际减预测。
+  }{
+    \subhead{事前误差极小时会怎样？}
+    分母接近零，比值就很敏感。应同时报告两段误差。分母为零时，比值没有定义。
+  }
+\end{frame}
+
+% 35
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-scm-space-placebo}{图 10.10}{政策后与事前 RMSE 比值的截面安慰剂分布}
+  \withfigure{.53}{fig-scm-space-placebo-times-v3.png}{
+    \subhead{为什么分母是 61？\hfill \eqsource{eq-scm-placebo-rank}{10.25}}
+    直方图对应 60 家伪处理店。没有一家达到或超过 1 号店的比值 (竖线)。
+    \tightmath
+    \[
+     \begin{aligned}
+     p_{\mathrm{ref}}
+     &=\frac{1+\sum_{j=41}^{100}\mathbf{1}\{R_{j}\geq R_{1}\}}{61}\\
+     &=\frac{1+0}{61}\approx 1.6\%.
+     \end{aligned}
+    \]
+    分子加 1，计入 1 号店。试点未随机分配，也缺少可交换性依据。这个参考尾部比例不能当作精确随机化检验的 $p$ 值。
+  }
+\end{frame}
+\booksubsection{10.6.3}{结果审查}
+
+% 36
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-scm-checks}{拿到一份合成控制结果，先核对什么？}
+  \contextline{假设报告只写了 40 家试点店平均降低 1.90 个百分点。怎样判断这个结果是否可信？}
+  \small
+  \begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{哪些月份参与了估计？} 正式估计截至 2024 年 12 月，时间安慰剂截至 6 月。选参、标准化和估权要分别核对。
+  \item \textbf{供体还能代表旧方案吗？} 查门店类型和配送安排。若要收窄供体范围，应说明事前依据，再检查拟合和预测，避免按事后效果挑店。
+  \item \textbf{平均结果掩盖了什么？} 查看单店差距、拟合误差和留出误差，保留预测失准的门店，说明可能的原因。
+  \item \textbf{各店的估计误差会一起变化吗？} 区间估计要考虑共享供体与共同冲击带来的相关性。
+  \end{itemize}
+  \tablecomment{可在\lab{dsed-causal-foundations-scm-replenish}{合成控制实验}中对照逐店结果、时间安慰剂和截面安慰剂的计算。}
+\end{frame}
+
+\section{10.7 案例：自动补货系统的推广决策 (续)}
+\booksubsection{10.7.1}{评估对象与时期}
+
+% 37
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-decision-target}{四个估计值中，哪些可以直接比较？}
+  \contextline{效果的单位为百分点。比较前，先核对门店、时期和实施内容。}
+  \tableformat\small\renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}Lllrr@{}}
+  \toprule
+  方法 & 对象 & 时期 (2025 年) & 效果 & 出处\\
+  \midrule
+  回归调整 & 首批 40 家 & 7 月 & $-2.03$ & \href{https://lianxhcn.github.io/FinEco/lectures/dsed-book/causal-basics.html\#tbl-controls-estimates}{\textcolor{FinLink}{表 9.13}}\\
+  经典 SCM & 1 号店 & 全年 & $-1.71$ & \booklink{tbl-scm-effects}{表 10.10}\\
+  基础 DID & 首批 40 家 & 全年 & \valuetext{$-1.92$} & \booklink{tbl-did-regression-results}{表 10.4}\\
+  经典 SCM & 首批 40 家 & 全年 & \valuetext{$-1.90$} & \booklink{tbl-scm-effects}{表 10.10}\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{前两行只看 7 月或 1 号店。后两行覆盖全年 40 家店，对门店和月份等权平均。}
+  \medskip
+  评估对象包含新系统、配套订货规则和培训。仅凭这组比较无法拆分三者的贡献。
+\end{frame}
+\booksubsection{10.7.2}{方法比较}
+
+% 38
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-decision-designs}{表 10.12 (1/2)}{比较依据与效果适用范围}
+  \small\tableformat\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{18mm}>{\raggedright\arraybackslash}p{31mm}LL@{}}
+  \toprule
+  方法 & 反事实依据 & 关键条件 & 两章案例的目标范围\\
+  \midrule
+  A/B 测试 & 随机分配产生的对照组 & 随机分配得到执行，组间无相互影响 & 抽签范围内 60 家门店的\mbox{平均效果}\\
+  \midrule
+  RDD & 资格门槛另一侧的\mbox{临近对象} & 潜在结果在门槛处连续，没有同时跳变的其他干预 & 80 平方米门槛处商铺的\mbox{局部效果}\\
+  \midrule
+  回归调整 & 处理前特征相近的对照门店 & 条件独立、共同支持，条件均值模型设定合理 & 首批 40 家门店的 7 月\mbox{平均效果}\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{从右向左读。先确定想说明谁的效果，再看这种比较需要什么条件。抽签的 60 家门店、断点回归 (RDD) 的商铺和补货面板来自三个不同的算例。}
+\end{frame}
+
+% 39
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-decision-designs}{表 10.12 (2/2)}{比较依据与效果适用范围}
+  \small\tableformat\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{18mm}>{\raggedright\arraybackslash}p{31mm}LL@{}}
+  \toprule
+  方法 & 反事实依据 & 关键条件 & 两章案例的目标范围\\
+  \midrule
+  DID & 对照门店的\mbox{同期变化} & 未处理结果具有平行趋势，无提前反应，对照未受影响 & 首批 40 家门店的年度或\mbox{逐期平均效果}\\
+  \midrule
+  SCM 与\mbox{回归控制} & 对照门店同期结果的加权或回归组合 & 未处理合成关系延续，供体未受处理或相关外溢影响 & 1 号店或首批 40 家门店的逐月及年度效果\\
+  \bottomrule
+  \end{tabularx}
+  \begin{block}{两种年度估计很接近，是否就能排除其他解释？}
+  假如试点店还同时获得了方案之外的专属配送支持，这项支持也能降低缺货率。两种方法都可能高估原方案的改善幅度。还要核对各店实际获得的资源。
+  \end{block}
+\end{frame}
+\booksubsection{10.7.3}{经营决策}
+
+% 40
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-decision-interface}{缺货率降下来了，推广是否划算？}
+  \textcolor{FinMuted}{用 $\tau$ 表示上线对缺货率的影响 (百分点)，估算每店每月的净收益 $G$。}
+  \tightmath
+  \[
+   r=-\tau,\qquad G=vr-c.
+  \]
+  \small
+  \textbf{改善幅度 $r$。} 缺货率下降的百分点数。按 40 家店的经典 SCM 结果，$\widehat r=1.90$。
+  \par\medskip
+  \textbf{每降低 1 个百分点的经营净贡献 $v$。} 用每店每月挽回的销售毛利，扣除相应的库存占用、损耗等新增经营成本。
+  \par\medskip
+  \textbf{实施成本 $c$。} 只计尚未扣除的新增实施成本。$c$ 和 $G$ 的单位都是元/店/月。
+  \begin{block}{还要向企业要哪些资料？}
+  需要同一批门店、同一时期的毛利、库存、损耗与实施费用。若新门店配送条件不同，还需判断原来的改善幅度是否适用。
+  \end{block}
+\end{frame}
+
+\section{本章小结}
+\renewcommand{\slidetitle}{第 10 章\enspace 本章小结}
+
+% 41
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-ch10-summary}{这 40 家试点店究竟改善了多少？}
+  \contextline{在自动补货模拟案例中，首批试点店的平均缺货率比上一年下降了 0.95 个百分点。要评估新方案，还需估计它们没有上线时会怎样。}
+  \twopanes{
+    \subhead{DID 借用对照店的同期变化}
+    对照店上升了 0.97 个百分点。在平行趋势等条件下，试点店相对未上线的估计降幅约为 \valuetext{1.92 个百分点}。
+  }{
+    \subhead{SCM 逐店构造合成对照}
+    若供体未受影响，原有组合关系能够延续，40 家店等权平均的年度估计降幅约为 \valuetext{1.90 个百分点}。
+  }
+  \begin{block}{如果要向经理提出推广建议}
+  两种估计都针对首批 40 家店在 2025 年的整套方案。请写出一项需要核查的识别条件，再列出一项决定是否推广仍缺少的经营资料。
+  \end{block}
+\end{frame}
+
+\end{document}

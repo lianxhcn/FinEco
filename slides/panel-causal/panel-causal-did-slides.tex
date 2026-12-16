@@ -1,0 +1,717 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX in this directory.
+% FinEco, 10.1-10.2, classroom version 2026-12-16. Book snapshot c3ebea5.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\usepackage{booktabs,tabularx}
+
+\newcommand{\deckCJKfont}[2][]{%
+  \setCJKsansfont[#1]{#2}%
+  \setCJKmonofont[#1]{#2}%
+}
+\IfFontExistsTF{Microsoft YaHei}{
+  \deckCJKfont{Microsoft YaHei}
+}{
+  \IfFontExistsTF{Noto Sans CJK SC}{
+    \deckCJKfont{Noto Sans CJK SC}
+  }{
+    \deckCJKfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  }
+}
+
+\definecolor{FinNavy}{HTML}{172C49}
+\definecolor{FinInk}{HTML}{172536}
+\definecolor{FinMuted}{HTML}{465A6E}
+\definecolor{FinLink}{HTML}{164476}
+\definecolor{FinOchre}{HTML}{DBAB2D}
+\definecolor{FinTeal}{HTML}{056960}
+\definecolor{FinMint}{HTML}{E6F3EF}
+\definecolor{FinCoverAccent}{HTML}{8BDBC9}
+
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamercolor{normal text}{fg=FinInk,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=FinNavy}
+\setbeamercolor{footline}{fg=FinMuted,bg=white}
+\setbeamercolor{structure}{fg=FinTeal}
+\setbeamercolor{block title}{fg=FinTeal,bg=FinMint}
+\setbeamercolor{block body}{fg=FinInk,bg=FinMint}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\small}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{navigation symbols}{}
+\graphicspath{{figures/}{../../lectures/dsed-book/figures/panel-causal/}}
+\linespread{1.12}
+
+\newcommand{\bookurl}{https://lianxhcn.github.io/FinEco/lectures/dsed-book/panel-causal.html}
+\newcommand{\booklink}[2]{%
+  \href{\bookurl\##1}{\textcolor{FinLink}{#2}}%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=8mm,rightskip=8mm,ht=8.2mm,dp=4.5mm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \vskip1.7mm%
+}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.7mm,dp=2.4mm]{footline}
+    \hbox to \paperwidth{\hfil\usebeamerfont{footline}%
+      \insertframenumber\;/\;\inserttotalframenumber\hskip8mm}%
+  \end{beamercolorbox}%
+}
+
+\newcommand{\slidetitle}{}
+\newcommand{\booksubsection}[2]{%
+  \subsection{#1 #2}%
+  \renewcommand{\slidetitle}{#1\enspace #2}%
+}
+\newcommand{\topic}[1]{{\large\bfseries\color{FinNavy}#1\par}\vspace{1.8mm}}
+\newcommand{\exhibit}[3]{\topic{\booklink{#1}{#2}\quad #3}}
+\newcommand{\linkedtopic}[2]{\topic{\booklink{#1}{#2}}}
+\newcommand{\contextline}[1]{\noindent\textcolor{FinMuted}{#1}\par\medskip}
+\newcommand{\valuetext}[1]{\textcolor{FinTeal}{\bfseries #1}}
+\newcommand{\tableformat}{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{6pt}}
+\newcommand{\tablecomment}[1]{\par\medskip{\small #1\par}}
+\newcommand{\counterfactualcell}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{1.5pt}%
+  \colorbox{FinOchre}{%
+    \makebox[\dimexpr\linewidth-2\fboxsep\relax][r]{\strut\color{FinInk}$#1$}%
+  }%
+  \endgroup
+}
+\newcommand{\readfigure}[2]{%
+  {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par}%
+}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% A linked label points to the book equation. The page footer is numeric only.
+\newcommand{\eqsource}[2]{{\small\mdseries\booklink{#1}{式 (#2)}}}
+\newcommand{\lab}[2]{\href{https://lianxhcn.github.io/FinEco/notebooks/dsed-book/panel-causal/#1.html}{\textcolor{FinLink}{#2}}}
+\newcommand{\markcf}[1]{\begingroup\setlength{\fboxsep}{2.1pt}\colorbox{FinOchre}{\strut\textcolor{FinInk}{#1}}\endgroup}
+\newcommand{\emphline}[1]{\par\medskip\noindent\textbf{\color{FinTeal}#1}\par}
+\newcommand{\tightmath}{\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\subhead}[1]{\par\noindent\textbf{\color{FinNavy}#1}\par\smallskip}
+\newcommand{\twopanes}[2]{%
+  \begin{columns}[T,onlytextwidth]%
+    \begin{column}{.48\textwidth}#1\end{column}%
+    \begin{column}{.48\textwidth}#2\end{column}%
+  \end{columns}}
+\newcommand{\withfigure}[3]{%
+  \begin{columns}[c,onlytextwidth]%
+    \begin{column}{#1\textwidth}%
+      \readfigure{55mm}{#2}%
+    \end{column}%
+    \begin{column}{\dimexpr .975\textwidth-#1\textwidth\relax}\small #3\end{column}%
+  \end{columns}}
+
+\title{第 10 章 双重差分 (DID)}
+\author{连玉君}
+\hypersetup{
+  pdfsubject={金融计量经济学，FinEco 第 10 章课堂幻灯片},
+  pdfborder={0 0 0},
+  bookmarksopen=true
+}
+
+\begin{document}
+
+{
+\setbeamercolor{background canvas}{bg=FinNavy}
+\begin{frame}[plain,t]
+  \vspace*{10mm}
+  {\large\color{FinCoverAccent} 金融计量经济学 \quad LN429\par}
+  \vspace{6mm}
+  {\Large\color{white} 第 10 章\quad 上篇\quad 10.1–10.2\par}
+  \vspace{1mm}
+  {\fontsize{30}{36}\selectfont\bfseries\color{white} 双重差分 (DID)\par}
+  \vspace{3mm}
+  {\color{FinCoverAccent}\rule{24mm}{1pt}\par}
+  \vspace{3mm}
+  {\normalsize\color{white} 两组两期的比较、多期面板与动态效应\par}
+  \vfill
+  {\small\color{white} 连玉君 \quad 中山大学岭南学院\par}
+  \vspace{6mm}
+\end{frame}
+}
+
+\section{10.1 两组两期 DID}
+\booksubsection{10.1.1}{同期变化与反事实}
+
+% 2
+\begin{frame}[t]{\slidetitle}
+  \topic{试点店的缺货率下降了 0.95 个百分点}
+  \contextline{一家连锁企业在 2025 年 1 月启用自动补货系统，同时调整订货规则并培训员工。我们用 100 家门店的模拟数据评估这套安排。}
+  \twopanes{
+    \subhead{首批试点的 40 家店}
+    这批店由企业事先选定。与 2024 年相比，它们在 2025 年的平均缺货率下降了 \valuetext{0.95 个百分点}。
+  }{
+    \subhead{其余 60 家店}
+    这些店在 2025 年仍按原方案补货。它们也会经历需求波动和配送条件的变化。
+  }
+  \begin{block}{如果这 40 家店仍按原方案补货}
+    它们的缺货率会保持不变吗？如果原本还会上升，实际下降的 0.95 个百分点会低估还是高估这套安排带来的改善？
+  \end{block}
+\end{frame}
+
+% 3
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-did-two-period}{图 10.1}{不同走势下的双重差分}
+  \readfigure{44mm}{fig-did-two-period-times-v3.png}
+  \smallskip
+  \small 原理示例。实线连接两组的观测均值，虚线从处理组的起点出发，按对照组的同期变化延伸。箭头从反事实指向实际值。先看 (a)，虚线为什么停在 9？
+\end{frame}
+
+% 4
+\begin{frame}[t]{\slidetitle}
+  \topic{双重差分怎样构造反事实？\hfill \eqsource{eq-did-counterfactual}{10.1}\enspace \eqsource{eq-did-estimator}{10.2}}
+  \contextline{双重差分 (Difference-in-Differences，DID) 用对照组的同期变化，估计处理组在未受干预时本会发生的变化。}
+  \small\tightmath
+  用 $T$、$C$ 表示处理组和对照组，$0$、$1$ 表示政策前后。以图 10.1(a) 为例，$\bar Y_{T,0}=7$ 是处理组的起点，对照组从 3 升至 5。
+  \[
+   \widehat Y_{T,1}(0)=\bar Y_{T,0}+(\bar Y_{C,1}-\bar Y_{C,0})
+   =7+(5-3)=\textcolor{FinTeal}{\mathbf{9}}.
+  \]
+  处理组政策后的实际均值为 10。实际值减去反事实，得到
+  \[
+   \begin{aligned}
+   \widehat\tau_{\mathrm{DID}}
+   &=\bar Y_{T,1}-\widehat Y_{T,1}(0)\\
+   &=(\bar Y_{T,1}-\bar Y_{T,0})-(\bar Y_{C,1}-\bar Y_{C,0})\\
+   &=(10-7)-(5-3)=+1.
+   \end{aligned}
+  \]
+\end{frame}
+
+% 5
+\begin{frame}[t]{\slidetitle}
+  \topic{处理组同样下降 1，为什么估计的方向相反？}
+  \contextline{在\booklink{fig-did-two-period}{图 10.1} 的 (b) 和 (c) 中，处理组都下降了 1，对照组的变化却不同。}
+  \tightmath
+  \twopanes{
+    \subhead{(b) 对照组上升 1}
+    处理组从 6 降到 5。若未受干预，处理组也会上升 1。
+    \[
+     \widehat Y_{T,1}(0)=6+1=7
+    \]
+    \[
+      \widehat\tau_{\mathrm{DID}}=5-7=\mathbf{-2}
+    \]
+    实际值比反事实低 2。
+  }{
+    \subhead{(c) 对照组下降 3}
+    处理组从 5 降到 4。若未受干预，处理组也会下降 3。
+    \[
+     \widehat Y_{T,1}(0)=5-3=2
+    \]
+    \[
+      \widehat\tau_{\mathrm{DID}}=4-2=\mathbf{+2}
+    \]
+    实际值比反事实高 2。
+  }
+  \emphline{只知道处理组下降了多少，还无法判断干预的效果是正是负。}
+\end{frame}
+
+% 6
+\begin{frame}[t]{\slidetitle}
+  \topic{平行趋势要求什么相等？\hfill \eqsource{eq-did-parallel}{10.3}}
+  \contextline{平行趋势假设 (Parallel Trends Assumption)}
+  \tightmath
+  门店 $i$ 属于处理组时 $G_{i}=1$，属于对照组时 $G_{i}=0$。$Y_{it}(0)$ 是它在时期 $t$ 未受处理时的潜在结果。假设两组未受处理时的平均变化相同，即
+  \[
+   E[Y_{i1}(0)-Y_{i0}(0)\mid G_{i}=1]
+   =
+   E[Y_{i1}(0)-Y_{i0}(0)\mid G_{i}=0].
+  \]
+  两组起点可以不同。图 10.1(a) 中，若两组均上升 2，差距仍是 $9-5=7-3=4$。
+  \small\begin{block}{DID 估计谁的效果？}
+    若平行趋势成立、处理前没有提前反应且对照组未受影响，DID 识别政策后处理组的平均处理效应 (Average Treatment Effect on the Treated，ATT)。
+  \end{block}
+\end{frame}
+
+% 7
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-counterfactual}{从两组变化之差推导 ATT}
+  \small\tightmath
+  记 $E_{T}$、$E_{C}$ 为处理组和对照组内的期望。$Y_{i1}(1)$ 表示接受处理时的事后结果。若没有提前反应，对照组也未受影响，两组观测变化之差为
+  \[
+   \begin{aligned}
+   \delta
+   &=E_{T}[Y_{i1}(1)-Y_{i0}(0)]-E_{C}[Y_{i1}(0)-Y_{i0}(0)]\\
+   &=E_{T}[Y_{i1}(1)-\textcolor{FinLink}{Y_{i1}(0)}]
+     +E_{T}[\textcolor{FinLink}{Y_{i1}(0)}-Y_{i0}(0)]\\
+   &\quad -E_{C}[Y_{i1}(0)-Y_{i0}(0)]\\
+   &=\underbrace{E_{T}[Y_{i1}(1)-Y_{i1}(0)]}_{\mathrm{ATT}}
+     +\underbrace{E_{T}[\Delta Y_{i}(0)]-E_{C}[\Delta Y_{i}(0)]}_{\mathrm{B}}.
+   \end{aligned}
+  \]
+  蓝色两项是同一批试点店在事后未上线时的结果。一减一加后，总量不变。
+  \par\medskip
+  令 $\Delta Y_{i}(0)=Y_{i1}(0)-Y_{i0}(0)$。$B$ 是两组未处理变化的均值差。在平行趋势下 $B=0$，于是 $\delta=\mathrm{ATT}$。样本中的四格 DID 估计这个总体差值。
+\end{frame}
+\booksubsection{10.1.2}{回归模型与四格均值}
+
+% 8
+\begin{frame}[t]{\slidetitle}
+  \topic{什么时候交互项等于 1？\hfill \eqsource{eq-did-regression}{10.4}}
+  用 $P_{t}=0$ 表示政策前，$P_{t}=1$ 表示政策后。加入组别与时期的交互项。\tightmath
+  \[
+   Y_{it}=\alpha+\gamma G_{i}+\lambda P_{t}
+    +\tau\underbrace{(G_{i}\times P_{t})}_{\textcolor{FinTeal}{D_{it}}}+\varepsilon_{it}.
+  \]
+  \twopanes{
+    \subhead{同一家试点店}
+    上线前，$1\times 0=0$。\par
+    上线后，$1\times 1=1$。\par
+    组别身份一直是 $G_{i}=1$。
+  }{
+    \subhead{同一家对照店}
+    政策前，$0\times 0=0$。\par
+    政策后，$0\times 1=0$。\par
+    两期都没有接受处理。
+  }
+  \tablecomment{$Y_{it}$ 是实际结果，$D_{it}$ 是当期处理状态，$\varepsilon_{it}$ 是随机干扰项。把四组取值分别代入，就能读出截距 $\alpha$ 与三个系数 $\gamma$、$\lambda$、$\tau$ 的含义。}
+\end{frame}
+
+% 9
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-did-four-model}{表 10.1}{四格均值与回归系数的对应}
+  \contextline{固定组别，依次代入 $P_{t}=0$ 和 $P_{t}=1$。最后一列是两组各自的变化。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LCCC@{}}
+  \toprule
+  组别 & 政策前 $P_{t}=0$ & 政策后 $P_{t}=1$ & 前后变化\\
+  \midrule
+  对照组 $G_{i}=0$ & $\alpha$ & $\alpha+\lambda$ & $\lambda$\\
+  处理组 $G_{i}=1$ & $\alpha+\gamma$ & $\alpha+\gamma+\lambda+\tau$ & $\lambda+\tau$\\
+  组间差异 & $\gamma$ & $\gamma+\tau$ & $\boldsymbol{\tau}$\\
+  \bottomrule
+  \end{tabularx}\par
+  \medskip
+  \small
+  \textbf{先按行算变化}\quad $(\lambda+\tau)-\lambda=\tau$\hfill
+  \textbf{先按列算差距}\quad $(\gamma+\tau)-\gamma=\tau$
+  \tablecomment{在不加入其他协变量的完整交互模型中，四个拟合值分别等于四格样本均值。}
+\end{frame}
+
+% 10
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-did-coefficients}{图 10.2}{两组两期 DID 回归系数的含义}
+  \withfigure{.59}{fig-did-coefficients-v5.png}{
+    \subhead{先读出反事实的三个组成部分}
+    $\widehat\alpha=3$，对照组起点。\par\smallskip
+    $\widehat\gamma=7-3=4$，起点差距。\par\smallskip
+    $\widehat\lambda=5-3=2$，对照组同期变化。\par\medskip
+    \subhead{再读右上方的竖线}
+    处理组未受干预时，预测均值为 $3+4+2=9$。\par\smallskip
+    实际均值为 10，故 $\widehat\tau=10-9=\mathbf{+1}$。
+  }
+\end{frame}
+\booksubsection{10.1.3}{案例：自动补货系统}
+
+% 11
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-did-records}{表 10.2}{自动补货案例的部分记录 (\texttt{replenish.csv})}
+  \contextline{每行记录一家店在一个月的缺货率。门店编号和月份共同标识一行。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}LCRRR@{}}
+  \toprule
+  \texttt{store} & \texttt{month} & \texttt{pilot} & \texttt{active} & \texttt{stockout}\\
+  \midrule
+  1 & 2024-12 & 1 & 0 & 11.82\\
+  1 & 2025-01 & 1 & 1 & 10.81\\
+  41 & 2024-12 & 0 & 0 & 13.40\\
+  41 & 2025-01 & 0 & 0 & 13.29\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{1 号店的缺货率 (\texttt{stockout}) 在 12 月为 11.82\%。这时它已入选首批试点 (\texttt{pilot}=1)，到次年 1 月才真正上线 (\texttt{active}=1)。}
+\end{frame}
+
+% 12
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-replenish}{9,600 条月度记录怎样变成 200 条年度记录？}
+  \contextline{两期比较只取上线前一年和上线当年。}
+  \tableformat\small
+  \begin{tabularx}{\textwidth}{@{}Llr@{}}
+  \toprule
+  范围 & 一行记录什么 & 记录数\\
+  \midrule
+  2020 至 2027 年 & 一家店的一个月 & $100\times96=9{,}600$\\
+  2024 和 2025 年 & 一家店的一个月 & $100\times24=2{,}400$\\
+  按门店和年份求月均值 & 一家店的一年 & $100\times2=200$\\
+  \bottomrule
+  \end{tabularx}
+  \begin{block}{为什么止于 2025 年？}
+  2026 年起，部分对照店也开始上线。若继续把它们当作对照，基准中就可能包含新系统的作用。
+  \end{block}
+\end{frame}
+
+% 13
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-did-replenish-cells}{表 10.3}{补货案例的四格均值}
+  \contextline{每家店先对当年 12 个月等权平均，再对同组门店等权平均。两年使用同一批门店。}
+  \tableformat\small
+  \begin{tabularx}{\textwidth}{@{}Lrrrr@{}}
+  \toprule
+  组别 & 门店数 & 2024 年 & 2025 年 & \textbf{变化 (个百分点)}\\
+  \midrule
+  对照门店 & 60 & 10.27\% & 11.24\% & $+0.97$\\
+  首批试点 & 40 & 11.46\% & 10.52\% & $-0.95$\\
+  \textbf{组间差异 (试点$-$对照)} & — & $+1.19$ & $-0.72$ & $\mathbf{-1.92}$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{前两行的年度均值用百分比表示。变化列和底行用百分点表示。差值按未舍入的均值计算，直接用表内数值相减可能相差 0.01 个百分点。}
+  \medskip
+  \textbf{读右列。} 试点组下降了 0.95 个百分点，对照组却上升了 0.97 个百分点。若试点店没有上线，它们的缺货率会怎样变化？
+\end{frame}
+
+% 14
+\begin{frame}[t]{\slidetitle}
+  \topic{试点店如果没有上线，缺货率会是多少？}
+  \contextline{按平行趋势假设，把\booklink{tbl-did-replenish-cells}{表 10.3} 中对照店的同期变化加到试点店 2024 年的平均缺货率上。}
+  \tightmath
+  \[
+   \widehat Y_{T,1}(0)\approx(11.46+0.97)\%=\markcf{12.43\%}
+  \]
+  \smallskip
+  黄色格是试点组 2025 年未上线时的估计值。实际平均缺货率为 10.52\%。改用两组的变化量计算，得到
+  \[
+   \widehat\tau_{\mathrm{DID}}\approx
+   \underbrace{(-0.95)}_{\Delta\bar Y_{T}}
+   -\underbrace{(+0.97)}_{\Delta\bar Y_{C}}
+   =\textcolor{FinTeal}{\mathbf{-1.92}}.
+  \]
+  \small 直接用 10.52 减 12.43 会得到 $-1.91$，因为这两个水平值已经舍入。用原始精度计算的差距约为 $-1.9156$ 个百分点，保留两位小数得到 $-1.92$。
+\end{frame}
+\booksubsection{10.1.4}{回归分析}
+
+% 15
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-did-regression-results}{表 10.4}{基础 DID 回归结果}
+  \contextline{样本仍为 100 家店的 200 条年度记录。采用同样的权重，不加其他协变量。}
+  \tableformat\small\renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}LRrr@{}}
+  \toprule
+  回归项 & 系数 & 门店聚类标准误 & 95\% 置信区间\\
+  \midrule
+  \texttt{Intercept} & 10.27 & 0.24 & $[9.80,\,10.75]$\\
+  \texttt{pilot} & 1.19 & 0.26 & $[0.68,\,1.70]$\\
+  \texttt{post} & 0.97 & 0.04 & $[0.89,\,1.05]$\\
+  \texttt{pilot}$\times$\texttt{post} & $\mathbf{-1.92}$ & 0.08 & $[-2.06,\,-1.77]$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{截距为对照组 2024 年的平均缺货率。其余系数的单位是百分点。同店两年记录可能相关，故按门店聚类。}
+  \medskip
+  在识别条件下，首批 40 家试点店 2025 年的平均缺货率降低约 \valuetext{1.92 个百分点}。
+\end{frame}
+
+% 16
+\begin{frame}[t]{\slidetitle}
+  \topic{如何在 Python 输出中找到交互项？}
+  \contextline{在\lab{did-replenish}{双重差分实验}中，\texttt{pilot} 表示首批试点，\texttt{post} 标记 2025 年。}
+  {\ttfamily\small
+  stockout \textasciitilde{} pilot*post\\[3pt]
+  stockout \textasciitilde{} pilot + post + pilot:post
+  \par}\medskip
+  两种写法都包含截距。输出中的 \texttt{pilot:post} 对应两组变化之差。
+  \small\begin{block}{100 家店，为什么用 99 个自由度？}
+  按门店聚类，自由度取聚类数减一。用临界值 $t_{0.975,99}$ 和聚类标准误计算 95\% 置信区间。
+  \end{block}
+  \tightmath
+  \[
+   -1.9156\ \pm\ t_{0.975,99}\times 0.0750\ \approx\ [-2.06,-1.77].
+  \]
+\end{frame}
+
+% 17
+\begin{frame}[t]{\slidetitle}
+  \topic{哪些变化也会影响两组的缺货率？}
+  \contextline{评估对象包括系统、订货规则和培训。判断一项变化是否会干扰比较，要先弄清它发生在哪家店、哪个月。}
+  \begin{itemize}
+  \item \textbf{提前培训。} 若试点店 12 月就按新规则订货，2024 年末的结果已可能受影响。应核对培训和实际执行日期。
+  \item \textbf{调走配送车辆。} 若对照店的车调给试点店，对照店的缺货率可能因此上升。用这个升幅作基准会夸大试点改善。
+  \item \textbf{另外开展促销。} 若只有试点店获赠促销资源，需求变化也会进入两组的变化之差。
+  \end{itemize}
+  \tablecomment{还应核查两组是否始终用同一方法记录缺货率，以及退出或缺报是否改变了组内门店构成。}
+\end{frame}
+
+% 18
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-inference}{平均效果还留下了哪些问题？}
+  \contextline{年度 DID 为 $-1.92$ 个百分点。若经理要决定下一步调查什么，可把问题分开。}
+  \twopanes{
+    \subhead{哪些店改善得更多？}
+    用上线前的门店规模或缺货率分组，在每组内找到可比的对照店。\par\medskip
+    需要直接检验两组处理效应之差。仅凭一组显著、另一组不显著，无法判断差异。
+  }{
+    \subhead{哪项措施带来了改善？}
+    更及时的订货和更稳定的配送，都可能降低缺货率。\par\medskip
+    订单和配送日志能提示机制。若要分开估计系统与培训的贡献，还需要两项安排分别变化的证据。
+  }
+  \emphline{现有月度记录还能回答一个问题。改善是在上线后立刻出现的吗？}
+\end{frame}
+
+\section{10.2 多期 DID 与动态效应}
+\booksubsection{10.2.1}{双向固定效应模型}
+
+% 19
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-did-pretrends}{图 10.3}{反事实、动态效应与平行趋势}
+  \withfigure{.60}{fig-did-pretrends-v4.png}{
+    \subhead{上排看未处理路径}
+    每点为一年。灰色虚线是设例中已知的反事实。两组可以沿直线变化，也可以一起波动。\par\medskip
+    \subhead{下排看逐期 DID}
+    以政策前最后一年为基期。只有 (c) 的组间差距在政策前已持续扩大。政策后的黑点比红点高出多少？
+  }
+\end{frame}
+
+% 20
+\begin{frame}[t]{\slidetitle}
+  \topic{原有的趋势差异怎样进入 DID？}
+  \contextline{在\booklink{fig-did-pretrends}{图 10.3(c)} 中，即使没有政策，处理组每年也会比对照组多增长 0.3 个单位。以政策前最后一年为基期，差距逐年累积。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrrr@{}}
+  \toprule
+  相对年份 & 设定的 ATT & 逐期 DID & 多计的部分\\
+  \midrule
+  0 & 0.6 & 0.9 & $0.9-0.6=0.3$\\
+  $+1$ & 1.2 & 1.8 & $1.8-1.2=0.6$\\
+  $+2$ & 1.8 & 2.7 & $2.7-1.8=0.9$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{这组数字只用于说明趋势不同的后果。实际研究中无法直接观测处理组在政策后未接受处理的结果，也就无法照抄最后一列的算法得到偏差。}
+\end{frame}
+
+% 21
+\begin{frame}[t]{\slidetitle}
+  \topic{双向固定效应能吸收哪些差异？\hfill \eqsource{eq-did-twfe}{10.5}}
+  \contextline{双向固定效应 (Two-Way Fixed Effects，TWFE)}
+  \tightmath
+  \[
+   Y_{it}=\alpha_{i}+\lambda_{t}+\tau D_{it}+\varepsilon_{it}.
+  \]
+  \small\twopanes{
+    \subhead{门店固定效应 $\alpha_{i}$}
+    某店位于繁忙商圈。门店效应吸收这类不随时间变化的水平差异。
+  }{
+    \subhead{月份固定效应 $\lambda_{t}$}
+    节假日带来共同的需求变化。月份效应吸收各店共同经历的冲击。
+  }
+  \begin{block}{若试点店所在商圈的需求增长更快}
+  这种变化因店而异，两类固定效应无法消除。此时需重新判断两组的未处理趋势是否平行。
+  \end{block}
+\end{frame}
+
+% 22
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-multiple-periods}{年度 DID 和月度回归各用什么作基准？}
+  \contextline{同一批 40 家店在 2025 年 1 月上线。对照店有 60 家。两种回归都按门店聚类，评估期都是 2025 年。}
+  \tableformat\small
+  \begin{tabularx}{\textwidth}{@{}Lcrrr@{}}
+  \toprule
+  模型 & 事前参照 & 记录数 & 估计值 & 95\% 置信区间\\
+  \midrule
+  两期 DID & 2024 年 & 200 & $-1.92$ & $[-2.06,-1.77]$\\
+  月度 TWFE & 2020 至 2024 年 & 7,200 & $-1.93$ & $[-2.06,-1.79]$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{单位为百分点。月度回归每家店有 72 条记录，处理变量 $D_{it}$ 取当月是否已经上线的值，即 \texttt{active}。}
+  \medskip
+  在共同上线、面板平衡、等权且没有其他协变量的设定下，月度系数衡量上线后两组的平均差距相对于此前 60 个月平均差距的变化。这个数没有显示年内各月的差别。
+\end{frame}
+\booksubsection{10.2.2}{相对时间}
+
+% 23
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-event-time}{把日历季度换成相对时间}
+  \contextline{每三个月的缺货率等权平均为一个季度值。以 2025 年第一季度为第 0 期，其他季度按与它相隔的季度数编号。}
+  \tableformat\small
+  \begin{tabularx}{\textwidth}{@{}Lcccccc@{}}
+  \toprule
+  日历年份 & \multicolumn{2}{c}{2024 年} & \multicolumn{4}{c}{2025 年}\\
+  \cmidrule(lr){2-3}\cmidrule(l){4-7}
+  季度 & 第三 & 第四 & 第一 & 第二 & 第三 & 第四\\
+  相对时间 $k$ & $-2$ & $\mathbf{-1}$ & $\mathbf{0}$ & $+1$ & $+2$ & $+3$\\
+  含义 & 上线前 & \valuetext{基期} & \valuetext{上线} & \multicolumn{3}{c}{上线后的三个季度}\\
+  \bottomrule
+  \end{tabularx}\par
+  \smallskip
+  从 2020 年第一季度到 2025 年底，共有 24 个季度。上线前 20 个，上线后 4 个。最早一期为 $k=-20$。
+  \emphline{2025 年第二季度是第 1 期。它的估计系数与哪一期比较？}
+\end{frame}
+\booksubsection{10.2.3}{事件研究模型}
+
+% 24
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-did-period-interaction}{表 10.5}{首个上线季度的交互项取值}
+  \contextline{用 $P_{k,t}$ 标记观察季度 $t$ 是否处于相对时期 $k$。当 $t$ 是 2025 年第一季度时，两组门店的 $P_{0,t}$ 都等于 1。}
+  \tableformat
+  \begin{tabularx}{\textwidth}{@{}Lrrr@{}}
+  \toprule
+  观察值 & $G_{i}$ & $P_{0,t}$ & $G_{i}\times P_{0,t}$\\
+  \midrule
+  试点门店，2025 年第一季度 & 1 & 1 & \valuetext{1}\\
+  对照门店，2025 年第一季度 & 0 & 1 & 0\\
+  试点门店，2025 年第二季度 & 1 & 0 & 0\\
+  对照门店，2025 年第二季度 & 0 & 0 & 0\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{交互项要求两个条件同时成立。若改为 $G_{i}\times P_{1,t}$，表中哪一行会取 1？}
+\end{frame}
+
+% 25
+\begin{frame}[t]{\slidetitle}
+  \topic{把一个上线系数拆成逐季系数\hfill \eqsource{eq-did-event-model}{10.6}}
+  \contextline{事件研究模型 (Event Study Model) 以 2024 年第四季度为基期。}
+  \tightmath
+  \[
+   \begin{aligned}
+   Y_{it}={}&\alpha_{i}+\lambda_{t}\\
+   &+\beta_{-20}(G_{i}\times P_{-20,t})+\cdots+\beta_{-2}(G_{i}\times P_{-2,t})\\
+   &+\beta_{0}(G_{i}\times P_{0,t})+\beta_{1}(G_{i}\times P_{1,t})\\
+   &+\beta_{2}(G_{i}\times P_{2,t})+\beta_{3}(G_{i}\times P_{3,t})+\varepsilon_{it}.
+   \end{aligned}
+  \]
+  \small
+  门店效应 $\alpha_{i}$ 吸收组别主效应，季度效应 $\lambda_{t}$ 吸收时期主效应。\par\medskip
+  相对于省略的 $k=-1$，19 个事前系数描述上线前的组间差距如何变化，4 个事后系数对应上线后的四个季度。
+\end{frame}
+
+% 26
+\begin{frame}[t]{\slidetitle}
+  \topic{第二季度与哪个季度比较？\hfill \eqsource{eq-did-dynamic}{10.7}\enspace \eqsource{eq-did-dynamic-next}{10.8}}
+  \contextline{用 $\bar Y_{T,k}$、$\bar Y_{C,k}$ 表示两组在相对季度 $k$ 的平均缺货率。}
+  \tightmath
+  \subhead{2025 年第一季度}
+  \[
+   \widehat\beta_{0}
+   =(\bar Y_{T,0}-\bar Y_{C,0})-\textcolor{FinLink}{(\bar Y_{T,-1}-\bar Y_{C,-1})}.
+  \]
+  \subhead{2025 年第二季度}
+  \[
+   \widehat\beta_{1}
+   =(\bar Y_{T,1}-\bar Y_{C,1})-\textcolor{FinLink}{(\bar Y_{T,-1}-\bar Y_{C,-1})}.
+  \]
+  \small 两式的蓝色括号都是 2024 年第四季度的组间差。若要比较第二季度相对第一季度的变化，应计算 $\widehat\beta_{1}-\widehat\beta_{0}$。事前的 $\widehat\beta_{-2}$ 又比较哪两个季度？
+\end{frame}
+
+% 27
+\begin{frame}[t]{\slidetitle}
+  \topic{为什么要省略一个季度？\hfill \eqsource{eq-did-event-compact}{10.9}}
+  \contextline{每条观测只属于一个季度，所以各期交互项相加恰好等于组别指标。}
+  \tightmath
+  \[
+   \sum\nolimits_{k=-20}^{3} G_{i}P_{k,t}=G_{i}\sum\nolimits_{k=-20}^{3}P_{k,t}=G_{i}.
+  \]
+  \small 门店效应已吸收 $G_{i}$。为避免完全共线性，省略 $k=-1$，其余交互项写成
+  \[
+   Y_{it}=\alpha_{i}+\lambda_{t}
+   +\sum_{\substack{k\in\mathcal K\\k\ne-1}}\beta_{k}
+   [G_{i}\mathbf{1}\{t-T_{0}=k\}]+\varepsilon_{it}.
+  \]
+  \small $T_{0}$ 是首次上线季度，$\mathcal K=\{-20,\ldots,3\}$。花括号中的条件成立时，示性函数取 1。基期系数按约定为零，图上只画空心点，不画置信区间。
+\end{frame}
+
+% 28
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-event-interactions}{用一列 Python 变量对照回归式}
+  \contextline{从 2020 年第一季度起按 1、2、3 依次编号。2025 年第一季度的季度编号是 21，减去 21 就得到相对时间。}
+  {\ttfamily\small
+  quarterly["event"] = quarterly["qtime"] - 21\par
+  quarterly["lag0"] = (\par
+  \hspace*{1.4em}quarterly["pilot"] * (quarterly["event"] == 0).astype(int)\par
+  )\par}
+  \medskip
+  \small \texttt{lag0} 在首批试点店的首个上线季度取 1，正好对应\booklink{tbl-did-period-interaction}{表 10.5} 的最后一列。
+  \par\medskip
+  \texttt{lead2} 标记试点店在 2024 年第三季度的记录，\texttt{lag1} 标记 2025 年第二季度的记录。省略 \texttt{lead1}，即省略基期。完整循环见\lab{did-replenish}{双重差分实验}。
+\end{frame}
+\booksubsection{10.2.4}{动态效应与事前平行趋势检验}
+
+% 29
+\begin{frame}[t]{\slidetitle}
+  \exhibit{fig-did-case-quarterly}{图 10.4}{首批试点的季度结果与动态 DID}
+  \withfigure{.57}{fig-did-case-quarterly-v4.png}{
+    \subhead{上图看缺货率 (\%)}
+    用 2024 年第四季度的组间差距平移对照组路径，画出试点组未上线时的反事实。\par\medskip
+    \subhead{下图看差距 (百分点)}
+    逐季读出实际值减反事实。误差线是按门店聚类计算的逐点 95\% 置信区间。\par\medskip
+    空心点为基期。上线后哪个季度的降幅最小？
+  }
+\end{frame}
+
+% 30
+\begin{frame}[t]{\slidetitle}
+  \exhibit{tbl-did-dynamic-results}{表 10.6}{首批试点的季度动态效果}
+  \tableformat\small\renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\textwidth}{@{}Lrrr@{}}
+  \toprule
+  上线后季度 & 相对时期 & DID (个百分点) & 95\% 置信区间\\
+  \midrule
+  2025 年第一季度 & $0$ & $-1.52$ & $[-1.78,-1.27]$\\
+  2025 年第二季度 & $+1$ & $-2.02$ & $[-2.32,-1.71]$\\
+  2025 年第三季度 & $+2$ & $-2.00$ & $[-2.24,-1.76]$\\
+  2025 年第四季度 & $+3$ & $-2.14$ & $[-2.32,-1.95]$\\
+  \bottomrule
+  \end{tabularx}
+  \tablecomment{第一季度的降幅约为 1.52 个百分点，后三个季度约为 2 个百分点。若要判断第二、三季度的效果有无差别，还需检验两个系数之差。}
+  \begin{block}{四个季度的平均数为什么不一定等于年度 DID？}
+  季度估计都用 2024 年第四季度作基期。年度 DID 用 2024 年全年作基期。
+  \end{block}
+\end{frame}
+
+% 31
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-dynamic-results}{事前检验的 $p$ 值为 0.96，能说明什么？}
+  \contextline{联合检验 19 个事前季度的组间差距是否都与基期相同。}
+  \tightmath
+  \[
+   H_{0}:\ \beta_{-20}=\beta_{-19}=\cdots=\beta_{-2}=0.
+  \]
+  检验得到 $F=0.50$、$p=0.96$。在 5\% 水平下，不能拒绝原假设。
+  \begin{block}{还有什么看不到？}
+  试点店在 2025 年未上线时的走势仍是反事实。即使两组事前变化接近，试点店也可能在上线时同时得到额外配送支持。
+  \end{block}
+  \small 小幅的趋势差异也可能难以检出。应结合\booklink{fig-did-case-quarterly}{图 10.4} 的形态、区间宽度和实施记录判断平行趋势是否可信。
+\end{frame}
+\booksubsection{10.2.5}{分批实施的 DID}
+
+% 32
+\begin{frame}[t]{\slidetitle}
+  \linkedtopic{sec-did-review}{分批上线后，谁还可以作对照？}
+  \contextline{2026 和 2027 年，原对照店分批上线。哪些店还可以提供未处理结果？}
+  \small\subhead{以 2026 年上线的门店为例}
+  \begin{itemize}
+    \item 2025 年首批店早已使用系统。若它们在第二年继续适应，缺货率的变化里还含有系统效果的变化。
+    \item 可以考察截至评价时点仍未上线的店，核查它们有无提前调整，以及未处理时的变化能否代表这一批店。
+  \end{itemize}
+  \begin{block}{先明确批次和评价时期}
+  按首次上线时间分批，逐期列出能用的对照。若某期已找不到合适的未处理店，现有数据就无法支持这项比较。
+  \end{block}
+\end{frame}
+
+\section{双重差分小结}
+\renewcommand{\slidetitle}{第 10 章\enspace 双重差分小结}
+
+% 33
+\begin{frame}[t]{\slidetitle}
+  \topic{为什么自身下降 0.95 个百分点，估计降幅却有 1.92？}
+  评估对象为首批 40 家试点店，比较基准来自 60 家对照店。
+  \tightmath
+  \[
+   \widehat\tau_{\mathrm{DID}}=
+   \underbrace{(-0.95)}_{\Delta\bar Y_{T}}
+   -\underbrace{(+0.97)}_{\Delta\bar Y_{C}}
+   =\textcolor{FinTeal}{\mathbf{-1.92}}.
+  \]
+  \small 若平行趋势、无提前反应和无外溢等条件成立，试点店的实际缺货率比估计的未上线结果低约 1.92 个百分点。
+  \par\smallskip
+  \textbf{年度与季度。} \booklink{tbl-did-regression-results}{表 10.4} 给出全年平均效果和区间。\booklink{tbl-did-dynamic-results}{表 10.6} 显示第一季度降幅较小，后续三个季度均在 2 个百分点左右。
+  \emphline{若只关心 1 号店，怎样从 60 家候选店中为它构造\booklink{sec-causal-scm}{合成对照}？}
+\end{frame}
+
+\end{document}

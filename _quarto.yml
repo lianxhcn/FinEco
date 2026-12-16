@@ -110,6 +110,8 @@ project:
     - "lectures/dsed-book/logit-lecture.pdf"
     - "lectures/dsed-book/machine-learning-lecture.pdf"
     - "lectures/dsed-book/panel-causal-lecture.pdf"
+    - "lectures/dsed-book/panel-causal-did-slides.pdf"
+    - "lectures/dsed-book/panel-causal-scm-slides.pdf"
     - "lectures/dsed-book/tree-model-lecture.pdf"
     - "figs/raw/fineco-fig02-icon-40-20260909-150949.png"
     - resources/monte-carlo/downloads/*.zip
