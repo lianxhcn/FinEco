@@ -1,0 +1,53 @@
+% !TeX program = xelatex
+% FinEco LN429 • 课堂版。标准宽屏，单位 bp 与 PDF/PPT 的 pt 相同。
+\documentclass[aspectratio=169,11pt,t]{beamer}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\usepackage{booktabs,unicode-math}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\newcommand{\code}[1]{{\ttfamily\sz{20}{26}#1}}
+\geometry{paperwidth=960bp,paperheight=540bp}
+\setmonofont{Consolas}
+\setmainfont{Times New Roman}
+\setsansfont{Microsoft YaHei}
+\setCJKmainfont{ch11-regular.ttf}
+\setCJKsansfont{Microsoft YaHei}\setCJKmonofont{Microsoft YaHei}
+\setmathfont{Cambria Math}
+\hypersetup{pdftitle={第 11 章　机器学习基础},pdfauthor={连玉君}}
+\definecolor{Navy}{HTML}{10233D}
+\definecolor{Ink}{HTML}{090E15}
+\definecolor{Teal}{HTML}{090E15}
+\definecolor{Mist}{HTML}{FFFFFF}
+\definecolor{Muted}{HTML}{090E15}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=Navy}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=48bp,text margin right=48bp}
+\newcommand{\sz}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\book}[2]{\href{https://lianxhcn.github.io/FinEco/lectures/dsed-book/machine-learning.html\##1}{\textcolor{Navy}{#2}}}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=48bp,ht=42bp,dp=19bp]{frametitle}
+    \sffamily\bfseries\sz{27}{32}\insertframetitle
+  \end{beamercolorbox}%
+}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=18bp,dp=14bp]{footline}
+    \hbox to \paperwidth{\hfil\rmfamily\sz{16}{18}\insertframenumber\enspace/\enspace\inserttotalframenumber\hskip30bp}
+  \end{beamercolorbox}%
+}
+% 仅在左侧正文栏排版。右侧为连续白底，不设线条。
+\newenvironment{leftpage}[1]{%
+  \begin{minipage}[t]{#1bp}\raggedright\rmfamily\sz{23}{35}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+}{\par\end{minipage}}
+\newcommand{\ask}[1]{{\sffamily\bfseries\sz{25}{33}\color{Navy}#1\par}}
+\newcommand{\hint}[1]{{\sz{20}{27}\color{Muted}#1\par}}
+\newcommand{\mathrow}[1]{{\sz{24}{30}\makebox[\linewidth][c]{$\displaystyle #1$}\par}}
+\newcommand{\eqrow}[3]{{\sz{24}{30}\makebox[\linewidth][c]{$\displaystyle #1$}%
+  \llap{\sz{19}{23}\book{#2}{(#3)}}\par}}
+
+\newcommand{\focus}[1]{{\color{black}\sz{23}{34}#1\par}}
+\newcommand{\lab}[2]{\href{https://lianxhcn.github.io/FinEco/notebooks/dsed-book/machine-learning/dsed-ml01-#1.html}{\textcolor{Navy}{#2}}}
+\renewcommand{\strong}[1]{{\sffamily\bfseries #1}}

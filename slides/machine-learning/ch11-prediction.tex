@@ -1,0 +1,757 @@
+% !TeX program = xelatex
+\input{fineco-ch11.tex}
+\hypersetup{pdftitle={第 11 章 机器学习基础 上篇}}
+\begin{document}
+{
+\setbeamercolor{background canvas}{bg=Navy}
+\begin{frame}[plain,t]
+\vspace*{58bp}
+{\sffamily\sz{23}{30}\color{Mist}金融计量经济学\quad LN429\par}
+\vspace{49bp}
+{\sffamily\sz{24}{32}\color{white}第 11 章\qquad 上篇\quad 11.1–11.4\par}
+\vspace{11bp}
+{\sffamily\bfseries\sz{36}{45}\color{white}机器学习基础\par}
+\vspace{17bp}
+{\color{Mist}\rule{104bp}{2bp}\par}
+\vspace{18bp}
+{\sz{23}{32}\color{white}预测、正则化与交叉验证\par}
+\vfill
+{\sffamily\sz{20}{26}\color{white}连玉君\qquad 中山大学岭南学院\par}
+\vspace{46bp}
+\end{frame}
+}
+
+\section{11.1 机器学习与预测}
+% 2 主讲
+\begin{frame}{11.1\quad 机器学习与预测}
+\begin{leftpage}{652}
+\ask{挂牌时，怎样预测一套住房的成交单价？}
+\vspace{21bp}
+一套住房面积为 100 平方米，最终以 400 万元成交。它的成交单价是每平方米 4 万元。\par
+\vspace{21bp}
+如果回到挂牌当天，我们知道面积、房龄和朝向。\\那时，我们还不知道最终成交总价。\par
+\vspace{21bp}
+\focus{有人把成交总价也交给模型，预测几乎没有误差。这样的模型能在挂牌时使用吗？}
+\vspace{13bp}
+\hint{本页为手算例。后面用广州链家成交资料说明如何界定任务。}
+\end{leftpage}
+\end{frame}
+
+\section{11.1.1 预测任务}
+% 3 主讲
+\begin{frame}{11.1.1\quad 预测任务}
+\begin{leftpage}{624}
+\ask{一行数据代表什么？}
+\vspace{21bp}
+广州链家成交表中还包括车位。先筛出住房记录，\\再把一套住房的一次成交作为一条观察值。\par
+\vspace{21bp}
+记成交单价为 $Y$，挂牌时可用的特征为 $X$。\\用过去的成交记录估计预测规则 $\widehat f$。\par
+\vspace{13bp}
+\mathrow{\widehat y=\widehat f(x).}
+\vspace{21bp}
+对一套特征取值为 $x$ 的新房源，$\widehat y$ 表示预测单价。\\如果房龄按成交日期计算，挂牌时该怎样取值？\par
+\end{leftpage}
+\end{frame}
+
+% 4 选讲
+\begin{frame}{11.1.1\quad 预测任务}
+\begin{leftpage}{708}
+\ask{三个原始特征能生成多少列？}
+\vspace{16bp}
+假设模型使用面积、房龄和朝向，朝向有八类。\\保留截距，选一类朝向作参考组。\par
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}\toprule
+原始信息 & 进入回归的列数\\\midrule
+面积 & 1\\
+房龄和房龄平方 & 2\\
+朝向的虚拟变量 & 7\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+合计 10 列，再加截距，共估计 11 个系数。\\若把小区编号也当作连续数值，斜率该怎样解释？\par
+\end{leftpage}
+\end{frame}
+
+\section{11.1.2 机器学习的类型}
+% 5 主讲
+\begin{frame}{11.1.2\quad 机器学习的类型}
+\begin{leftpage}{652}
+\ask{预测价格和寻找相似住房，任务有何不同？}
+\vspace{21bp}
+\strong{监督学习}用已知结果训练模型。\\预测单价属于回归，预测一个月内能否成交属于分类。\par
+\vspace{21bp}
+\strong{无监督学习}没有预先指定的结果变量。\\例如，只按面积、房龄与地段把相近的住房分在一起。\par
+\vspace{21bp}
+\focus{如果把预测目标从明年的 ROA 改为明年是否亏损，\\应怎样改变输出和评价指标？}
+\end{leftpage}
+\end{frame}
+
+\section{11.1.3 预测误差与评价指标}
+% 6 主讲
+\begin{frame}{11.1.3\quad 预测误差与评价指标}
+\begin{leftpage}{624}
+\ask{平均误差为零，预测就准确吗？}
+\vspace{16bp}
+第 $i$ 条记录的实际值减去预测值，得到预测误差。\par
+\vspace{13bp}
+\mathrow{e_{i}=y_{i}-\widehat y_{i}.}
+\vspace{16bp}
+$e_{i}>0$ 表示低估，$e_{i}<0$ 表示高估。\par
+\vspace{16bp}
+两套房的实际单价为 3 和 4，预测值都是 3.5。\\两次误差分别为 $-0.5$ 和 $0.5$，平均值恰好为零。\par
+\vspace{16bp}
+\focus{怎样保留误差的大小，又避免正负抵消？}
+\vspace{13bp}
+\hint{构造例，单价单位为万元/平方米。}
+\end{leftpage}
+\end{frame}
+
+% 7 主讲
+\begin{frame}{11.1.3\quad 预测误差与评价指标}
+\begin{leftpage}{624}
+\ask{大误差应该占多大权重？}
+\vspace{21bp}
+在同一批 $m$ 条评价记录上，可以比较均方误差 (MSE) 和平均绝对误差 (MAE)。\par
+\vspace{13bp}
+\eqrow{\begin{aligned}\operatorname{MSE}&=\frac{1}{m}\sum_{i=1}^{m}(y_{i}-\widehat y_{i})^{2},\\ \operatorname{MAE}&=\frac{1}{m}\sum_{i=1}^{m}|y_{i}-\widehat y_{i}|.\end{aligned}}{eq-ml-errors}{11.1}
+\vspace{21bp}
+均方根误差 $\mathrm{RMSE}=\sqrt{\mathrm{MSE}}$ 与原结果单位相同。\par
+\vspace{21bp}
+\focus{误差从 1 变成 2，绝对损失和平方损失各变成原来的几倍？}
+\end{leftpage}
+\end{frame}
+
+% 8 主讲
+\begin{frame}{11.1.3\quad 预测误差与评价指标}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-loss-example}{表 11.1}　两次小失误和一次大失误}
+\vspace{13bp}
+\hint{三条构造记录，单价单位为万元/平方米。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrr@{}}\toprule
+记录 & 实际单价 & 模型 A 预测 & 模型 B 预测\\\midrule
+1 & 3.0 & 3.5 & 3.0\\
+2 & 4.0 & 3.5 & 4.0\\
+3 & 5.0 & 5.0 & 6.0\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+两个模型的 MAE 都是 $1/3$。模型 A 的误差分散在两套房上，\\模型 B 的误差集中在最后一套房上。\par
+\vspace{16bp}
+\focus{分别算出均方根误差 (RMSE)。更担心大失误时，你会选哪个模型？}
+\end{leftpage}
+\end{frame}
+
+\section{11.1.4 基准模型}
+% 9 主讲
+\begin{frame}{11.1.4\quad 基准模型}
+\begin{leftpage}{652}
+\ask{加入住房特征，预测能改善多少？}
+\vspace{21bp}
+上一页中，模型 A 的 RMSE 约为 0.408，模型 B 约为 0.577。要判断这两个成绩好不好，还要选一个比较基准。\par
+\vspace{21bp}
+在平方损失下，最好的常数预测是训练集均值。\\假设训练平均单价为 4，就给每套新房都预测 4。\par
+\vspace{21bp}
+\focus{对上一页的三套房，这个基准的 RMSE 约为 0.816。\\为何不能先看评价集的价格，再决定用哪个常数？}
+\vspace{13bp}
+\hint{模型比较要固定评价记录、单位和指标。}
+\end{leftpage}
+\end{frame}
+
+\section{11.2.1 模型复杂度}
+% 10 主讲
+\begin{frame}{11.2.1\quad 模型复杂度}
+\begin{leftpage}{624}
+\ask{已知真实曲线，为什么还要做模拟？}
+\vspace{21bp}
+在 $[-1,1]$ 上等距取 30 个位置，含两个端点。\\每个位置加上独立随机扰动，生成一次观测。\par
+\vspace{13bp}
+\eqrow{\begin{aligned}y_{i}&=1+2x_{i}-3x_{i}^{3}+\varepsilon_{i},\\ \varepsilon_{i}&\sim N(0,0.3^{2}).\end{aligned}}{eq-ml-cubic-dgp}{11.2}
+\vspace{21bp}
+拟合时只把 $x$ 和 $y$ 交给模型。\\我们保留真实的三次函数，供事后核对。\par
+\vspace{13bp}
+\hint{教学模拟，数据种子为 1102。这里的 $x$ 和 $y$ 不带住房价格单位。}
+\end{leftpage}
+\end{frame}
+
+% 11 主讲
+\begin{frame}{11.2.1\quad 模型复杂度}
+\begin{leftpage}{708}
+\ask{一个特征也能拟合出复杂曲线}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}\toprule
+模型 & 输入列 & 系数个数 (含截距)\\\midrule
+一次 & $x$ & 2\\
+三次 & $x,\ x^{2},\ x^{3}$ & 4\\
+九次 & $x,\ x^{2},\ldots,x^{9}$ & 10\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+这三个模型都可以用普通最小二乘法 (OLS) 估计。多项式对 $x$ 可以是弯曲的，对待估系数仍然是线性的。\par
+\vspace{16bp}
+\focus{九次模型能表示三次函数。多出的六个系数会拟合什么？}
+\end{leftpage}
+\end{frame}
+
+% 12 主讲
+\begin{frame}{11.2.1\quad 模型复杂度}
+\begin{leftpage}{714}
+\ask{\book{fig-ml-poly-fits}{图 11.1}　一次、三次和九次多项式的拟合}
+\vspace{8bp}
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=306bp,keepaspectratio]{figures/fig1.pdf}}\par
+\vspace{8bp}
+\hint{空心圆是模拟观测值，橙色点划线是真实函数。\\比较右端的蓝色实线和蓝色虚线，三次与九次拟合谁更接近真实函数？}
+\end{leftpage}
+\end{frame}
+
+\section{11.2.2 训练误差与样本外误差}
+% 13 主讲
+\begin{frame}{11.2.2\quad 训练误差与样本外误差}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-poly-train}{表 11.2}　哪条曲线最贴近训练样本？}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crr@{}}\toprule
+多项式次数 & 系数个数 (含截距) & 训练 RMSE\\\midrule
+1 & 2 & 0.5596\\
+3 & 4 & 0.2856\\
+9 & 10 & 0.2248\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+三个模型拟合的是同一组模拟观测。九次模型只需把高阶项的系数设为零，就能复制三次模型的拟合结果。\par
+\vspace{16bp}
+\focus{训练误差可以继续下降。换一批观测，排序还会一样吗？}
+\end{leftpage}
+\end{frame}
+
+\section{11.2.3 欠拟合与过拟合}
+% 14 主讲
+\begin{frame}{11.2.3\quad 欠拟合与过拟合}
+\begin{leftpage}{652}
+\ask{欠拟合和过拟合分别发生在哪里？}
+\vspace{21bp}
+\strong{欠拟合}　一次模型只能画出一条直线，捕捉不到真实曲线先降、再升、再降的变化。\par
+\vspace{21bp}
+\strong{过拟合}　九次曲线可能拟合训练样本中的随机波动。训练误差更小，样本外误差却可能变大。\par
+\vspace{21bp}
+回到现实的住房预测，我们看不到真实函数。\\怎样判断曲线多出来的弯曲是否有用？\par
+\vspace{21bp}
+\focus{先保留三次与九次两个候选，待会儿用留出的记录比较。}
+\end{leftpage}
+\end{frame}
+
+\section{11.2.4 偏差与方差}
+% 15 主讲
+\begin{frame}{11.2.4\quad 偏差与方差}
+\begin{leftpage}{708}
+\ask{固定一个位置，反复换训练数据}
+\vspace{16bp}
+假设在 $x_{0}=0$ 处，真实条件均值是 1。\\下面是假想的三次拟合，每次都预测同一个位置。\par
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+方法 & 第一次 & 第二次 & 第三次 & 平均预测\\\midrule
+A & 0.8 & 1.0 & 1.2 & 1.0\\
+B & 0.9 & 0.9 & 0.9 & 0.9\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+方法 A 平均预测恰好等于 1，但每次预测会变。\\方法 B 每次都相同，却总是低估 0.1。\par
+\vspace{16bp}
+\focus{哪种方法的偏差较小？哪种方法的预测方差较小？}
+\end{leftpage}
+\end{frame}
+
+% 16 选讲
+\begin{frame}{11.2.4\quad 偏差与方差}
+\begin{leftpage}{624}
+\ask{预测误差为何有三部分？}
+\vspace{21bp}
+固定 $x_{0}$，简记 $f=f(x_{0})$，$\widehat f=\widehat f(x_{0})$。\\新结果 $Y_{0}=f+\varepsilon_{0}$，新扰动独立于训练样本，\\均值为零，方差为 $\sigma^{2}$。\par
+\vspace{13bp}
+\eqrow{\begin{aligned}E[(Y_{0}-\widehat f)^{2}]&=(E[\widehat f]-f)^{2}\\&\quad+\operatorname{Var}(\widehat f)+\sigma^{2}.\end{aligned}}{eq-ml-bias-variance}{11.3}
+\vspace{21bp}
+右侧依次是偏差平方、预测方差和不可约误差。\par
+\vspace{21bp}
+\focus{即使知道真实条件均值，仍然无法预知哪一项？}
+\end{leftpage}
+\end{frame}
+
+% 17 主讲
+\begin{frame}{11.2.4\quad 偏差与方差}
+\begin{leftpage}{714}
+\ask{\book{fig-ml-bias-variance}{图 11.2}　增加次数，哪一部分误差还在上升？}
+\vspace{8bp}
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=306bp,keepaspectratio]{figures/fig2.pdf}}\par
+\vspace{8bp}
+\hint{模拟中，三次及以上的模型都能表示真实函数。偏差平方已降至零，\\预测方差还会增加。灰色点划线表示扰动方差 0.09。}
+\end{leftpage}
+\end{frame}
+
+% 18 选讲
+\begin{frame}{11.2.4\quad 偏差与方差}
+\begin{leftpage}{624}
+\ask{可以接受一点偏差吗？}
+\vspace{21bp}
+假设重复抽取训练样本，每次都在 $x_{0}$ 预测。\\若限制系数的大小，模型可能不再紧跟样本波动。\par
+\vspace{13bp}
+\mathrow{\Delta\mathrm{MSE}=\Delta\mathrm{Bias}^{2}+\Delta\mathrm{Var}.}
+\vspace{21bp}
+这里比较同一预测任务，不可约误差在相减时消去。\\偏差平方增加 0.01，预测方差减少 0.03，\\均方误差会怎样变化？\par
+\vspace{13bp}
+\hint{这是手算例。实际预测中，收益要靠留出记录评价。}
+\end{leftpage}
+\end{frame}
+
+\section{11.3.1 惩罚估计}
+% 19 主讲
+\begin{frame}{11.3.1\quad 惩罚估计}
+\begin{leftpage}{624}
+\ask{让拟合误差和系数大小一起决定估计值}
+\vspace{21bp}
+训练样本有 $n$ 条记录、$p$ 列特征，截距记为 $\beta_{0}$。\\第 $i$ 条记录的结果为 $y_{i}$，第 $j$ 项特征为 $x_{ij}$。\par
+\vspace{13bp}
+\eqrow{L(\beta_{0},\symbfit{\beta})=\frac{1}{2n}\sum_{i=1}^{n}\left(y_{i}-\beta_{0}-\sum_{j=1}^{p}x_{ij}\beta_{j}\right)^{2}.}{eq-ml-loss}{11.4}
+\vspace{21bp}
+OLS 使 $L$ 最小。除以 $2n$ 不改变最优系数。\par
+\vspace{21bp}
+\focus{如果两组系数的损失很接近，能否优先选择较小的一组？}
+\end{leftpage}
+\end{frame}
+
+% 20 主讲
+\begin{frame}{11.3.1\quad 惩罚估计}
+\begin{leftpage}{624}
+\ask{惩罚参数控制什么？}
+\vspace{21bp}
+用 $P$ 衡量斜率向量 $\symbfit{\beta}$ 的大小，截距不受惩罚。\\正则化回归同时考虑训练损失和惩罚。\par
+\vspace{13bp}
+\eqrow{\begin{aligned}(\widehat{\beta}_{0},\widehat{\symbfit{\beta}})&=\operatorname*{arg\,min}_{\beta_{0},\symbfit{\beta}}\big\{L(\beta_{0},\symbfit{\beta})+\lambda P(\symbfit{\beta})\big\}.\end{aligned}}{eq-ml-penalty}{11.5}
+\vspace{21bp}
+当 $\lambda=0$ 时，估计结果与 OLS 相同。\\$\lambda$ 越大，系数规模对目标函数的影响就越大。\par
+\vspace{21bp}
+\focus{在新记录上比较两个模型时，应该把惩罚也计入预测误差吗？}
+\end{leftpage}
+\end{frame}
+
+% 21 主讲
+\begin{frame}{11.3.1\quad 惩罚估计}
+\begin{leftpage}{624}
+\ask{距离从公里换成米，会影响惩罚吗？}
+\vspace{21bp}
+距离为 2 公里，也可以记为 2,000 米。要让两次预测相同，以米计的斜率只有原来的千分之一。\par
+\vspace{21bp}
+若直接惩罚斜率的绝对值，换单位就能改变惩罚。\\常见做法是用训练样本的均值和标准差转换特征。\par
+\vspace{13bp}
+\mathrow{z_{ij}=\frac{x_{ij}-\bar x_{j}}{s_{j}}.}
+\vspace{21bp}
+\focus{预测新住房时，$\bar x_{j}$ 和 $s_{j}$ 应当从哪里取得？}
+\end{leftpage}
+\end{frame}
+
+\section{11.3.2 岭回归}
+% 22 选讲
+\begin{frame}{11.3.2\quad 岭回归}
+\begin{leftpage}{624}
+\ask{一个标准化特征怎样简化目标函数？}
+\vspace{21bp}
+设特征均值为零，平方均值为 1，令 $\widetilde y_{i}=y_{i}-\bar y$。\\把 OLS 斜率记为 $b=n^{-1}\sum_{i}x_{i}\widetilde y_{i}$。\par
+\vspace{13bp}
+\mathrow{\begin{aligned}\frac{1}{2n}\sum_{i}(\widetilde y_{i}-x_{i}\beta)^{2}&=\frac{1}{2n}\sum_{i}\widetilde y_{i}^{2}-b\beta+\frac{1}{2}\beta^{2}\\&=C+\frac{1}{2}(\beta-b)^{2}.\end{aligned}}
+\vspace{21bp}
+$C$ 与待估斜率 $\beta$ 无关。后面比较两种惩罚时，可以略去它。\par
+\vspace{21bp}
+\focus{展开平方，哪一步用到了特征的平方均值为 1？}
+\end{leftpage}
+\end{frame}
+
+% 23 主讲
+\begin{frame}{11.3.2\quad 岭回归}
+\begin{leftpage}{624}
+\ask{平方惩罚如何改变回归系数？}
+\vspace{16bp}
+只用一个标准化特征，记 OLS 斜率为 $b$，\\待估斜率为 $\beta$，惩罚参数为 $\lambda\geq 0$。\par
+\vspace{16bp}
+略去与 $\beta$ 无关的常数，岭回归最小化\par
+\vspace{13bp}
+\mathrow{Q_{\mathrm{R}}(\beta)=\frac{1}{2}(\beta-b)^{2}+\frac{\lambda}{2}\beta^{2}.}
+\vspace{16bp}
+令导数 $(\beta-b)+\lambda\beta$ 等于零，得到\par
+\vspace{13bp}
+\eqrow{\widehat{\beta}_{\mathrm{R}}=\frac{b}{1+\lambda}.}{eq-ml-ridge-one}{11.6}
+\vspace{16bp}
+\focus{当 $b=0.8$，$\lambda=0.3$ 时，估计值是多少？}
+\end{leftpage}
+\end{frame}
+
+% 24 主讲
+\begin{frame}{11.3.2\quad 岭回归}
+\begin{leftpage}{708}
+\ask{岭回归把不同样本的估计拉近了多少？}
+\vspace{16bp}
+固定 $\lambda=1$，本例中每个 OLS 斜率都缩小一半。\par
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+手算例 & OLS 斜率 & 岭回归斜率\\\midrule
+训练样本 A & 0.6 & 0.3\\
+训练样本 B & 1.0 & 0.5\\
+两次估计的差距 & 0.4 & 0.2\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+当 $b$ 不为零时，有限的惩罚参数会保留它的符号。\\上一页的计算给出 $0.8/1.3\approx0.615$。\par
+\vspace{16bp}
+\focus{如果真斜率也不为零，向零收缩会付出什么代价？}
+\end{leftpage}
+\end{frame}
+
+\section{11.3.3 Lasso}
+% 25 主讲
+\begin{frame}{11.3.3\quad Lasso}
+\begin{leftpage}{624}
+\ask{绝对值惩罚为什么会产生零系数？}
+\vspace{16bp}
+仍用同一个标准化特征。Lasso 的目标函数为\par
+\vspace{13bp}
+\mathrow{Q_{\mathrm{L}}(\beta)=\frac{1}{2}(\beta-b)^{2}+\lambda|\beta|.}
+\vspace{16bp}
+在零点两侧分别求导，再检查零点，得到软阈值公式。\par
+\vspace{13bp}
+\eqrow{\widehat{\beta}_{\mathrm{L}}=\begin{cases}b-\lambda,&b>\lambda,\\0,&|b|\leq\lambda,\\ b+\lambda,&b<-\lambda.\end{cases}}{eq-ml-soft-threshold}{11.7}
+\vspace{16bp}
+\focus{固定 $b=0.8$。当 $\lambda$ 从 $0.8$ 增至 $1.2$ 时，估计值会变成负数吗？}
+\end{leftpage}
+\end{frame}
+
+% 26 选讲
+\begin{frame}{11.3.3\quad Lasso}
+\begin{leftpage}{624}
+\ask{零点处不能直接求导，怎么办？}
+\vspace{21bp}
+在正半轴令导数为零，得到 $\beta=b-\lambda$。\\这个解落在正半轴的条件是 $b>\lambda$。\par
+\vspace{21bp}
+在负半轴得到 $\beta=b+\lambda$，要求 $b<-\lambda$。\par
+\vspace{13bp}
+\mathrow{Q_{\mathrm L}'(0^{-})=-b-\lambda,\qquad Q_{\mathrm L}'(0^{+})=-b+\lambda.}
+\vspace{21bp}
+当左导数不大于零、右导数不小于零时，凸函数在零点取最小值。这恰好要求 $|b|\leq\lambda$。\par
+\end{leftpage}
+\end{frame}
+
+% 27 主讲
+\begin{frame}{11.3.3\quad Lasso}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-shrinkage}{表 11.3}　惩罚超过 0.8 后，估计值保持为零}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+$\lambda$ & OLS & 岭回归 & Lasso\\\midrule
+0.0 & 0.800 & 0.800 & 0.800\\
+0.3 & 0.800 & 0.615 & 0.500\\
+0.8 & 0.800 & 0.444 & 0.000\\
+1.2 & 0.800 & 0.364 & 0.000\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+在这个一维例子中，Lasso 只把超出阈值的部分留下，\\同时保留原来的符号。岭回归按比例收缩。\par
+\vspace{13bp}
+\hint{同一个 $\lambda$ 在两种惩罚下对应的约束强度可能不同。}
+\end{leftpage}
+\end{frame}
+
+% 28 主讲
+\begin{frame}{11.3.3\quad Lasso}
+\begin{leftpage}{714}
+\ask{\book{fig-ml-shrinkage-map}{图 11.3}　固定惩罚，改变 OLS 斜率}
+\vspace{8bp}
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=306bp,keepaspectratio]{figures/fig3.pdf}}\par
+\vspace{8bp}
+\hint{固定 $\lambda=0.5$。横轴为 OLS 斜率 $b$，纵轴为惩罚后的估计值。\\沿橙线从左往右读，找出 Lasso 估计值恰为零的整段区间。}
+\end{leftpage}
+\end{frame}
+
+% 29 选讲
+\begin{frame}{11.3.3\quad Lasso}
+\begin{leftpage}{624}
+\ask{两个系数怎样画在同一张图上？}
+\vspace{21bp}
+横轴、纵轴分别表示斜率 $\beta_{1}$ 和 $\beta_{2}$。每一点对应一组拟合值，也就对应一个残差平方和。\par
+\vspace{13bp}
+\mathrow{\operatorname{RSS}=\sum_{i=1}^{n}(y_{i}-\widehat y_{i})^{2}.}
+\vspace{21bp}
+把 RSS 相同的点连起来，就得到一条等高线。\\图中的椭圆中心是 OLS 解，往外走，RSS 增大。\par
+\vspace{21bp}
+\focus{如果 OLS 解落在允许的区域之外，怎样找到可行的最小值？}
+\end{leftpage}
+\end{frame}
+
+% 30 主讲
+\begin{frame}{11.3.3\quad Lasso}
+\begin{leftpage}{714}
+\ask{\book{fig-ml-geometry-constraints}{图 11.4}　等高线在哪里接触约束边界？}
+\vspace{8bp}
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=306bp,keepaspectratio]{figures/fig4.pdf}}\par
+\vspace{8bp}
+\hint{左右两图的约束尺度均为 1。由 OLS 点向外看，找到第一条接触边界的等高线。\\右图的接触点在横轴上。此时哪个系数为零？}
+\end{leftpage}
+\end{frame}
+
+% 31 选讲
+\begin{frame}{11.3.3\quad Lasso}
+\begin{leftpage}{624}
+\ask{菱形的边上也可能出现最优解}
+\vspace{21bp}
+用 $\tau$ 表示允许的系数规模。两种约束分别为\par
+\vspace{13bp}
+\mathrow{\begin{aligned}\mathrm{L2}:\quad &\sqrt{\beta_{1}^{2}+\beta_{2}^{2}}\leq\tau,\\ \mathrm{L1}:\quad &|\beta_{1}|+|\beta_{2}|\leq\tau.\end{aligned}}
+\vspace{21bp}
+菱形在坐标轴上有角点。若接触点落在两角之间的边上，两个系数都可以非零。\par
+\vspace{21bp}
+\focus{$\tau$ 限定可行区域，$\lambda$ 决定惩罚权重。二者如何对应，取决于数据和惩罚形式。}
+\end{leftpage}
+\end{frame}
+
+\section{11.3.4 相关特征与变量选择}
+% 32 主讲
+\begin{frame}{11.3.4\quad 相关特征与变量选择}
+\begin{leftpage}{624}
+\ask{为什么不能逐个处理多元 OLS 的系数？}
+\vspace{21bp}
+面积和卧室数都反映住房规模。改动面积的系数，也会改变留给卧室数解释的部分。\par
+\vspace{21bp}
+固定其余系数，第 $j$ 列面对的部分残差为\par
+\vspace{13bp}
+\mathrow{r_{i}^{(-j)}=\widetilde y_{i}-\sum_{k\ne j}x_{ik}\beta_{k}.}
+\vspace{21bp}
+一般要联合确定各项系数。若标准化后的列相互正交，即 $X'X/n=I_{p}$，才可把损失拆成独立的一维问题。\par
+\end{leftpage}
+\end{frame}
+
+% 33 主讲
+\begin{frame}{11.3.4\quad 相关特征与变量选择}
+\begin{leftpage}{714}
+\ask{\book{fig-ml-lasso-path}{图 11.5}　沿着一条曲线读 Lasso 系数路径}
+\vspace{8bp}
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=306bp,keepaspectratio]{figures/fig5.pdf}}\par
+\vspace{8bp}
+\hint{沿用多项式模拟，先标准化 $x$ 至 $x^{9}$。横轴向右，惩罚逐渐减弱。\\从最左端开始，观察哪些系数先离开零。仅凭这幅图能选定 $\lambda$ 吗？}
+\end{leftpage}
+\end{frame}
+
+% 34 主讲
+\begin{frame}{11.3.4\quad 相关特征与变量选择}
+\begin{leftpage}{624}
+\ask{预测相近，入选变量也会相同吗？}
+\vspace{21bp}
+两个标准化特征高度正相关。两个模型各选一列。\par
+\vspace{13bp}
+\mathrow{\widehat f_{A}=0.8x_{1},\qquad \widehat f_{B}=0.8x_{2}.}
+\vspace{21bp}
+当 $x_{1}$ 与 $x_{2}$ 接近时，两个预测只差 $0.8(x_{1}-x_{2})$，可入选的变量完全不同。\par
+\vspace{21bp}
+\focus{系数为零只说明当前模型没有单独使用这一列。要讨论经济作用，还需要什么证据？}
+\end{leftpage}
+\end{frame}
+
+\section{11.3.5 弹性网}
+% 35 主讲
+\begin{frame}{11.3.5\quad 弹性网}
+\begin{leftpage}{624}
+\ask{弹性网怎样结合两种惩罚？}
+\vspace{21bp}
+在同一个平方损失上增加混合惩罚 $\lambda P$。其中 $p$ 是斜率个数，$\eta$ 是混合比例。\par
+\vspace{13bp}
+\mathrow{P=\eta\sum_{j=1}^{p}|\beta_{j}|+\frac{1-\eta}{2}\sum_{j=1}^{p}\beta_{j}^{2}.}
+\vspace{21bp}
+$\eta=1$ 时得到 Lasso，$\eta=0$ 时得到岭回归。\\固定 $\eta$ 后，$\lambda$ 控制总体惩罚强度，截距仍不受罚。\par
+\vspace{21bp}
+\focus{有了两项参数，怎样公平比较不同组合的预测表现？}
+\end{leftpage}
+\end{frame}
+
+\section{11.4.1 验证集法与交叉验证}
+% 36 主讲
+\begin{frame}{11.4.1\quad 验证集法与交叉验证}
+\begin{leftpage}{652}
+\ask{为什么要留出一批最终测试记录？}
+\vspace{21bp}
+假设有 400 条住房记录。先单独留下 80 条，\\其余 320 条用于开发模型。\par
+\vspace{21bp}
+在开发集内再分出训练和验证两部分。每个候选参数都在同一批记录上训练，并预测相同的验证记录。\par
+\vspace{21bp}
+\focus{若验证记录恰好特别难预测，模型排名会改变吗？}
+\vspace{13bp}
+\hint{这是划分示意，尚未使用广州住房数据计算真实预测成绩。}
+\end{leftpage}
+\end{frame}
+
+% 37 主讲
+\begin{frame}{11.4.1\quad 验证集法与交叉验证}
+\begin{leftpage}{708}
+\ask{\book{fig-ml-cv-folds}{图 11.6}　五折交叉验证的轮换方式}
+\vspace{13bp}
+\hint{按讲义示意重排。320 条开发记录分为五折，每折 64 条。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}\toprule
+轮次 & 第 1 折 & 第 2 折 & 第 3 折 & 第 4 折 & 第 5 折\\\midrule
+第一轮 & \strong{验证} & 训练 & 训练 & 训练 & 训练\\
+第二轮 & 训练 & \strong{验证} & 训练 & 训练 & 训练\\
+第三轮 & 训练 & 训练 & \strong{验证} & 训练 & 训练\\
+第四轮 & 训练 & 训练 & 训练 & \strong{验证} & 训练\\
+第五轮 & 训练 & 训练 & 训练 & 训练 & \strong{验证}\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+每轮用 256 条训练，预测余下的 64 条。五轮之后，用全部开发记录重拟合，另留的 80 条只用于最终测试。\par
+\end{leftpage}
+\end{frame}
+
+\section{11.4.2 惩罚参数的选择}
+% 38 选讲
+\begin{frame}{11.4.2\quad 惩罚参数的选择}
+\begin{leftpage}{624}
+\ask{怎样汇总五折的验证误差？}
+\vspace{21bp}
+第 $k$ 折有 $n_{k}$ 条记录，集合记为 $I_{k}$。\\上标 $(-k)$ 表示拟合时没有使用第 $k$ 折。\par
+\vspace{13bp}
+\mathrow{\begin{aligned}\mathrm{MSE}_{k}(\lambda)&=\frac{1}{n_{k}}\sum_{i\in I_{k}}[y_{i}-\widehat f_{\lambda}^{(-k)}(x_{i})]^{2},\\ \mathrm{CV}(\lambda)&=\frac{1}{K}\sum_{k=1}^{K}\mathrm{MSE}_{k}(\lambda).\end{aligned}}
+\vspace{21bp}
+五折等大，选平均 MSE 最小的 $\lambda$。\par
+\vspace{21bp}
+\focus{为什么不能把训练时的惩罚项加进验证误差？}
+\end{leftpage}
+\end{frame}
+
+% 39 主讲
+\begin{frame}{11.4.2\quad 惩罚参数的选择}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-cv-example}{表 11.4}　只看第一折，会选哪个参数？}
+\vspace{13bp}
+\hint{手算构造，各折均报告 MSE，单位为 (万元/平方米)$^{2}$。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}\toprule
+$\lambda$ & 第 1 折 & 第 2 折 & 第 3 折 & 第 4 折 & 第 5 折 & 平均\\\midrule
+0.001 & 0.11 & 0.28 & 0.20 & 0.26 & 0.25 & 0.22\\
+0.010 & 0.15 & 0.22 & 0.18 & 0.20 & 0.20 & 0.19\\
+0.100 & 0.16 & 0.20 & 0.17 & 0.19 & 0.18 & 0.18\\
+1.000 & 0.30 & 0.36 & 0.31 & 0.34 & 0.34 & 0.33\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+第一折的最小值在第一行。合并五折后，第三行的平均误差最小，选 $\lambda=0.1$。\par
+\vspace{16bp}
+\focus{把 0.18 开平方后，怎样解释所得数值和单位？}
+\end{leftpage}
+\end{frame}
+
+% 40 主讲
+\begin{frame}{11.4.2\quad 惩罚参数的选择}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-poly-cv}{表 11.5}　回到同一组多项式模拟数据}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+次数 & 训练 RMSE & 各折 RMSE 均值 & 平均 MSE 的平方根\\\midrule
+1 & 0.5596 & 0.5670 & 0.5884\\
+3 & 0.2856 & 0.3308 & 0.3394\\
+4 & 0.2824 & 0.3291 & 0.3393\\
+9 & 0.2248 & 0.4676 & 0.4956\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+按最后一列比较一、三、九次模型，三次最好。\\把候选范围扩到一至九次，四次略优于三次。\par
+\vspace{16bp}
+\focus{真实函数是三次。为什么五折验证可能选到四次？}
+\end{leftpage}
+\end{frame}
+
+\section{11.4.3 预处理与信息泄漏}
+% 41 主讲
+\begin{frame}{11.4.3\quad 预处理与信息泄漏}
+\begin{leftpage}{652}
+\ask{先标准化再分折，会泄漏什么信息？}
+\vspace{21bp}
+本轮训练集只有两套房，面积为 80 和 100 平方米。\\验证集有一套，面积为 140 平方米。\par
+\vspace{21bp}
+训练均值为 90。如果先把三套房合并再计算，均值就变成了约 106.67。\par
+\vspace{21bp}
+\focus{即使不知道验证房的价格，\\它的面积也已经改变了训练时的转换规则。}
+\vspace{21bp}
+哪些填补、缩尾和特征筛选步骤也要放回训练折？\par
+\end{leftpage}
+\end{frame}
+
+% 42 主讲
+\begin{frame}{11.4.3\quad 预处理与信息泄漏}
+\begin{leftpage}{624}
+\ask{验证记录的标准化取值可以是 5 吗？}
+\vspace{16bp}
+按训练记录数作方差分母，训练标准差为\par
+\vspace{13bp}
+\mathrow{s=\sqrt{\frac{(80-90)^{2}+(100-90)^{2}}{2}}=10.}
+\vspace{16bp}
+训练记录转换为 $-1$ 和 $1$。验证记录沿用训练规则。\par
+\vspace{13bp}
+\mathrow{z_{\mathrm{valid}}=\frac{140-90}{10}=5.}
+\vspace{16bp}
+验证值完全可以超出训练值的范围。下一轮换了训练记录，再重新估计均值和标准差。\par
+\end{leftpage}
+\end{frame}
+
+\section{11.4.4 模型重拟合与测试评价}
+% 43 主讲
+\begin{frame}{11.4.4\quad 模型重拟合与测试评价}
+\begin{leftpage}{652}
+\ask{五折训练出了五个模型，最后用哪一个？}
+\vspace{21bp}
+五个模型帮助我们比较参数。锁定 $\lambda=0.1$ 后，把 320 条开发记录合在一起，重新估计标准化规则和系数。\par
+\vspace{21bp}
+此时才取出 80 条测试记录，用已经确定的规则预测。\\最低验证误差参与了选参，不能替代最终测试误差。\par
+\vspace{21bp}
+\focus{若看过测试误差后又修改了特征，下一次评价还独立吗？}
+\end{leftpage}
+\end{frame}
+
+\section{11.4.5 交叉验证的实现}
+% 44 选讲
+\begin{frame}{11.4.5\quad 交叉验证的实现}
+\begin{leftpage}{652}
+\ask{Python 怎样把标准化放进每一折？}
+\vspace{16bp}
+{\ttfamily\sz{20}{26}pipe = Pipeline([\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}\quad ("scale", StandardScaler()),\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}\quad ("lasso", Lasso(max\_iter=20000))])\par}
+\vspace{16bp}
+以上是讲义中的住房预测模板节选。把整条流水线交给 \code{GridSearchCV}，每轮只在训练折拟合转换和系数。\par
+\vspace{16bp}
+\code{lasso\_\_alpha} 对应 $\lambda$。25 个候选值各拟合五折，再用全部开发记录重拟合一次，共拟合 126 次。\par
+\vspace{13bp}
+\hint{\book{sec-ml-cv-python}{查看完整模板}。真实住房预测尚未运行。}
+\end{leftpage}
+\end{frame}
+
+% 45 选讲
+\begin{frame}{11.4.5\quad 交叉验证的实现}
+\begin{leftpage}{652}
+\ask{名字里有 test，就一定是测试集成绩吗？}
+\vspace{16bp}
+{\ttfamily\sz{20}{26}search.fit(X\_dev, y\_dev)\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}final\_model = search.best\_estimator\_\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}y\_pred = final\_model.predict(X\_test)\par}
+\vspace{16bp}
+\code{mean\_test\_score} 来自开发集内部的验证折。\\使用负 MSE 评分时，得分越大，误差越小。\par
+\vspace{16bp}
+\code{X\_test} 只在最后一行进入。将预测与实际结果比较，才得到最终测试成绩。\par
+\vspace{13bp}
+\hint{\lab{foundations}{配套实验　多项式拟合、正则化与交叉验证}}
+\end{leftpage}
+\end{frame}
+
+\section{上篇小结}
+% 46 主讲
+\begin{frame}{上篇小结}
+\begin{leftpage}{652}
+\ask{向同学解释为什么放弃九次模型}
+\vspace{21bp}
+九次模型的训练 RMSE 最低。换到留出记录上，它的验证误差高于三次模型。若任务是预测新记录，后一个比较更有用。\par
+\vspace{21bp}
+正则化让我们可以保留多项候选特征，同时限制系数规模。限制到什么程度，仍要交给验证数据判断。\par
+\vspace{21bp}
+\focus{若 Lasso 把某个斜率压到零，能否说相应变量没有经济作用？下篇从这个问题开始。}
+\vspace{13bp}
+\hint{\book{sec-ml-summary}{回到讲义小结}\qquad\lab{foundations}{打开 Python 实验}}
+\end{leftpage}
+\end{frame}
+
+\end{document}

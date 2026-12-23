@@ -1,0 +1,665 @@
+% !TeX program = xelatex
+\input{fineco-ch11.tex}
+\hypersetup{pdftitle={第 11 章 机器学习基础 下篇}}
+\begin{document}
+{
+\setbeamercolor{background canvas}{bg=Navy}
+\begin{frame}[plain,t]
+\vspace*{58bp}
+{\sffamily\sz{23}{30}\color{Mist}金融计量经济学\quad LN429\par}
+\vspace{49bp}
+{\sffamily\sz{24}{32}\color{white}第 11 章\qquad 下篇\quad 11.5–11.7\par}
+\vspace{11bp}
+{\sffamily\bfseries\sz{36}{45}\color{white}机器学习基础\par}
+\vspace{17bp}
+{\color{Mist}\rule{104bp}{2bp}\par}
+\vspace{18bp}
+{\sz{23}{32}\color{white}变量选择、双重机器学习与金融应用\par}
+\vfill
+{\sffamily\sz{20}{26}\color{white}连玉君\qquad 中山大学岭南学院\par}
+\vspace{46bp}
+\end{frame}
+}
+
+\section{11.5 Lasso 的常用扩展}
+% 2 主讲
+\begin{frame}{11.5\quad Lasso 的常用扩展}
+\begin{leftpage}{652}
+\ask{Lasso 留下的变量，下一步怎样用？}
+\vspace{21bp}
+如果关心预测，可以保留收缩后的系数，也可以用入选变量重新估计。哪种做法好，取决于样本外误差。\par
+\vspace{21bp}
+如果关心培训对生产率的影响，只挑出最能预测生产率的变量，可能漏掉影响培训安排的因素。\par
+\vspace{21bp}
+\focus{取消惩罚后，哪些系数会更接近真值？}
+\end{leftpage}
+\end{frame}
+
+\section{11.5.1 Post-Lasso}
+% 3 主讲
+\begin{frame}{11.5.1\quad Post-Lasso}
+\begin{leftpage}{652}
+\ask{Post-Lasso 保留了什么，又改变了什么？}
+\vspace{21bp}
+模拟样本有 120 条记录、30 个相关特征。只有前三项的真实系数非零，依次为 1.5、$-1.0$ 和 0.7。\par
+\vspace{21bp}
+\strong{第一步}　在训练数据内选参并拟合 Lasso，保留非零系数对应的列。本次选中 21 列。\par
+\vspace{21bp}
+\strong{第二步}　保留同一批记录和同一个结果变量，只用这 21 列重新做 OLS，取消对斜率的惩罚。\par
+\vspace{21bp}
+\focus{如果第一步没有选中任何一列，第二步还可以估计什么？}
+\end{leftpage}
+\end{frame}
+
+% 4 主讲
+\begin{frame}{11.5.1\quad Post-Lasso}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-postlasso-coefficients}{表 11.6}　重新做 OLS 后，哪些系数更接近真值？}
+\vspace{13bp}
+\hint{模拟样本的前六项，均按原始变量单位报告。全模型 OLS 使用全部 30 项。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+特征 & 真系数 & 全模型 OLS & Lasso & Post-Lasso\\\midrule
+x1 & 1.500 & 1.391 & 1.390 & 1.411\\
+x2 & \ensuremath{-}1.000 & \ensuremath{-}0.959 & \ensuremath{-}0.757 & \ensuremath{-}0.957\\
+x3 & 0.700 & 0.713 & 0.492 & 0.609\\
+x4 & 0.000 & \ensuremath{-}0.155 & 0.000 & —\\
+x5 & 0.000 & 0.215 & 0.034 & 0.140\\
+x6 & 0.000 & \ensuremath{-}0.285 & \ensuremath{-}0.059 & \ensuremath{-}0.220\\
+\bottomrule\end{tabular*}\par}
+\vspace{13bp}
+\hint{看 x4 一行。Lasso 把系数压到零，第二步没有使用这一列，因此记为破折号。}
+\end{leftpage}
+\end{frame}
+
+% 5 主讲
+\begin{frame}{11.5.1\quad Post-Lasso}
+\begin{leftpage}{652}
+\ask{取消惩罚能纠正筛选错误吗？}
+\vspace{21bp}
+x2 的真系数为 $-1$。去掉惩罚后，\\估计值从 $-0.757$ 变成 $-0.957$，更接近真值。\par
+\vspace{21bp}
+x5 的真系数为零，却进入了第二步。它的估计值从 0.034 增至 0.140，反而离真值更远。\par
+\vspace{21bp}
+再看 x3。两次 OLS 用了不同的解释变量。\\样本相同，系数却从 0.713 变为 0.609。\par
+\vspace{21bp}
+\focus{仅凭这张系数表，能判断哪个模型更会预测吗？}
+\end{leftpage}
+\end{frame}
+
+% 6 选讲
+\begin{frame}{11.5.1\quad Post-Lasso}
+\begin{leftpage}{652}
+\ask{在验证折外，哪些步骤必须重做？}
+\vspace{16bp}
+每轮只用训练部分选出 Lasso 变量，再在同一训练部分用入选变量拟合 OLS。用第二步模型预测留出折。\par
+\vspace{16bp}
+{\ttfamily\sz{20}{26}selected = X.columns[\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}\quad np.abs(search.best\_estimator\_["lasso"].coef\_) > 1e-10\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}]\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}post = LinearRegression().fit(X[selected], y)\par}
+\vspace{13bp}
+\hint{节选自\lab{foundations}{基础实验}，本例入选名单非空。直接套用第二步的常规 $t$ 检验，未计入第一步选择变量的不确定性。}
+\end{leftpage}
+\end{frame}
+
+\section{11.5.2 Group Lasso}
+% 7 主讲
+\begin{frame}{11.5.2\quad Group Lasso}
+\begin{leftpage}{652}
+\ask{要保留住房朝向，还是只保留某几个方向？}
+\vspace{21bp}
+朝向有八类。选定参考组后，\\模型包含截距和七列朝向虚拟变量。\par
+\vspace{21bp}
+普通 Lasso 可以逐列筛选。如果问题是整组朝向信息是否有用，可以预先把七列划为一组，使用 Group Lasso。\par
+\vspace{21bp}
+删除这一组时，七个系数一起归零。保留这一组时，各方向相对参考组的差异仍可不同。\par
+\vspace{21bp}
+\focus{一组入选，是否要求组内每个系数都非零？}
+\end{leftpage}
+\end{frame}
+
+% 8 选讲
+\begin{frame}{11.5.2\quad Group Lasso}
+\begin{leftpage}{652}
+\ask{分组的理由来自哪里？}
+\vspace{21bp}
+按共同来源分组，可以把房龄、房龄平方和更高次项放在一起。\\按经济含义分组，可以把高管持股、薪酬和独立董事比例放入公司治理组。\par
+\vspace{21bp}
+估计前先说明分组依据、各列尺度和组权重。分组方式一变，模型可以保留或删除的信息也随之改变。\par
+\vspace{21bp}
+\focus{如果经营者只想知道加入整套治理信息是否值得收集，应该比较哪两个预测方案？}
+\end{leftpage}
+\end{frame}
+
+\section{11.6.1 函数形式误设}
+% 9 主讲
+\begin{frame}{11.6.1\quad 函数形式误设}
+\begin{leftpage}{652}
+\ask{培训强度与生产率为何会同时变化？}
+\vspace{21bp}
+企业根据员工原有技能、岗位经历和过去的生产率安排培训。这些背景也会影响培训后的生产率。\par
+\vspace{21bp}
+记培训强度为 $D$，培训后的生产率为 $Y$。\\用 $X$ 表示培训前观察到的背景变量。\par
+\vspace{21bp}
+如果企业优先培训基础薄弱的员工，直接比较培训多和培训少的人，可能低估培训带来的收益。\par
+\vspace{21bp}
+\focus{只把各项背景变量的一次项放入回归，足以控制这些差异吗？}
+\end{leftpage}
+\end{frame}
+
+% 10 主讲
+\begin{frame}{11.6.1\quad 函数形式误设}
+\begin{leftpage}{624}
+\ask{部分线性模型保留了哪一项限制？}
+\vspace{21bp}
+设 $\theta_{0}$ 为培训强度的恒定边际效应，$g_{0}(X)$ 表示背景变量的作用，$U$ 是剩余扰动。\par
+\vspace{13bp}
+\eqrow{\begin{aligned}Y&=\theta_{0}D+g_{0}(X)+U,\\ E[U\mid D,X]&=0.\end{aligned}}{eq-ml01-ddml-plr}{11.8}
+\vspace{21bp}
+允许 $g_{0}$ 有非线性和交互作用，但 $D$ 仍以线性形式进入。用 Lasso 筛选平方项，要先把它们放入候选特征。\par
+\vspace{21bp}
+\focus{如果遗漏的能力同时影响培训与生产率，哪项条件会有问题？}
+\end{leftpage}
+\end{frame}
+
+\section{11.6.2 双重残差化}
+% 11 主讲
+\begin{frame}{11.6.2\quad 双重残差化}
+\begin{leftpage}{624}
+\ask{从 FWL 定理到两次预测}
+\vspace{21bp}
+在线性回归中，FWL 定理允许我们从 $Y$ 和 $D$ 中分别扣除同一组控制变量解释的部分，再做残差回归。\par
+\vspace{21bp}
+双重机器学习 (DDML) 分别估计两个条件均值。\par
+\vspace{13bp}
+\mathrow{\ell_{0}(X)=E[Y\mid X],\qquad m_{0}(X)=E[D\mid X].}
+\vspace{21bp}
+一个预测生产率，另一个预测培训强度。两次预测可以选择不同的特征和参数。\par
+\end{leftpage}
+\end{frame}
+
+% 12 主讲
+\begin{frame}{11.6.2\quad 双重残差化}
+\begin{leftpage}{624}
+\ask{从结果中减去什么，才能消掉背景影响？}
+\vspace{16bp}
+对式 (11.8) 给定 $X$ 取条件期望，得到\par
+\vspace{13bp}
+\mathrow{\ell_{0}(X)=\theta_{0}m_{0}(X)+g_{0}(X).}
+\vspace{16bp}
+所以，用 $X$ 预测 $Y$ 得到的条件均值还包含预计培训强度的贡献。用原方程减去上式，得到\par
+\vspace{13bp}
+\eqrow{Y-\ell_{0}(X)=\theta_{0}\{D-m_{0}(X)\}+U.}{eq-ml01-ddml-residual}{11.9}
+\vspace{16bp}
+\focus{控制背景后，若所有人的培训强度都恰好等于预测值，还能估计培训效应吗？}
+\end{leftpage}
+\end{frame}
+
+% 13 主讲
+\begin{frame}{11.6.2\quad 双重残差化}
+\begin{leftpage}{708}
+\ask{先替一名员工计算两项残差}
+\vspace{13bp}
+\hint{假想记录。根据培训前的背景预测这名员工的培训强度和生产率。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+变量 & 实际值 & 背景预测值 & 实际减预测\\\midrule
+培训强度 & 3 & 2 & 1\\
+生产率 & 12 & 10 & 2\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+这名员工的培训强度比预期高 1，生产率比预期高 2。\\生产率的偏离还包含个人扰动。\par
+\vspace{16bp}
+\focus{能否把 $2/1$ 当成培训效应？还需要哪些人的记录？}
+\end{leftpage}
+\end{frame}
+
+% 14 主讲
+\begin{frame}{11.6.2\quad 双重残差化}
+\begin{leftpage}{624}
+\ask{只预测生产率，为什么会遗漏关键变量？}
+\vspace{21bp}
+令 $X,V,U$ 相互独立，均值为零、方差为一。\\构造一个培训系数为 1 的例子。\par
+\vspace{13bp}
+\mathrow{\begin{aligned}D&=-X+V,\\Y&=D+X+U=V+U.\end{aligned}}
+\vspace{21bp}
+$X$ 影响培训安排，却不能改善对 $Y$ 的条件均值预测。\\此时 $\ell_{0}(X)=0$，而 $m_{0}(X)=-X$。\par
+\vspace{21bp}
+\focus{只看结果预测时，模型会给 $X$ 多大权重？}
+\end{leftpage}
+\end{frame}
+
+% 15 主讲
+\begin{frame}{11.6.2\quad 双重残差化}
+\begin{leftpage}{624}
+\ask{同一例子，两种斜率为何相差一倍？}
+\vspace{16bp}
+只对 $Y$ 残差化时，$Y$ 不变。对原始 $D$ 回归，得到\par
+\vspace{13bp}
+\mathrow{\frac{\operatorname{Cov}(D,Y)}{\operatorname{Var}(D)}=\frac{\operatorname{Var}(V)}{\operatorname{Var}(-X+V)}=\frac{1}{2}.}
+\vspace{16bp}
+再从 $D$ 中扣除 $-X$，得到 $V$。把 $V+U$ 对 $V$ 回归，斜率变为\par
+\vspace{13bp}
+\mathrow{\frac{\operatorname{Cov}(V,V+U)}{\operatorname{Var}(V)}=1.}
+\vspace{16bp}
+\focus{第二次预测去掉了培训强度中的哪部分差异？}
+\end{leftpage}
+\end{frame}
+
+\section{11.6.3 正交性与估计误差}
+% 16 主讲
+\begin{frame}{11.6.3\quad 正交性与估计误差}
+\begin{leftpage}{624}
+\ask{两个辅助模型估得不准，会怎样影响斜率？}
+\vspace{21bp}
+令 $W=(Y,D,X)$。用 $\ell$ 和 $m$ 分别近似两个条件均值。残差回归的一阶条件对应以下得分函数。\par
+\vspace{13bp}
+\eqrow{\begin{aligned}\psi(W;\theta,\ell,m)={}&[D-m(X)]\\&{}\times[Y-\ell(X)-\theta\{D-m(X)\}].\end{aligned}}{eq-ml01-ddml-score}{11.10}
+\vspace{21bp}
+在真值处，得分的总体期望为零。若辅助函数发生小幅变化，期望的一阶变化仍为零，就称为 Neyman 正交性。\par
+\vspace{21bp}
+\focus{这个性质能减弱哪些误差的影响？}
+\end{leftpage}
+\end{frame}
+
+% 17 选讲
+\begin{frame}{11.6.3\quad 正交性与估计误差}
+\begin{leftpage}{624}
+\ask{把预测误差代回得分函数}
+\vspace{21bp}
+固定训练得到的函数，在新观察值上定义\\$e_{\ell}=\ell-\ell_{0}$、$e_{m}=m-m_{0}$，记 $V=D-m_{0}(X)$。\par
+\vspace{13bp}
+\mathrow{\begin{aligned}D-m(X)&=V-e_{m},\\ Y-\ell(X)-\theta_{0}\{D-m(X)\}&=U-e_{\ell}+\theta_{0}e_{m}.\end{aligned}}
+\vspace{21bp}
+两行相乘。由于 $E[V\mid X]=0$，$V$ 与只依赖 $X$ 的误差项相乘后期望为零。\par
+\vspace{21bp}
+\focus{再用 $E[U\mid D,X]=0$，还能消去哪几项？}
+\end{leftpage}
+\end{frame}
+
+% 18 主讲
+\begin{frame}{11.6.3\quad 正交性与估计误差}
+\begin{leftpage}{624}
+\ask{一阶误差消失后，还剩下什么？}
+\vspace{21bp}
+记 $e_{\ell}$ 和 $e_{m}$ 为两项预测函数与真实条件均值之差。把两项误差代入得分并取期望，得到\par
+\vspace{13bp}
+\eqrow{\begin{aligned}E[\psi(W;\theta_{0},\ell,m)]={}&E[e_{m}(X)e_{\ell}(X)]\\&-\theta_{0}E[e_{m}(X)^{2}].\end{aligned}}{eq-ml01-ddml-error}{11.11}
+\vspace{21bp}
+如果两项误差都减半，右侧两项各缩为原来的四分之一。二阶误差仍可能影响有限样本估计。\par
+\vspace{21bp}
+\focus{若只有生产率预测完全正确，哪个误差项还可能存在？}
+\end{leftpage}
+\end{frame}
+
+\section{11.6.4 交叉拟合}
+% 19 主讲
+\begin{frame}{11.6.4\quad 交叉拟合}
+\begin{leftpage}{708}
+\ask{\book{fig-ml01-ddml-crossfit}{图 11.7}　让每名员工都得到两项折外预测}
+\vspace{13bp}
+\hint{按讲义示意重排。每轮分别预测生产率和培训强度。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+轮次 & 训练用的折 & 预测哪一折 & 保存什么\\\midrule
+第一轮 & 2、3、4、5 & 第 1 折 & 第 1 折的两项残差\\
+第二轮 & 1、3、4、5 & 第 2 折 & 第 2 折的两项残差\\
+第三轮 & 1、2、4、5 & 第 3 折 & 第 3 折的两项残差\\
+第四轮 & 1、2、3、5 & 第 4 折 & 第 4 折的两项残差\\
+第五轮 & 1、2、3、4 & 第 5 折 & 第 5 折的两项残差\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+五轮结束后，按原行号合并两组残差。第一轮做标准化和选参时，能使用第 1 折吗？\par
+\end{leftpage}
+\end{frame}
+
+% 20 主讲
+\begin{frame}{11.6.4\quad 交叉拟合}
+\begin{leftpage}{624}
+\ask{如何把五折残差合成一个效应估计？}
+\vspace{21bp}
+从实际的 $Y_{i}$、$D_{i}$ 中分别减去折外预测值，得到 $\widetilde Y_{i}$ 和 $\widetilde D_{i}$。合并所有行，做不另加截距的残差回归。\par
+\vspace{13bp}
+\eqrow{\widehat{\theta}=\frac{\sum_{i=1}^{n}\widetilde D_{i}\widetilde Y_{i}}{\sum_{i=1}^{n}\widetilde D_{i}^{2}}.}{eq-ml01-ddml-estimator}{11.12}
+\vspace{21bp}
+最终斜率不受 Lasso 惩罚。\\分母汇集了所有折中剩余的培训强度变异。\par
+\vspace{21bp}
+\focus{分母贡献大小不同的五折，能否直接平均各折斜率？}
+\end{leftpage}
+\end{frame}
+
+% 21 选讲
+\begin{frame}{11.6.4\quad 交叉拟合}
+\begin{leftpage}{652}
+\ask{外层交叉拟合与内层交叉验证各做什么？}
+\vspace{16bp}
+外层五折决定给谁生成折外预测。\\每个外层训练集再做三折验证，为两个预测任务分别选择参数。\par
+\vspace{16bp}
+{\ttfamily\sz{20}{26}y\_pred = y\_model.predict(x[held])\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}d\_pred = d\_model.predict(x[held])\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}y\_resid[held] = y[held] - y\_pred\par}
+\vspace{0bp}
+{\ttfamily\sz{20}{26}d\_resid[held] = d[held] - d\_pred\par}
+\vspace{16bp}
+\code{held} 是当前留出折的原行号。即使两次预测都正确，行号错位也会改变残差回归的结果。\par
+\vspace{13bp}
+\hint{\lab{ddml}{查看 DDML 实验的训练、预测与残差合并代码}}
+\end{leftpage}
+\end{frame}
+
+\section{11.6.5 数值模拟与实现}
+% 22 选讲
+\begin{frame}{11.6.5\quad 数值模拟与实现}
+\begin{leftpage}{624}
+\ask{模拟中的两个预测任务需要不同变量}
+\vspace{21bp}
+每次生成 500 名员工、60 个背景变量。各背景变量和扰动 $V,U$ 相互独立，服从标准正态分布。\par
+\vspace{13bp}
+\mathrow{\begin{aligned}s(X)&=(X_{1}+X_{2}+X_{3}+X_{4})/2,\\r(X)&=0.6X_{5}+0.4X_{6},\\ D&=-s(X)+V,\\Y&=D+s(X)+r(X)+U.\end{aligned}}
+\vspace{21bp}
+培训效应真值是 1。把 $D$ 代入结果方程后可见，\\预测 $Y$ 需要 $r$，预测 $D$ 需要 $-s$。\par
+\end{leftpage}
+\end{frame}
+
+% 23 主讲
+\begin{frame}{11.6.5\quad 数值模拟与实现}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml01-ddml-mc}{表 11.7}　200 次模拟中，哪种估计更接近真值？}
+\vspace{13bp}
+\hint{每次模拟 500 名员工，60 个候选背景变量，培训系数真值为 1。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+方法 & 平均估计 & 偏差 & 标准差 & RMSE\\\midrule
+无控制 OLS & 0.504 & \ensuremath{-}0.496 & 0.043 & 0.498\\
+仅对 $Y$ 残差化 & 0.504 & \ensuremath{-}0.496 & 0.038 & 0.497\\
+直接 Lasso & 0.857 & \ensuremath{-}0.143 & 0.055 & 0.153\\
+交叉拟合 DDML & 0.964 & \ensuremath{-}0.036 & 0.047 & 0.060\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+直接 Lasso 也惩罚了培训系数。DDML 的平均估计更接近 1，但仍有约 $-0.036$ 的偏差。\par
+\vspace{13bp}
+\hint{标准差衡量 200 次估计的离散程度。RMSE 衡量估计值与真值的偏离。}
+\end{leftpage}
+\end{frame}
+
+% 24 主讲
+\begin{frame}{11.6.5\quad 数值模拟与实现}
+\begin{leftpage}{708}
+\ask{换一个基准，结论还一样吗？}
+\vspace{16bp}
+这组模拟的真实关系是线性的。每次有 500 条记录，\\可以将全部 60 个候选控制变量纳入 OLS。\par
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}\toprule
+同一模拟机制下的估计方法 & 估计 RMSE\\\midrule
+交叉拟合 DDML & 0.060\\
+纳入全部控制变量的 OLS & 约 0.048\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+全部控制变量 OLS 在这里的误差更小。上一页各方法同时改变了控制方式和估计步骤。\par
+\vspace{16bp}
+\focus{只看这组比较，能把误差下降都归功于交叉拟合吗？}
+\end{leftpage}
+\end{frame}
+
+\section{11.6.6 统计推断与适用条件}
+% 25 选讲
+\begin{frame}{11.6.6\quad 统计推断与适用条件}
+\begin{leftpage}{624}
+\ask{应当用哪一个标准误？}
+\vspace{21bp}
+记 $\widehat U_{i}=\widetilde Y_{i}-\widehat\theta\widetilde D_{i}$。在独立抽样和适当的辅助估计条件下，一阶异方差稳健标准误为\par
+\vspace{13bp}
+\eqrow{\widehat{\operatorname{se}}(\widehat\theta)=\frac{\sqrt{\sum_{i=1}^{n}\widetilde D_{i}^{2}\widehat U_{i}^{2}}}{\sum_{i=1}^{n}\widetilde D_{i}^{2}}.}{eq-ml01-ddml-se}{11.13}
+\vspace{21bp}
+展示样本的效应估计约 0.988，标准误约 0.044，\\近似 95\% 置信区间为 $[0.902,1.073]$。\par
+\vspace{13bp}
+\hint{标准误来自目标估计方程。重复模拟的平均估计为 0.964。}
+\end{leftpage}
+\end{frame}
+
+% 26 主讲
+\begin{frame}{11.6.6\quad 统计推断与适用条件}
+\begin{leftpage}{652}
+\ask{标称 95\% 的区间，实际覆盖了多少次？}
+\vspace{21bp}
+200 次重复模拟中，175 个区间包含真值 1。\\实际覆盖率为 $175/200=87.5\%$。\par
+\vspace{21bp}
+覆盖率的模拟标准误约为 2.34 个百分点。增加模拟次数能更精确地衡量覆盖率，却不能直接修复区间。\par
+\vspace{21bp}
+实际研究还要检查未观测混杂、剩余培训变异和组内相关。员工同属一家企业时，要重新考虑分折和方差估计。\par
+\vspace{21bp}
+\focus{即使两个辅助模型预测得很准，哪个识别条件仍须论证？}
+\end{leftpage}
+\end{frame}
+
+\section{11.7.1 预测目标与数据}
+% 27 主讲
+\begin{frame}{11.7.1\quad 预测目标与数据}
+\begin{leftpage}{624}
+\ask{预测一家上市公司下一年度的盈利能力}
+\vspace{21bp}
+第 $t$ 年的总资产收益率 (ROA) 用合并报表净利润 $\mathrm{NP}$ 除以两年末总资产 $\mathrm{TA}$ 的平均值。\par
+\vspace{13bp}
+\mathrow{\mathrm{ROA}_{it}=\frac{\mathrm{NP}_{it}}{(\mathrm{TA}_{it}+\mathrm{TA}_{i,t-1})/2}.}
+\vspace{21bp}
+对公司 $i$，用第 $t$ 年的财务信息预测第 $t+1$ 年的 ROA。ROA 为 4\%，表示每 100 元平均总资产对应 4 元净利润。\par
+\vspace{13bp}
+\hint{本例用 CSMAR 的 29,561 条公司年度记录做历史跨年预测。}
+\end{leftpage}
+\end{frame}
+
+% 28 主讲
+\begin{frame}{11.7.1\quad 预测目标与数据}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-roa-features}{表 11.8}　四个回归模型使用哪些特征？}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+变量 & 含义 & 计算口径\\\midrule
+lev & 资产负债率 & 总负债除以期末总资产\\
+growth & 总资产增长率 & 资产增量除以上年末资产\\
+cfo\_ta & 经营现金流资产比 & 经营现金流净额除以期末资产\\
+size & 资产规模 & 期末总资产的自然对数\\
+soe & 国有企业标记 & 纯国有为 1，纯民营为 0\\
+liq & 流动比率 & 流动资产除以流动负债\\
+lnsales & 营业收入规模 & 营业收入的自然对数\\
+\bottomrule\end{tabular*}\par}
+\vspace{13bp}
+\hint{规模变量以元计后取对数。注意现金流资产比和 ROA 使用的分母不同。}
+\end{leftpage}
+\end{frame}
+
+% 29 选讲
+\begin{frame}{11.7.1\quad 预测目标与数据}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-roa-records}{表 11.9}　按公司和年份核对预测目标}
+\vspace{13bp}
+\hint{节选 2022 年的两项输入和 2023 年的实际 ROA。表内比率以百分数表示。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+证券代码 & 资产负债率 & 现金流资产比 & 次年 ROA\\\midrule
+000006 & 67.92 & 8.77 & \ensuremath{-}3.45\\
+000008 & 60.17 & 5.10 & \ensuremath{-}7.53\\
+000010 & 75.26 & \ensuremath{-}16.82 & \ensuremath{-}20.04\\
+000014 & 59.23 & 11.79 & 19.06\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+证券代码只用于核查。若一家公司缺少 2021 年的有效记录，就不能用 2022 年的 ROA 充当 2020 年的次年结果。\par
+\vspace{16bp}
+\focus{如果直接取同一家公司排序后的下一行，哪里会出错？}
+\end{leftpage}
+\end{frame}
+
+\section{11.7.2 特征范围与样本划分}
+% 30 主讲
+\begin{frame}{11.7.2\quad 特征范围与样本划分}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-roa-time-split}{表 11.10}　按目标年份划分样本}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+用途 & 特征年度 & 目标年度 & 记录数\\\midrule
+拟合候选模型 & 2010–2018 & 2011–2019 & 15,651\\
+选择参数 & 2019–2021 & 2020–2022 & 6,630\\
+历史评价 & 2022–2024 & 2023–2025 & 7,280\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+锁定参数后，用前两行合计 22,281 条记录重拟合。\\最后一行只用于评价确定的方案。\par
+\vspace{16bp}
+\focus{2022 年年报何时才可取得？财务年度和信息可得日期要分开核对。}
+\end{leftpage}
+\end{frame}
+
+\section{11.7.3 模型设定与参数选择}
+% 31 主讲
+\begin{frame}{11.7.3\quad 模型设定与参数选择}
+\begin{leftpage}{652}
+\ask{哪一步决定惩罚强度？}
+\vspace{21bp}
+均值基准使用训练集平均 ROA。OLS 使用七项特征。岭回归、Lasso 和弹性网沿用同样七项输入。\par
+\vspace{21bp}
+四种回归均在训练集估计标准化规则。三种惩罚模型在相同验证集上比较 MSE，弹性网还要选择混合比例。\par
+\vspace{21bp}
+三种方法都选中各自初始网格中最弱的惩罚。进一步检查更小的参数时，预测误差仍接近 OLS。\par
+\vspace{21bp}
+\focus{最低点在网格边缘，能否据此确定精确的最优值？}
+\end{leftpage}
+\end{frame}
+
+% 32 选讲
+\begin{frame}{11.7.3\quad 模型设定与参数选择}
+\begin{leftpage}{708}
+\ask{为什么重拟合时 Ridge 的 alpha 变了？}
+\vspace{16bp}
+本章的损失除以 $2n$。按实验的软件约定，岭回归的参数为 $\mathrm{alpha}=n\lambda$。取 $\lambda=0.0001$。\par
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.21}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+阶段 & 记录数 $n$ & Ridge 的 alpha\\\midrule
+训练 & 15,651 & 1.5651\\
+重拟合 & 22,281 & 2.2281\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+样本量改变后，软件参数随之变化，讲义定义的 $\lambda$ 保持不变。Lasso 和弹性网则直接使用 $\mathrm{alpha}=\lambda$。\par
+\vspace{13bp}
+\hint{\lab{roa}{核对 ROA 实验中的参数换算和标准化}}
+\end{leftpage}
+\end{frame}
+
+\section{11.7.4 预测结果与模型比较}
+% 33 主讲
+\begin{frame}{11.7.4\quad 预测结果与模型比较}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-roa-comparison}{表 11.11}　选择参数时能看到哪些成绩？}
+\vspace{13bp}
+\hint{只列验证阶段。RMSE 的单位为百分点。$\eta$ 为弹性网的混合比例。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+模型 & $\lambda$ & $\eta$ & 验证 RMSE\\\midrule
+均值基准 & — & — & 8.6843\\
+OLS & — & — & 7.8950\\
+岭回归 & 0.0001 & — & 7.8950\\
+Lasso & 0.000001 & — & 7.8950\\
+弹性网 & 0.000001 & 0.1 & 7.8950\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+在表中精度下，四个回归模型的验证 RMSE 相同。现在锁定方案，重新拟合，再打开历史评价记录。\par
+\end{leftpage}
+\end{frame}
+
+% 34 主讲
+\begin{frame}{11.7.4\quad 预测结果与模型比较}
+\begin{leftpage}{708}
+\ask{\book{tbl-ml-roa-comparison}{表 11.11}　正则化进一步改善了预测吗？}
+\vspace{13bp}
+\hint{2023 至 2025 年的 7,280 条共同记录，误差单位为百分点。}
+\vspace{11bp}
+{\sz{21}{27}\renewcommand{\arraystretch}{1.09}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+模型 & 历史 RMSE & 历史 MAE & 非零斜率数\\\midrule
+均值基准 & 7.0229 & 4.5028 & 0\\
+OLS & 6.0419 & 3.7985 & 7\\
+岭回归 & 6.0419 & 3.7985 & 7\\
+Lasso & 6.0419 & 3.7985 & 7\\
+弹性网 & 6.0419 & 3.7985 & 7\\
+\bottomrule\end{tabular*}\par}
+\vspace{16bp}
+与均值基准相比，OLS 的 RMSE 约降低 14\%。三种正则化方法没有带来明显的额外改善。表中数值保留四位小数。\par
+\end{leftpage}
+\end{frame}
+
+% 35 主讲
+\begin{frame}{11.7.4\quad 预测结果与模型比较}
+\begin{leftpage}{714}
+\ask{\book{fig-ml-roa-predictions}{图 11.8}　Lasso 预测漏掉了哪些极端结果？}
+\vspace{8bp}
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=306bp,keepaspectratio]{figures/fig8.pdf}}\par
+\vspace{8bp}
+\hint{横轴为实际值，纵轴为预测值。左图有 7,280 条，右图放大其中 6,977 条。\\左图的叉号在虚线上方。实际约为 $-76.26\%$，预测约为 $3.50\%$，高估了多少？}
+\end{leftpage}
+\end{frame}
+
+% 36 主讲
+\begin{frame}{11.7.4\quad 预测结果与模型比较}
+\begin{leftpage}{652}
+\ask{总体误差接近，还要检查哪些偏离？}
+\vspace{21bp}
+图中叉号对应的绝对误差约为 79.76 个百分点。\\全样本中，约 77\% 的记录绝对误差不超过 5 个百分点。\par
+\vspace{21bp}
+Lasso 预测值的标准差约为 3.16 个百分点，实际值的标准差约为 6.92 个百分点。预测更集中，难以覆盖极端盈亏。\par
+\vspace{21bp}
+2024 年，实际值减预测值的平均数约为 $-1.9059$ 个百分点。预测整体偏高。\par
+\vspace{21bp}
+\focus{如果最关心大幅亏损的企业，你会补充哪项分组评价？}
+\end{leftpage}
+\end{frame}
+
+% 37 选讲
+\begin{frame}{11.7.4\quad 预测结果与模型比较}
+\begin{leftpage}{624}
+\ask{一个标准差和一个百分点有什么区别？}
+\vspace{21bp}
+现金流资产比的标准差约为 0.07929，即 7.929 个百分点。对重拟合后的 Lasso，其他输入固定时，这样的增加对应预测 ROA 提高约 2.0292 个百分点。\par
+\vspace{21bp}
+若标准化系数为 $\gamma_{j}$，原变量标准差为 $s_{j}$，则\par
+\vspace{13bp}
+\mathrow{z_{j}=\frac{x_{j}-\bar x_{j}}{s_{j}},\qquad \beta_{j}=\frac{\gamma_{j}}{s_{j}}.}
+\vspace{21bp}
+国有企业标记从 0 到 1 时，预测差异约 0.1221 个百分点。这个比较不能直接解释为所有制的因果效应。\par
+\end{leftpage}
+\end{frame}
+
+\section{本章小结}
+% 38 主讲
+\begin{frame}{本章小结}
+\begin{leftpage}{652}
+\ask{如果只能向同事推荐一个预测基准}
+\vspace{21bp}
+七项财务特征改善了均值基准，正则化的额外收益很小。对这批历史记录，可以先把 OLS 作为比较起点。\par
+\vspace{21bp}
+若想试验平方项和交互项，先让各模型使用同一组扩展特征。这样才能区分新信息与惩罚各自的贡献。\par
+\vspace{21bp}
+\focus{本例使用事后报表快照。投入实际使用前，还要还原预测日能看到的报表，并保留新的评价年份。}
+\vspace{13bp}
+\hint{\lab{roa}{查看盈利预测实验}\qquad\book{sec-ml-exercises}{查看章末练习}}
+\end{leftpage}
+\end{frame}
+
+% 39 主讲
+\begin{frame}{本章小结}
+\begin{leftpage}{652}
+\ask{从预测到因果解释，还差哪一步？}
+\vspace{21bp}
+\strong{做预测}　先定预测时点和评价指标，再用共同记录比较模型。测试数据一旦反复用于调整，就失去独立评价的作用。\par
+\vspace{21bp}
+\strong{选变量}　Lasso 保留的列取决于惩罚、候选范围和样本。相关特征可能产生相近的预测，却给出不同的名单。\par
+\vspace{21bp}
+\strong{估计效应}　DDML 用两组折外预测构造残差。培训效应的解释仍取决于控制变量、可比性和剩余变异。\par
+\vspace{21bp}
+\focus{若同事说预测准确就证明了因果关系，你会用哪一个例子回应？}
+\end{leftpage}
+\end{frame}
+
+\end{document}

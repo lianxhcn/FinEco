@@ -109,6 +109,8 @@ project:
     - "lectures/dsed-book/figures/tree-model/tree-model-fig17-extrapolation-20261201-023000.png"
     - "lectures/dsed-book/logit-lecture.pdf"
     - "lectures/dsed-book/machine-learning-lecture.pdf"
+    - "lectures/dsed-book/machine-learning-prediction-slides.pdf"
+    - "lectures/dsed-book/machine-learning-applications-slides.pdf"
     - "lectures/dsed-book/panel-causal-lecture.pdf"
     - "lectures/dsed-book/panel-causal-did-slides.pdf"
     - "lectures/dsed-book/panel-causal-scm-slides.pdf"

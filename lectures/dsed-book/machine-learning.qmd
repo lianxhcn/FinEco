@@ -8,6 +8,10 @@ html-math-method: mathml
 
 ::: {#pdf-review .dsed-pdf-review}
 [下载正文 PDF（供批注）](machine-learning-lecture.pdf)。请用微软浏览器 Edge 打开 PDF，在相应段落添加批注。欢迎指出表述不清、逻辑有跳跃或有 AI 味儿的地方，并写下修改建议。批注后请保存带批注的 PDF。
+
+[下载上篇 PDF · 预测、正则化与交叉验证](machine-learning-prediction-slides.pdf)，覆盖 11.1–11.4，共 46 页。
+
+[下载下篇 PDF · 变量选择、双重机器学习与金融应用](machine-learning-applications-slides.pdf)，覆盖 11.5–11.7，共 39 页。两份课件都可用 PDF 书签定位小节。
 :::
 
 ```{=html}
