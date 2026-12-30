@@ -6,6 +6,8 @@ toc-depth: 2
 html-math-method: mathml
 ---
 
+**补充资料**　[Lasso 讲义 (PDF)](Lian-Lasso-Lec.pdf) \| [Lasso 幻灯片 (PDF)](Lian-Lasso-Slide.pdf)
+
 ::: {#pdf-review .dsed-pdf-review}
 [下载正文 PDF（供批注）](machine-learning-lecture.pdf)。请用微软浏览器 Edge 打开 PDF，在相应段落添加批注。欢迎指出表述不清、逻辑有跳跃或有 AI 味儿的地方，并写下修改建议。批注后请保存带批注的 PDF。
 
